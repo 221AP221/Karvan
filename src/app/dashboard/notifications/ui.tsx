@@ -28,12 +28,10 @@ const EVENTS: NotificationEvent[] = ["ORDER_NEW", "PAYMENT_CLAIMED", "PAYMENT_CO
 const field = "h-9 w-full rounded-lg border border-gray-300 px-3 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20";
 
 /**
- * Ayarlar artıq həmişə açıq böyük forma deyil — bağlı sətirdir (indiki rejim +
- * aktiv kanallar xülasəsi ilə), kliklədikdə açılır. Diqqət bildiriş lentinə qalır,
- * ayarlar az toxunulan yer olduğu üçün arxa plana çəkilib (Parametrlər səhifəsindəki
- * açılan-sətir naxışı ilə eyni məntiq).
+ * Ayarlar formasının özü — bağlı/açıq vəziyyəti və düymə indi NotificationsPanel-in
+ * başlıq sətrindədir (Ayarlar bildiriş lentinin öz kartına, sağ tərəfə köçürülüb).
  */
-export function NotifySettings({
+function NotifySettingsForm({
   mode: initialMode,
   channels,
   events,
@@ -58,32 +56,12 @@ export function NotifySettings({
   channelLabels: Record<NotificationChannel, string>;
   eventLabels: Record<NotificationEvent, string>;
 }) {
-  const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<NotifyMode>(initialMode);
   const anyUnready = Object.values(ready).some((r) => !r);
-  const activeChannels = CHANNELS.filter((c) => channels.includes(c.value));
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
-      >
-        <Settings2 size={16} className="shrink-0 text-gray-400" aria-hidden />
-        <span className="text-sm font-semibold">{t.settings}</span>
-        <span className="min-w-0 flex-1 truncate text-sm text-gray-400">
-          {mode === "AUTO" ? t.auto : t.manual}
-          {activeChannels.length > 0 ? ` · ${activeChannels.map((c) => channelLabels[c.value]).join(", ")}` : ""}
-        </span>
-        {anyUnready && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden />}
-        <ChevronDown size={16} className={`shrink-0 text-gray-400 transition ${open ? "rotate-180" : ""}`} aria-hidden />
-      </button>
-
-      {open && (
-        <div className="border-t border-gray-100 px-4 pb-4 pt-3.5">
-          <ActionForm action={saveNotifySettings} submitLabel={t.save} successMessage={t.saved} className="flex flex-col gap-4">
+    <div className="border-t border-gray-100 px-4 pb-4 pt-3.5">
+      <ActionForm action={saveNotifySettings} submitLabel={t.save} successMessage={t.saved} className="flex flex-col gap-4">
             {/* Göndərmə rejimi: ikili seçim olduğu üçün böyük kartlar yox, tək seqment */}
             <div>
               <span className="mb-1.5 block text-sm font-medium text-gray-700">{t.mode}</span>
@@ -160,10 +138,8 @@ export function NotifySettings({
             </div>
 
             {anyUnready && <p className="rounded-lg bg-amber-50 px-3 py-1.5 text-xs text-amber-800">{t.emailWarning}</p>}
-          </ActionForm>
-        </div>
-      )}
-    </section>
+      </ActionForm>
+    </div>
   );
 }
 
@@ -205,16 +181,37 @@ type Filter = "all" | "QUEUED" | "SENT" | "FAILED";
 
 /**
  * Köhnə dizayn "Ayarlar + Növbə + Son bildirişlər" üç ayrı qutudan ibarət idi.
- * Burada bildirişlərin hamısı TƏK lentdə, statusa görə süzülən seqmentlə göstərilir —
- * bir bildirişin nə vaxt göndərilməli, nə vaxt göndərilmiş olduğunu ayrı yerlərdə axtarmaq
- * əvəzinə bir yerdə, xronoloji ardıcıllıqla görmək üçün.
+ * İndi hamısı TƏK kartdadır: başlıq sətrində solda statusa görə süzülən seqment
+ * (Son bildirişlər / Növbədə / Göndərildi / Alınmadı), sağda Ayarlar düyməsi —
+ * kliklədikdə forma elə bu kartın içində, siyahının üstündə açılır.
  */
-export function NotificationsFeed({ items, labels: t }: { items: FeedItem[]; labels: Dict["panel"]["notifications"] }) {
+export function NotificationsPanel({
+  items,
+  labels: t,
+  settings,
+}: {
+  items: FeedItem[];
+  labels: Dict["panel"]["notifications"];
+  settings: {
+    mode: NotifyMode;
+    channels: NotificationChannel[];
+    events: NotificationEvent[];
+    notifyEmail: string | null;
+    notifyPhone: string | null;
+    accountEmail: string;
+    profilePhone: string;
+    ready: Record<NotificationChannel, boolean>;
+    channelLabels: Record<NotificationChannel, string>;
+    eventLabels: Record<NotificationEvent, string>;
+  };
+}) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [allState, allAction, allPending] = useActionState(sendAllQueued, undefined);
 
   const queuedCount = useMemo(() => items.filter((n) => n.status === "QUEUED").length, [items]);
   const visible = useMemo(() => (filter === "all" ? items : items.filter((n) => n.status === filter)), [items, filter]);
+  const anyUnready = Object.values(settings.ready).some((r) => !r);
 
   const tabs: { value: Filter; label: string; count?: number }[] = [
     { value: "all", label: t.recent },
@@ -244,17 +241,32 @@ export function NotificationsFeed({ items, labels: t }: { items: FeedItem[]; lab
           ))}
         </div>
 
-        {queuedCount > 0 && (
+        <div className="ml-auto flex items-center gap-2">
+          {queuedCount > 0 && (
+            <button
+              type="button"
+              disabled={allPending}
+              onClick={() => startTransition(() => allAction())}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-3.5 py-1.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+            >
+              <Send size={14} aria-hidden /> {allPending ? t.sending : t.sendAll}
+            </button>
+          )}
           <button
             type="button"
-            disabled={allPending}
-            onClick={() => startTransition(() => allAction())}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-3.5 py-1.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+            onClick={() => setSettingsOpen((v) => !v)}
+            aria-expanded={settingsOpen}
+            className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
           >
-            <Send size={14} aria-hidden /> {allPending ? t.sending : t.sendAll}
+            <Settings2 size={14} className="shrink-0 text-gray-400" aria-hidden />
+            {t.settings}
+            {anyUnready && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden />}
+            <ChevronDown size={14} className={`shrink-0 text-gray-400 transition ${settingsOpen ? "rotate-180" : ""}`} aria-hidden />
           </button>
-        )}
+        </div>
       </div>
+
+      {settingsOpen && <NotifySettingsForm {...settings} labels={t} />}
 
       {allState?.error && (
         <p role="alert" className="px-4 pb-2 text-sm text-red-600">

@@ -3,7 +3,7 @@ import { requirePageAccess } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { db } from "@/lib/db";
 import { channelReady } from "@/lib/notifications";
-import { NotificationsFeed, NotifySettings } from "./ui";
+import { NotificationsPanel } from "./ui";
 
 export const metadata: Metadata = { title: "Bildirişlər" };
 
@@ -30,21 +30,7 @@ export default async function NotificationsPage() {
         <p className="text-sm text-gray-500">{t.text}</p>
       </div>
 
-      <NotifySettings
-        mode={profile.notifyMode}
-        channels={profile.notifyChannels}
-        events={profile.notifyEvents}
-        notifyEmail={profile.notifyEmail}
-        notifyPhone={profile.notifyPhone}
-        accountEmail={profile.user.email ?? ""}
-        profilePhone={profile.phone ?? ""}
-        ready={ready}
-        labels={t}
-        channelLabels={channelLabel}
-        eventLabels={eventLabel}
-      />
-
-      <NotificationsFeed
+      <NotificationsPanel
         labels={t}
         items={notifications.map((n) => ({
           id: n.id,
@@ -57,6 +43,18 @@ export default async function NotificationsPage() {
           error: n.error,
           createdAt: n.createdAt.toISOString(),
         }))}
+        settings={{
+          mode: profile.notifyMode,
+          channels: profile.notifyChannels,
+          events: profile.notifyEvents,
+          notifyEmail: profile.notifyEmail,
+          notifyPhone: profile.notifyPhone,
+          accountEmail: profile.user.email ?? "",
+          profilePhone: profile.phone ?? "",
+          ready,
+          channelLabels: channelLabel,
+          eventLabels: eventLabel,
+        }}
       />
     </div>
   );
