@@ -1,13 +1,17 @@
 "use client";
 
-import { Send, Trash2 } from "lucide-react";
+import { Check, Inbox, Mail, MessageSquare, Send, Smartphone, Trash2 } from "lucide-react";
 import { startTransition, useActionState, useState } from "react";
 import { ActionForm } from "@/components/ActionForm";
 import type { NotificationChannel, NotificationEvent, NotifyMode } from "@/generated/prisma/client";
 import type { Dict } from "@/i18n/server";
 import { dismissNotification, saveNotifySettings, sendAllQueued, sendNotification } from "./actions";
 
-const CHANNELS: NotificationChannel[] = ["EMAIL", "SMS", "PUSH"];
+const CHANNELS: { value: NotificationChannel; icon: typeof Mail }[] = [
+  { value: "EMAIL", icon: Mail },
+  { value: "SMS", icon: MessageSquare },
+  { value: "PUSH", icon: Smartphone },
+];
 const EVENTS: NotificationEvent[] = ["ORDER_NEW", "PAYMENT_CLAIMED", "PAYMENT_CONFIRMED", "REVIEW_NEW"];
 const field = "h-10 w-full rounded-lg border border-gray-300 px-3 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20";
 
@@ -37,67 +41,77 @@ export function NotifySettings({
   eventLabels: Record<NotificationEvent, string>;
 }) {
   const [mode, setMode] = useState<NotifyMode>(initialMode);
+  const anyUnready = Object.values(ready).some((r) => !r);
 
   return (
     <section className="rounded-2xl border border-gray-200 bg-white p-5">
-      <h2 className="font-semibold">{t.settings}</h2>
-      <ActionForm action={saveNotifySettings} submitLabel={t.save} successMessage={t.saved}>
-        {/* Göndərmə rejimi */}
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium text-gray-700">{t.mode}</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
+      <h2 className="mb-4 font-semibold">{t.settings}</h2>
+      <ActionForm action={saveNotifySettings} submitLabel={t.save} successMessage={t.saved} className="flex flex-col gap-5">
+        {/* Göndərmə rejimi: ikili seçim olduğu üçün böyük kartlar yox, tək seqment */}
+        <div>
+          <span className="mb-1.5 block text-sm font-medium text-gray-700">{t.mode}</span>
+          <div className="inline-flex rounded-full border border-gray-200 bg-gray-50 p-1">
             {(
               [
-                ["AUTO", t.auto, t.autoText],
-                ["MANUAL", t.manual, t.manualText],
+                ["AUTO", t.auto],
+                ["MANUAL", t.manual],
               ] as const
-            ).map(([value, title, text]) => (
+            ).map(([value, label]) => (
+              <label key={value} className="relative">
+                <input type="radio" name="mode" value={value} checked={mode === value} onChange={() => setMode(value)} className="sr-only" />
+                <span
+                  className={`block cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                    mode === value ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                  }`}
+                >
+                  {label}
+                </span>
+              </label>
+            ))}
+          </div>
+          <p className="mt-1.5 text-xs text-gray-500">{mode === "AUTO" ? t.autoText : t.manualText}</p>
+        </div>
+
+        {/* Kanallar: sətir-sətir, hazır olmayan kanal açıq-aşkar işarələnir */}
+        <div>
+          <span className="mb-1.5 block text-sm font-medium text-gray-700">{t.channels}</span>
+          <div className="overflow-hidden rounded-xl border border-gray-200">
+            {CHANNELS.map(({ value, icon: Icon }, i) => (
               <label
                 key={value}
-                className={`cursor-pointer rounded-xl border p-4 transition ${mode === value ? "border-[var(--brand)] bg-[var(--brand)]/5 ring-2 ring-[var(--brand)]/20" : "border-gray-200 hover:border-gray-400"}`}
+                className={`flex cursor-pointer items-center gap-3 px-3.5 py-2.5 ${i > 0 ? "border-t border-gray-100" : ""} hover:bg-gray-50`}
               >
-                <span className="flex items-center gap-2 font-medium">
-                  <input type="radio" name="mode" value={value} checked={mode === value} onChange={() => setMode(value)} className="h-4 w-4 accent-[var(--brand)]" />
-                  {title}
+                <input type="checkbox" name="channels" value={value} defaultChecked={channels.includes(value)} className="peer sr-only" />
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded border border-gray-300 bg-white text-white transition peer-checked:border-[var(--brand)] peer-checked:bg-[var(--brand)]">
+                  <Check size={13} strokeWidth={3} aria-hidden />
                 </span>
-                <span className="mt-1 block pl-6 text-sm text-gray-500">{text}</span>
+                <Icon size={16} className="shrink-0 text-gray-400" aria-hidden />
+                <span className="text-sm font-medium text-gray-800">{channelLabels[value]}</span>
+                {!ready[value] && (
+                  <span className="ml-auto shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">{t.noProvider}</span>
+                )}
               </label>
             ))}
           </div>
-        </fieldset>
+          <p className="mt-1.5 text-xs text-gray-500">{t.channelsHint}</p>
+        </div>
 
-        {/* Kanallar */}
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium text-gray-700">{t.channels}</legend>
-          <div className="flex flex-wrap gap-4">
-            {CHANNELS.map((channel) => (
-              <label key={channel} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="channels" value={channel} defaultChecked={channels.includes(channel)} className="h-4 w-4 accent-[var(--brand)]" />
-                {channelLabels[channel]}
-                {!ready[channel] && <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">{t.noProvider}</span>}
-              </label>
-            ))}
-          </div>
-          <p className="mt-1.5 text-xs text-gray-500">
-            {t.channelsHint}
-          </p>
-        </fieldset>
-
-        {/* Hadisələr */}
-        <fieldset>
-          <legend className="mb-2 text-sm font-medium text-gray-700">{t.events}</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+        {/* Hadisələr: iş günləri çipləri ilə eyni naxış — bir baxışda seçili olan görünür */}
+        <div>
+          <span className="mb-1.5 block text-sm font-medium text-gray-700">{t.events}</span>
+          <div className="flex flex-wrap gap-2">
             {EVENTS.map((event) => (
-              <label key={event} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="events" value={event} defaultChecked={events.includes(event)} className="h-4 w-4 accent-[var(--brand)]" />
-                {eventLabels[event]}
+              <label key={event} className="cursor-pointer">
+                <input type="checkbox" name="events" value={event} defaultChecked={events.includes(event)} className="peer sr-only" />
+                <span className="block rounded-full border border-gray-300 px-3.5 py-1.5 text-sm font-medium text-gray-600 transition peer-checked:border-[var(--brand)] peer-checked:bg-[var(--brand)]/10 peer-checked:text-[var(--brand)]">
+                  {eventLabels[event]}
+                </span>
               </label>
             ))}
           </div>
-        </fieldset>
+        </div>
 
-        {/* Ünvanlar */}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-gray-600">{t.notifyEmail}</span>
             <input name="notifyEmail" type="email" defaultValue={notifyEmail ?? ""} placeholder={accountEmail || t.accountEmail} className={field} />
@@ -107,6 +121,8 @@ export function NotifySettings({
             <input name="notifyPhone" defaultValue={notifyPhone ?? ""} placeholder={profilePhone || t.profilePhone} className={field} />
           </label>
         </div>
+
+        {anyUnready && <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{t.emailWarning}</p>}
       </ActionForm>
     </section>
   );
@@ -114,16 +130,30 @@ export function NotifySettings({
 
 type QueueItem = { id: string; title: string; body: string; channel: string; event: string; target: string | null; createdAt: string };
 
-export function NotifyQueue({ items, labels: t, locale }: { items: QueueItem[]; labels: Dict["panel"]["notifications"]; locale: string }) {
+const dt = (iso: string) => {
+  const d = new Date(iso);
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const hh = String(d.getHours()).padStart(2, "0");
+  const min = String(d.getMinutes()).padStart(2, "0");
+  return `${dd}.${mm}, ${hh}:${min}`;
+};
+
+export function NotifyQueue({ items, labels: t }: { items: QueueItem[]; labels: Dict["panel"]["notifications"]; locale: string }) {
   const [allState, allAction, allPending] = useActionState(sendAllQueued, undefined);
 
   if (items.length === 0) {
-    return <p className="px-5 py-8 text-center text-sm text-gray-500">{t.queueEmpty}</p>;
+    return (
+      <div className="flex flex-col items-center gap-2 px-5 py-10 text-center">
+        <Inbox size={22} className="text-gray-300" aria-hidden />
+        <p className="text-sm text-gray-500">{t.queueEmpty}</p>
+      </div>
+    );
   }
 
   return (
     <>
-      <div className="flex items-center justify-between gap-3 px-5 pt-4">
+      <div className="flex items-center justify-between gap-3 px-5 py-4">
         <p className="text-sm text-gray-500">{t.queueCount.replace("{n}", String(items.length))}</p>
         <button
           type="button"
@@ -134,30 +164,33 @@ export function NotifyQueue({ items, labels: t, locale }: { items: QueueItem[]; 
           <Send size={15} aria-hidden /> {allPending ? t.sending : t.sendAll}
         </button>
       </div>
-      {allState?.error && <p role="alert" className="px-5 pt-2 text-sm text-red-600">{allState.error}</p>}
+      {allState?.error && (
+        <p role="alert" className="px-5 pb-2 text-sm text-red-600">
+          {allState.error}
+        </p>
+      )}
 
-      <ul className="mt-3 divide-y divide-gray-100">
+      <ul className="divide-y divide-gray-100 border-t border-gray-100">
         {items.map((n) => (
-          <li key={n.id} className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
+          <li key={n.id} className="flex items-start gap-3 px-5 py-3">
             <div className="min-w-0 flex-1">
-              <p className="font-medium">{n.title}</p>
-              <p className="mt-0.5 whitespace-pre-line text-sm text-gray-600">{n.body}</p>
+              <p className="text-sm font-semibold">{n.title}</p>
+              <p className="mt-0.5 truncate text-sm text-gray-500">{n.body}</p>
               <p className="mt-1 text-xs text-gray-400">
-                {n.event} · {n.channel} · {n.target ?? t.noTarget} ·{" "}
-                {new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(n.createdAt))}
+                {n.event} · {n.channel} · {n.target ?? t.noTarget} · {dt(n.createdAt)}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <ActionForm action={sendNotification} submitLabel="" className="contents" buttonClassName="hidden">
                 <input type="hidden" name="id" value={n.id} />
                 <button type="submit" aria-label={t.send} className="rounded-lg p-2 text-[var(--brand)] transition hover:bg-[var(--brand)]/10">
-                  <Send size={16} aria-hidden />
+                  <Send size={15} aria-hidden />
                 </button>
               </ActionForm>
               <ActionForm action={dismissNotification} submitLabel="" className="contents" buttonClassName="hidden">
                 <input type="hidden" name="id" value={n.id} />
                 <button type="submit" aria-label={t.dismiss} className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600">
-                  <Trash2 size={16} aria-hidden />
+                  <Trash2 size={15} aria-hidden />
                 </button>
               </ActionForm>
             </div>
@@ -165,5 +198,41 @@ export function NotifyQueue({ items, labels: t, locale }: { items: QueueItem[]; 
         ))}
       </ul>
     </>
+  );
+}
+
+const STATUS_DOT: Record<string, string> = {
+  SENT: "bg-emerald-500",
+  FAILED: "bg-red-500",
+  SKIPPED: "bg-gray-300",
+};
+
+export function RecentList({
+  items,
+  labels: t,
+}: {
+  items: { id: string; title: string; event: string; channel: string; target: string | null; status: string; error: string | null; createdAt: string }[];
+  labels: Dict["panel"]["notifications"];
+}) {
+  if (items.length === 0) {
+    return <p className="px-5 py-10 text-center text-sm text-gray-500">{t.recentEmpty}</p>;
+  }
+
+  return (
+    <ul className="divide-y divide-gray-100">
+      {items.map((n) => (
+        <li key={n.id} className="flex items-start gap-3 px-5 py-3">
+          <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_DOT[n.status] ?? "bg-gray-300"}`} aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium">{n.title}</p>
+            <p className="mt-0.5 truncate text-xs text-gray-500">
+              {n.event} · {n.channel} · {n.target ?? "—"}
+              {n.error ? ` · ${n.error}` : ""}
+            </p>
+          </div>
+          <span className="shrink-0 text-xs text-gray-400">{dt(n.createdAt)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
