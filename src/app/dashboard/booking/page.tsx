@@ -32,11 +32,18 @@ export default async function BookingPage({ searchParams }: { searchParams: Sear
   const sp = await searchParams;
   const today = new Date();
 
-  const monthParam = typeof sp.month === "string" ? /^\d{4}-\d{2}$/.exec(sp.month) : null;
-  const year = monthParam ? Number(monthParam[0].slice(0, 4)) : today.getFullYear();
-  const month = monthParam ? Number(monthParam[1]) - 1 : today.getMonth();
+  // Reqeksdə tutma qrupu olmadan monthParam[1] həmişə undefined idi — ay seçimi NaN-a düşürdü
+  const monthParam = typeof sp.month === "string" ? /^(\d{4})-(\d{2})$/.exec(sp.month) : null;
+  const year = monthParam ? Number(monthParam[1]) : today.getFullYear();
+  const month = monthParam ? Number(monthParam[2]) - 1 : today.getMonth();
 
-  const dayParam = typeof sp.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.day) ? sp.day : todayIso(today);
+  // Gün seçilməyibsə: göstərilən ay cari aydırsa bu gün, deyilsə həmin ayın 1-i
+  const dayParam =
+    typeof sp.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.day)
+      ? sp.day
+      : year === today.getFullYear() && month === today.getMonth()
+        ? todayIso(today)
+        : `${year}-${String(month + 1).padStart(2, "0")}-01`;
   const [dy, dm, dd] = dayParam.split("-").map(Number);
   const selectedDay = new Date(dy, dm - 1, dd);
   const selectedDayEnd = new Date(selectedDay.getTime() + 86_400_000);
