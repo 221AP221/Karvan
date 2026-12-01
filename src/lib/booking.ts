@@ -5,7 +5,7 @@ import type { ServiceLocation } from "@/generated/prisma/enums";
 const STEP_MIN = 30;
 export const DEFAULT_DURATION_MIN = 60;
 
-export type BookingProfile = {
+export type BookingSchedule = {
   bookingEnabled: boolean;
   bufferMin: number;
   travelBufferMin: number;
@@ -41,7 +41,7 @@ export function isoWeekday(date: Date): number {
 }
 
 /** Xidmətin təqvimdə tutduğu vaxt: seans + sabit bufer (+ yalnız ünvana gedişdə yol buferi). */
-export function occupiedMinutes(profile: BookingProfile, durationMin: number, location: ServiceLocation): number {
+export function occupiedMinutes(profile: BookingSchedule, durationMin: number, location: ServiceLocation): number {
   const travel = location === "CUSTOMER" ? profile.travelBufferMin : 0;
   return durationMin + profile.bufferMin + travel;
 }
@@ -62,7 +62,7 @@ type Busy = { start: number; end: number };
  */
 export async function freeSlots(
   profileId: string,
-  profile: BookingProfile,
+  profile: BookingSchedule,
   day: Date,
   durationMin: number,
   location: ServiceLocation,
@@ -135,7 +135,7 @@ export async function slotIsFree(profileId: string, start: Date, end: Date): Pro
 
 /** Seçilmiş gün və saatdan rezervasiyanın başlama/bitmə anlarını qurur. */
 export function slotRange(
-  profile: BookingProfile,
+  profile: BookingSchedule,
   day: Date,
   time: string,
   durationMin: number,

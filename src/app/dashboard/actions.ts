@@ -16,6 +16,7 @@ import { depositState, paidQepik } from "@/lib/deposit";
 import { aznToQepik, formatMoney, isCurrency } from "@/lib/money";
 import { sendEmail } from "@/lib/notify";
 import { SERVICE_CATEGORIES } from "@/lib/services";
+import { parseTime } from "@/lib/booking";
 
 import { type FormState, firstError } from "@/lib/forms";
 
@@ -79,6 +80,29 @@ const ServiceInput = z
         const parsed = JSON.parse(v) as unknown;
         return Array.isArray(parsed) ? parsed.filter((u): u is string => typeof u === "string").slice(0, 8) : [];
       }),
+    // Rezervasiya (FR-REZ-12): hər xidmətin öz iş günü/saatı/buferi. workDays çoxsaylı checkbox
+    // olduğu üçün Object.fromEntries(form)-a düşmür — saveService-də ayrıca form.getAll ilə oxunur.
+    bookingEnabled: z.union([z.literal("on"), z.undefined()]).transform((v) => v === "on"),
+    workStart: z
+      .string()
+      .optional()
+      .transform((v) => v || "09:00")
+      .refine((v) => parseTime(v) !== null, "İş başlama saatı SS:DD formatında olmalıdır"),
+    workEnd: z
+      .string()
+      .optional()
+      .transform((v) => v || "18:00")
+      .refine((v) => parseTime(v) !== null, "İş bitmə saatı SS:DD formatında olmalıdır"),
+    bufferMin: z
+      .string()
+      .optional()
+      .transform((v) => (v && v.trim() ? Number(v) : 0))
+      .refine((v) => Number.isInteger(v) && v >= 0 && v <= 240, "Ara (bufer) 0-240 dəqiqə aralığında olmalıdır"),
+    travelBufferMin: z
+      .string()
+      .optional()
+      .transform((v) => (v && v.trim() ? Number(v) : 0))
+      .refine((v) => Number.isInteger(v) && v >= 0 && v <= 240, "Yol buferi 0-240 dəqiqə aralığında olmalıdır"),
   })
   .transform(({ amount, ...rest }, ctx) => {
     if (rest.category === "other" && !rest.customCategory) {
@@ -91,9 +115,17 @@ const ServiceInput = z
       ctx.addIssue({ code: "custom", message: "Sabit qiymətli xidmət üçün məbləğ yazın" });
       return z.NEVER;
     }
+    if (rest.bookingEnabled && parseTime(rest.workEnd)! <= parseTime(rest.workStart)!) {
+      ctx.addIssue({ code: "custom", message: "İşin bitmə saatı başlama saatından sonra olmalıdır" });
+      return z.NEVER;
+    }
     // Strukturlu müddət yazılanda köhnə sərbəst mətn silinir
     const structured = rest.durationDays || rest.durationWeeks || rest.durationMonths;
-    return { ...rest, amountQepik: amount && value > 0 ? aznToQepik(value) : null, ...(structured ? { duration: null } : {}) };
+    return {
+      ...rest,
+      amountQepik: amount && value > 0 ? aznToQepik(value) : null,
+      ...(structured ? { duration: null } : {}),
+    };
   });
 
 export async function saveService(_: FormState, form: FormData): Promise<FormState> {
@@ -101,9 +133,17 @@ export async function saveService(_: FormState, form: FormData): Promise<FormSta
   const parsed = ServiceInput.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: firstError(parsed.error) };
 
+  // workDays checkbox-lardan gəlir (çoxsaylı sahə): "1,3,5" kimi saxlanılır
+  const workDays = form
+    .getAll("workDays")
+    .map((d) => Number(d))
+    .filter((d) => d >= 1 && d <= 7)
+    .sort((a, b) => a - b);
+  if (parsed.data.bookingEnabled && workDays.length === 0) return { error: "Rezervasiya üçün ən azı bir iş günü seçin" };
+
   // Şəkil yalnız bu satıcının yüklədiyi fayl ola bilər; dəyişəndə köhnəsi silinir
   const { gallery, ...rest } = parsed.data;
-  const data = { ...rest, imageUrl: await ownedMediaUrl(profile.id, parsed.data.imageUrl) };
+  const data = { ...rest, workDays: workDays.join(",") || "1,2,3,4,5", imageUrl: await ownedMediaUrl(profile.id, parsed.data.imageUrl) };
   // Qalereya şəkilləri də yalnız bu satıcıya aid ola bilər
   const galleryUrls = (await Promise.all(gallery.map((url) => ownedMediaUrl(profile.id, url)))).filter((u): u is string => Boolean(u));
   const id = form.get("id");

@@ -21,27 +21,23 @@ export async function GET(request: Request) {
       durationMin: true,
       location: true,
       profileId: true,
-      profile: {
-        select: {
-          bookingEnabled: true,
-          bufferMin: true,
-          travelBufferMin: true,
-          workDays: true,
-          workStart: true,
-          workEnd: true,
-          user: { select: { blockedAt: true } },
-        },
-      },
+      bookingEnabled: true,
+      bufferMin: true,
+      travelBufferMin: true,
+      workDays: true,
+      workStart: true,
+      workEnd: true,
+      profile: { select: { user: { select: { blockedAt: true } } } },
     },
   });
   if (!service || !service.isActive || service.blocked || service.profile.user.blockedAt) {
     return NextResponse.json({ error: "Xidmət tapılmadı" }, { status: 404 });
   }
-  if (!service.profile.bookingEnabled) return NextResponse.json({ slots: [], booking: false });
+  if (!service.bookingEnabled) return NextResponse.json({ slots: [], booking: false });
 
   const slots = await freeSlots(
     service.profileId,
-    service.profile,
+    service,
     day,
     service.durationMin ?? DEFAULT_DURATION_MIN,
     service.location,

@@ -59,7 +59,7 @@ export default async function Orders({ searchParams }: { searchParams: SearchPar
   todayStart.setHours(0, 0, 0, 0);
   const todayEnd = new Date(todayStart.getTime() + 86_400_000);
 
-  const [orders, total, services, counts, todayOrders] = await Promise.all([
+  const [orders, total, services, counts, bookingCount] = await Promise.all([
     // Yalnız ekranda işlənən sahələr: bütün sütunları daşımağa ehtiyac yoxdur
     db.order.findMany({
       where,
@@ -74,24 +74,27 @@ export default async function Orders({ searchParams }: { searchParams: SearchPar
     db.order.count({ where }),
     db.service.findMany({ where: { profileId: profile.id }, select: { id: true, title: true }, orderBy: { position: "asc" } }),
     db.order.groupBy({ by: ["status"], where: { profileId: profile.id }, _count: true }),
-    // Gündəlik görünüş yalnız təqvim aktiv olanda lazımdır (FR-REZ-09)
-    profile.bookingEnabled
-      ? db.order.findMany({
-          where: { profileId: profile.id, status: { not: "REJECTED" }, scheduledAt: { gte: todayStart, lt: todayEnd } },
-          orderBy: { scheduledAt: "asc" },
-          select: {
-            id: true,
-            customerName: true,
-            customerPhone: true,
-            address: true,
-            scheduledAt: true,
-            scheduledEndAt: true,
-            service: { select: { title: true, amountQepik: true, currency: true } },
-            invoice: { select: { totalQepik: true, currency: true } },
-          },
-        })
-      : Promise.resolve([]),
+    // Rezervasiya (FR-REZ-12): indi xidmət səviyyəsindədir — heç olmasa bir aktiv xidmətdə açıqdırsa görünür
+    db.service.count({ where: { profileId: profile.id, bookingEnabled: true } }),
   ]);
+  const bookingEnabled = bookingCount > 0;
+  // Gündəlik görünüş yalnız təqvim aktiv olanda lazımdır (FR-REZ-09)
+  const todayOrders = bookingEnabled
+    ? await db.order.findMany({
+        where: { profileId: profile.id, status: { not: "REJECTED" }, scheduledAt: { gte: todayStart, lt: todayEnd } },
+        orderBy: { scheduledAt: "asc" },
+        select: {
+          id: true,
+          customerName: true,
+          customerPhone: true,
+          address: true,
+          scheduledAt: true,
+          scheduledEndAt: true,
+          service: { select: { title: true, amountQepik: true, currency: true } },
+          invoice: { select: { totalQepik: true, currency: true } },
+        },
+      })
+    : [];
   const count = (s: OrderStatus) => counts.find((c) => c.status === s)?._count ?? 0;
   const hhmm = (d: Date) => d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -104,7 +107,7 @@ export default async function Orders({ searchParams }: { searchParams: SearchPar
         <p className="text-sm text-gray-500">{t.text}</p>
       </div>
 
-      {profile.bookingEnabled && (
+      {bookingEnabled && (
         <section className="mb-5 rounded-2xl border border-gray-200 bg-white p-5">
           <h2 className="mb-3 flex items-center gap-2 font-semibold">
             <CalendarDays size={16} className="text-[var(--brand)]" aria-hidden /> {t.today}

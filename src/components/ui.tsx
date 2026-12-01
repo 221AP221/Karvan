@@ -20,9 +20,9 @@ export function Field({ label, hint, ...props }: ComponentProps<"input"> & { lab
   );
 }
 
-export function Card({ title, children, actions }: { title?: string; children: React.ReactNode; actions?: React.ReactNode }) {
+export function Card({ title, children, actions, className = "" }: { title?: string; children: React.ReactNode; actions?: React.ReactNode; className?: string }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-5">
+    <section className={`rounded-2xl border border-gray-200 bg-white p-5 ${className}`}>
       {(title || actions) && (
         <div className="mb-4 flex items-center justify-between gap-2">
           {title && <h2 className="font-semibold">{title}</h2>}
