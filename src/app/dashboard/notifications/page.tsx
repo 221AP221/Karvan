@@ -29,21 +29,42 @@ export default async function NotificationsPage() {
         <p className="text-sm text-gray-500">{t.text}</p>
       </div>
 
-      <NotifySettings
-        mode={profile.notifyMode}
-        channels={profile.notifyChannels}
-        events={profile.notifyEvents}
-        notifyEmail={profile.notifyEmail}
-        notifyPhone={profile.notifyPhone}
-        accountEmail={profile.user.email ?? ""}
-        profilePhone={profile.phone ?? ""}
-        ready={ready}
-        labels={t}
-        channelLabels={channelLabel}
-        eventLabels={eventLabel}
-      />
+      <div className="grid items-start gap-4 lg:grid-cols-[1.6fr_1fr]">
+        <NotifySettings
+          mode={profile.notifyMode}
+          channels={profile.notifyChannels}
+          events={profile.notifyEvents}
+          notifyEmail={profile.notifyEmail}
+          notifyPhone={profile.notifyPhone}
+          accountEmail={profile.user.email ?? ""}
+          profilePhone={profile.phone ?? ""}
+          ready={ready}
+          labels={t}
+          channelLabels={channelLabel}
+          eventLabels={eventLabel}
+        />
 
-      {/* Növbə və son bildirişlər bir kartda: ayrı çərçivə və boşluq qənaəti */}
+        <section className="rounded-2xl border border-gray-200 bg-white">
+          <div className="flex items-center gap-1.5 px-4 pt-3.5 pb-0.5">
+            <Bell size={15} className="text-gray-400" aria-hidden />
+            <h2 className="text-sm font-semibold">{t.recent}</h2>
+          </div>
+          <RecentList
+            labels={t}
+            items={recent.map((n) => ({
+              id: n.id,
+              title: n.title,
+              event: eventLabel[n.event],
+              channel: channelLabel[n.channel],
+              target: n.target,
+              status: n.status,
+              error: n.error,
+              createdAt: n.createdAt.toISOString(),
+            }))}
+          />
+        </section>
+      </div>
+
       <section className="rounded-2xl border border-gray-200 bg-white">
         <div className="flex items-center gap-1.5 px-4 pt-3.5 pb-0.5">
           <Clock size={15} className="text-gray-400" aria-hidden />
@@ -60,24 +81,6 @@ export default async function NotificationsPage() {
             channel: channelLabel[n.channel],
             event: eventLabel[n.event],
             target: n.target,
-            createdAt: n.createdAt.toISOString(),
-          }))}
-        />
-
-        <div className="flex items-center gap-1.5 border-t border-gray-100 px-4 pt-3.5 pb-0.5">
-          <Bell size={15} className="text-gray-400" aria-hidden />
-          <h2 className="text-sm font-semibold">{t.recent}</h2>
-        </div>
-        <RecentList
-          labels={t}
-          items={recent.map((n) => ({
-            id: n.id,
-            title: n.title,
-            event: eventLabel[n.event],
-            channel: channelLabel[n.channel],
-            target: n.target,
-            status: n.status,
-            error: n.error,
             createdAt: n.createdAt.toISOString(),
           }))}
         />
