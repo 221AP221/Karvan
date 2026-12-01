@@ -23,7 +23,7 @@ export default async function NotificationsPage() {
   const eventLabel = { ORDER_NEW: t.evORDER_NEW, PAYMENT_CLAIMED: t.evPAYMENT_CLAIMED, PAYMENT_CONFIRMED: t.evPAYMENT_CONFIRMED, REVIEW_NEW: t.evREVIEW_NEW };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl font-bold">{t.title}</h1>
         <p className="text-sm text-gray-500">{t.text}</p>
@@ -43,11 +43,12 @@ export default async function NotificationsPage() {
         eventLabels={eventLabel}
       />
 
+      {/* Növbə və son bildirişlər bir kartda: ayrı çərçivə və boşluq qənaəti */}
       <section className="rounded-2xl border border-gray-200 bg-white">
-        <div className="flex items-center gap-2 px-5 pt-4">
-          <Clock size={16} className="text-gray-400" aria-hidden />
-          <h2 className="font-semibold">{t.queue}</h2>
-          {queue.length > 0 && <span className="rounded-full bg-[var(--brand)]/10 px-2 py-0.5 text-xs font-medium text-[var(--brand)]">{queue.length}</span>}
+        <div className="flex items-center gap-1.5 px-4 pt-3.5 pb-0.5">
+          <Clock size={15} className="text-gray-400" aria-hidden />
+          <h2 className="text-sm font-semibold">{t.queue}</h2>
+          {queue.length > 0 && <span className="rounded-full bg-[var(--brand)]/10 px-1.5 py-0.5 text-xs font-medium text-[var(--brand)]">{queue.length}</span>}
         </div>
         <NotifyQueue
           labels={t}
@@ -62,12 +63,10 @@ export default async function NotificationsPage() {
             createdAt: n.createdAt.toISOString(),
           }))}
         />
-      </section>
 
-      <section className="rounded-2xl border border-gray-200 bg-white">
-        <div className="flex items-center gap-2 px-5 pt-4 pb-1">
-          <Bell size={16} className="text-gray-400" aria-hidden />
-          <h2 className="font-semibold">{t.recent}</h2>
+        <div className="flex items-center gap-1.5 border-t border-gray-100 px-4 pt-3.5 pb-0.5">
+          <Bell size={15} className="text-gray-400" aria-hidden />
+          <h2 className="text-sm font-semibold">{t.recent}</h2>
         </div>
         <RecentList
           labels={t}
