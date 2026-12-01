@@ -44,17 +44,7 @@ export async function POST(request: Request) {
   const service = await db.service.findUnique({
     where: { id: input.serviceId },
     include: {
-      profile: {
-        select: {
-          bookingEnabled: true,
-          bufferMin: true,
-          travelBufferMin: true,
-          workDays: true,
-          workStart: true,
-          workEnd: true,
-          user: { select: { blockedAt: true } },
-        },
-      },
+      profile: { select: { user: { select: { blockedAt: true } } } },
     },
   });
   if (!service || !service.isActive || service.blocked || service.profile.user.blockedAt) {
@@ -63,13 +53,13 @@ export async function POST(request: Request) {
 
   // Rezervasiya: slot seçilməlidir, boş olmalıdır və ünvan tələb olunan halda yazılmalıdır
   let schedule: { start: Date; end: Date } | null = null;
-  if (service.profile.bookingEnabled) {
+  if (service.bookingEnabled) {
     const day = parseDay(input.day ?? "");
     if (!day || !input.slot) return NextResponse.json({ error: "Vaxt seçin" }, { status: 400 });
     if (service.location === "CUSTOMER" && !input.address) {
       return NextResponse.json({ error: "Ünvanı yazın" }, { status: 400 });
     }
-    schedule = slotRange(service.profile, day, input.slot, service.durationMin ?? DEFAULT_DURATION_MIN, service.location);
+    schedule = slotRange(service, day, input.slot, service.durationMin ?? DEFAULT_DURATION_MIN, service.location);
     if (!schedule || schedule.start.getTime() < Date.now()) {
       return NextResponse.json({ error: "Seçilən vaxt keçərli deyil" }, { status: 400 });
     }

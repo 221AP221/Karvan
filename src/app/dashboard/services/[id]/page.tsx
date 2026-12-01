@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { requirePageAccess } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { parseWorkDays } from "@/lib/booking";
 import { ServiceForm } from "../ServiceForm";
 
 export default async function EditService({ params }: { params: Promise<{ id: string }> }) {
@@ -36,6 +37,12 @@ export default async function EditService({ params }: { params: Promise<{ id: st
           address: service.address ?? "",
           mapUrl: service.mapUrl ?? "",
           gallery: service.gallery.map((g) => g.url),
+          bookingEnabled: service.bookingEnabled,
+          workDays: parseWorkDays(service.workDays),
+          workStart: service.workStart,
+          workEnd: service.workEnd,
+          bufferMin: String(service.bufferMin),
+          travelBufferMin: String(service.travelBufferMin),
         }}
       />
     </div>

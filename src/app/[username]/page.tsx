@@ -406,7 +406,7 @@ export default async function ProfilePage({ params }: Props) {
                         serviceId={service.id}
                         serviceTitle={service.title}
                         fixedPrice={service.priceType === "FIXED"}
-                        booking={profile.bookingEnabled}
+                        booking={service.bookingEnabled}
                         needsAddress={service.location === "CUSTOMER"}
                         t={t}
                       />

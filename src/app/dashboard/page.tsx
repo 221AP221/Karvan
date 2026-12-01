@@ -33,34 +33,46 @@ export default async function Dashboard() {
     db.service.count({ where }),
     db.socialLink.count({ where }),
     db.portfolioItem.count({ where }),
-    // Cari ayın sifarişləri: təqvimdə günlərin yüklənməsi üçün
+    // Cari ayın sifarişləri: təqvimdə günlərin yüklənməsi üçün. İş saatı indi xidmət
+    // səviyyəsində olduğu üçün hansı xidmətin bronu olduğu da lazımdır (FR-REZ-12).
     db.order.findMany({
       where: {
         ...where,
         status: { not: "REJECTED" },
         OR: [{ scheduledAt: { gte: startOfMonth(), lt: nextMonth } }, { scheduledAt: null, createdAt: { gte: startOfMonth(), lt: nextMonth } }],
       },
-      select: { createdAt: true, scheduledAt: true, scheduledEndAt: true },
+      select: {
+        createdAt: true,
+        scheduledAt: true,
+        scheduledEndAt: true,
+        service: { select: { bookingEnabled: true, workStart: true, workEnd: true } },
+      },
     }),
   ]);
   const limit = PLAN_LIMITS[plan].invoicesPerMonth;
   const pageUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/${profile.username}`;
 
   // Aylıq təqvim: günlərə görə sifariş sayı və günün dolub-dolmadığı.
-  // Rezervasiya açıqdırsa, tutulan dəqiqələr iş gününü doldurubsa gün "dolu" sayılır.
-  const workMinutes = Math.max(0, (parseTime(profile.workEnd) ?? 1080) - (parseTime(profile.workStart) ?? 540));
-  const byDay = new Map<number, { orders: number; minutes: number }>();
+  // Hər xidmətin öz iş saatı olduğu üçün günün tutumu — həmin gün bronu olan xidmətlərin iş
+  // pəncərələrinin birləşməsidir (ən erkən başlama → ən gec bitmə); tək ustanın təqvimi üçün
+  // məqbul təxmindir. Heç bir xidmətdə rezervasiya açıq deyilsə "dolu" işarəsi göstərilmir.
+  const byDay = new Map<number, { orders: number; minutes: number; start: number; end: number; bookable: boolean }>();
   for (const o of monthOrders) {
     const day = (o.scheduledAt ?? o.createdAt).getDate();
-    const entry = byDay.get(day) ?? { orders: 0, minutes: 0 };
+    const entry = byDay.get(day) ?? { orders: 0, minutes: 0, start: Infinity, end: -Infinity, bookable: false };
     entry.orders += 1;
     if (o.scheduledAt && o.scheduledEndAt) entry.minutes += (o.scheduledEndAt.getTime() - o.scheduledAt.getTime()) / 60000;
+    if (o.service?.bookingEnabled) {
+      entry.bookable = true;
+      entry.start = Math.min(entry.start, parseTime(o.service.workStart) ?? 540);
+      entry.end = Math.max(entry.end, parseTime(o.service.workEnd) ?? 1080);
+    }
     byDay.set(day, entry);
   }
   const load = [...byDay.entries()].map(([day, v]) => ({
     day,
     orders: v.orders,
-    full: profile.bookingEnabled && workMinutes > 0 && v.minutes >= workMinutes,
+    full: v.bookable && v.end > v.start && v.minutes >= v.end - v.start,
   }));
 
   const steps = [

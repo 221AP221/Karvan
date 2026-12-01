@@ -33,6 +33,13 @@ export type ServiceValues = {
   address: string;
   mapUrl: string;
   gallery: string[];
+  // Rezervasiya (FR-REZ-12): hər xidmətin öz iş günü/saatı/buferi
+  bookingEnabled: boolean;
+  workDays: number[];
+  workStart: string;
+  workEnd: string;
+  bufferMin: string;
+  travelBufferMin: string;
 };
 
 const LOCATIONS = [
@@ -40,6 +47,16 @@ const LOCATIONS = [
   { value: "CUSTOMER", label: "Müştərinin ünvanında" },
   { value: "ONLINE", label: "Onlayn" },
 ] as const;
+
+const WORK_DAYS = [
+  { value: 1, label: "B.e" },
+  { value: 2, label: "Ç.a" },
+  { value: 3, label: "Ç" },
+  { value: 4, label: "C.a" },
+  { value: 5, label: "C" },
+  { value: 6, label: "Ş" },
+  { value: 7, label: "B" },
+];
 
 
 export function ServiceForm({ service }: { service: ServiceValues }) {
@@ -53,6 +70,7 @@ export function ServiceForm({ service }: { service: ServiceValues }) {
   const [location, setLocation] = useState(service.location);
   const [address, setAddress] = useState(service.address);
   const [currency, setCurrency] = useState(service.currency);
+  const [bookingEnabled, setBookingEnabled] = useState(service.bookingEnabled);
   const [variants, setVariants] = useState<string[]>([]);
   const [ai, setAi] = useState<{ busy?: boolean; error?: string }>({});
 
@@ -291,6 +309,66 @@ export function ServiceForm({ service }: { service: ServiceValues }) {
               </label>
             </div>
           )}
+
+          <fieldset className="border-t border-gray-100 pt-5">
+            <label className="flex cursor-pointer items-start gap-3">
+              <input
+                type="checkbox"
+                name="bookingEnabled"
+                checked={bookingEnabled}
+                onChange={(e) => setBookingEnabled(e.target.checked)}
+                className="mt-0.5 h-4 w-4 accent-[var(--brand)]"
+              />
+              <span>
+                <span className="block text-sm font-medium text-gray-900">Bu xidmət üçün müştəri özü vaxt seçsin</span>
+                <span className="block text-xs text-gray-500">
+                  Söndürülübsə, müştəri istədiyi vaxtı sərbəst mətnlə razılaşdırır və siz təsdiqləyirsiniz.
+                </span>
+              </span>
+            </label>
+
+            <div className={`mt-5 flex flex-col gap-5 transition ${bookingEnabled ? "" : "pointer-events-none opacity-40"}`}>
+              <div>
+                <span className="mb-1.5 block text-sm font-medium text-gray-700">İş günləri</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {WORK_DAYS.map((d) => (
+                    <label key={d.value} className="cursor-pointer">
+                      <input type="checkbox" name="workDays" value={d.value} defaultChecked={service.workDays.includes(d.value)} className="peer sr-only" />
+                      <span className="grid h-10 w-12 place-items-center rounded-lg border border-gray-300 text-sm font-medium text-gray-600 transition peer-checked:border-[var(--brand)] peer-checked:bg-[var(--brand)]/10 peer-checked:text-[var(--brand)]">
+                        {d.label}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-1 block text-sm font-medium text-gray-700">İş başlayır</span>
+                  <input name="workStart" type="time" defaultValue={service.workStart} className={inputClass} />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-sm font-medium text-gray-700">İş bitir</span>
+                  <input name="workEnd" type="time" defaultValue={service.workEnd} className={inputClass} />
+                </label>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-1 block text-sm font-medium text-gray-700">Ara (bufer)</span>
+                  <input name="bufferMin" type="number" min={0} max={240} step={5} defaultValue={service.bufferMin} className={inputClass} />
+                  <span className="mt-1 block text-xs text-gray-500">Hər rezervasiyadan sonra bu qədər dəqiqə boş saxlanılır.</span>
+                </label>
+                {location === "CUSTOMER" && (
+                  <label className="block">
+                    <span className="mb-1 block text-sm font-medium text-gray-700">Yol buferi</span>
+                    <input name="travelBufferMin" type="number" min={0} max={240} step={5} defaultValue={service.travelBufferMin} className={inputClass} />
+                    <span className="mt-1 block text-xs text-gray-500">Yalnız “müştərinin ünvanında” xidmətlərə əlavə olunur.</span>
+                  </label>
+                )}
+              </div>
+            </div>
+          </fieldset>
 
           <div className="border-t border-gray-100 pt-5">
             <p className="mb-1.5 text-sm font-medium text-gray-700">

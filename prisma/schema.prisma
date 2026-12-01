@@ -175,13 +175,8 @@ model Profile {
   bankName    String?
   accountName String?
 
-  // Rezervasiya (FR-REZ): könüllüdür — söndürülübsə sifarişdə vaxt sərbəst mətnlə razılaşdırılır
-  bookingEnabled Boolean @default(false)
-  bufferMin      Int     @default(0) // iki rezervasiya arasındakı sabit ara (dəq)
-  travelBufferMin Int    @default(0) // əlavə yol buferi: yalnız müştərinin ünvanında (FR-REZ-08)
-  workDays       String  @default("1,2,3,4,5") // 1 = bazar ertəsi … 7 = bazar
-  workStart      String  @default("09:00")
-  workEnd        String  @default("18:00")
+  // Rezervasiya (FR-REZ): iş günləri/saatı/bufer XİDMƏT səviyyəsinədir (hər xidmətin öz cədvəli
+  // ola bilsin deyə) — aşağıdakı Service modelinə bax. "Bağlı vaxtlar" isə bütün biznes üçün ortaqdır.
   blockedSlots   BlockedSlot[]
 
   socialLinks   SocialLink[]
@@ -270,6 +265,14 @@ model Service {
   // Beh (FR-BEH-01/02/05): null = beh tələb olunmur. Faiz xidmət səviyyəsində təyin olunur.
   depositPercent    Int?
   cancelWindowHours Int @default(24)
+  // Rezervasiya (FR-REZ): hər xidmətin öz iş günləri/saatı/buferi — əvvəllər Profildə idi (daha
+  // aşağı FR-REZ-12). Könüllüdür — söndürülübsə sifarişdə vaxt sərbəst mətnlə razılaşdırılır.
+  bookingEnabled  Boolean @default(false)
+  bufferMin       Int     @default(0) // iki rezervasiya arasındakı sabit ara (dəq)
+  travelBufferMin Int     @default(0) // əlavə yol buferi: yalnız müştərinin ünvanında (FR-REZ-08)
+  workDays        String  @default("1,2,3,4,5") // 1 = bazar ertəsi … 7 = bazar
+  workStart       String  @default("09:00")
+  workEnd         String  @default("18:00")
   isActive       Boolean   @default(true)
   blocked        Boolean   @default(false) // admin moderasiyası: səhifədə və kataloqda görünmür
   position       Int       @default(0)
@@ -302,6 +305,8 @@ model Order {
   scheduledAt    DateTime?
   scheduledEndAt DateTime?
   address        String? // yalnız məkan tipi CUSTOMER olanda (FR-REZ-08)
+  // Satıcı başqa kanaldan (zəng, İnstagram və s.) gələn müştərini özü əlavə edib (FR-REZ-12)
+  addedBySeller  Boolean     @default(false)
 
   invoice Invoice?
 
