@@ -134,20 +134,58 @@ export const en: typeof az = {
     eyebrow: "How it happens",
     title: "From one message — to a whole day",
     text: "See how fast one order wraps up — then how many times that repeats in a day.",
-    timeline: [
-      { time: "09:14", text: "A “can I order this?” DM comes in" },
-      { time: "09:15", text: "The Karvan link is shared, the customer fills the form" },
-      { time: "09:16", text: "The invoice is created automatically, sent with a QR code" },
-    ],
-    quote: {
-      text: "I don't dig through spreadsheets to see who paid anymore.",
-      author: "Nermin, makeup artist",
-    },
-    miniStats: [
-      { value: "+18", label: "orders today" },
-      { value: "2.4 sec", label: "invoice generation time" },
-      { value: "340 ₼", label: "collected today" },
-      { value: "0", label: "manual calculations" },
+    scenarios: [
+      {
+        timeline: [
+          { time: "09:14", text: "A “can I order this?” DM comes in" },
+          { time: "09:15", text: "The Karvan link is shared, the customer fills the form" },
+          { time: "09:16", text: "The invoice is created automatically, sent with a QR code" },
+        ],
+        quote: {
+          text: "I don't dig through spreadsheets to see who paid anymore.",
+          author: "Nermin, makeup artist",
+        },
+        miniStats: [
+          { value: "+18", label: "orders today" },
+          { value: "2.4 sec", label: "invoice generation time" },
+          { value: "340 ₼", label: "collected today" },
+          { value: "0", label: "manual calculations" },
+        ],
+      },
+      {
+        timeline: [
+          { time: "14:02", text: "A “I need a math lesson” DM comes in" },
+          { time: "14:03", text: "The Karvan link is shared, the parent fills the form" },
+          { time: "14:04", text: "The invoice is created automatically, sent to WhatsApp" },
+        ],
+        quote: {
+          text: "I don't message about money after every lesson anymore, the link is enough.",
+          author: "Kamran, math tutor",
+        },
+        miniStats: [
+          { value: "+9", label: "lessons this week" },
+          { value: "1.8 sec", label: "invoice generation time" },
+          { value: "540 ₼", label: "collected this week" },
+          { value: "0", label: "manual calculations" },
+        ],
+      },
+      {
+        timeline: [
+          { time: "07:20", text: "A “I want a personal session” DM comes in" },
+          { time: "07:21", text: "The Karvan link is shared, the customer picks a package" },
+          { time: "07:22", text: "The invoice is created automatically, sent with a QR code" },
+        ],
+        quote: {
+          text: "I got tired of calculating packages by hand, now it's all automatic.",
+          author: "Aysel, fitness coach",
+        },
+        miniStats: [
+          { value: "+12", label: "sessions today" },
+          { value: "3.1 sec", label: "invoice generation time" },
+          { value: "260 ₼", label: "collected today" },
+          { value: "0", label: "manual calculations" },
+        ],
+      },
     ],
   },
 

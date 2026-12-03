@@ -134,20 +134,58 @@ export const tr: typeof az = {
     eyebrow: "Nasıl oluyor",
     title: "Bir mesajdan — bir güne",
     text: "Bir siparişin kaç dakikada bittiğine bakın — sonra bunun gün içinde kaç kez tekrarlandığına.",
-    timeline: [
-      { time: "09:14", text: "“Sipariş vermek istiyorum” DM'i gelir" },
-      { time: "09:15", text: "Karvan linki paylaşılır, müşteri formu doldurur" },
-      { time: "09:16", text: "Fatura otomatik oluşur, QR ile gönderilir" },
-    ],
-    quote: {
-      text: "Artık kimin ödediğini Excel'de aramıyorum.",
-      author: "Nermin, makyaj uzmanı",
-    },
-    miniStats: [
-      { value: "+18", label: "bugünkü sipariş" },
-      { value: "2.4 sn", label: "fatura oluşma süresi" },
-      { value: "340 ₼", label: "bugün toplanan" },
-      { value: "0", label: "manuel hesaplama" },
+    scenarios: [
+      {
+        timeline: [
+          { time: "09:14", text: "“Sipariş vermek istiyorum” DM'i gelir" },
+          { time: "09:15", text: "Karvan linki paylaşılır, müşteri formu doldurur" },
+          { time: "09:16", text: "Fatura otomatik oluşur, QR ile gönderilir" },
+        ],
+        quote: {
+          text: "Artık kimin ödediğini Excel'de aramıyorum.",
+          author: "Nermin, makyaj uzmanı",
+        },
+        miniStats: [
+          { value: "+18", label: "bugünkü sipariş" },
+          { value: "2.4 sn", label: "fatura oluşma süresi" },
+          { value: "340 ₼", label: "bugün toplanan" },
+          { value: "0", label: "manuel hesaplama" },
+        ],
+      },
+      {
+        timeline: [
+          { time: "14:02", text: "“Matematik dersi istiyorum” DM'i gelir" },
+          { time: "14:03", text: "Karvan linki paylaşılır, veli formu doldurur" },
+          { time: "14:04", text: "Fatura otomatik oluşur, WhatsApp'a gönderilir" },
+        ],
+        quote: {
+          text: "Artık her dersten sonra para için yazışmıyorum, link yeterli.",
+          author: "Kamran, matematik özel ders öğretmeni",
+        },
+        miniStats: [
+          { value: "+9", label: "bu hafta ders" },
+          { value: "1.8 sn", label: "fatura oluşma süresi" },
+          { value: "540 ₼", label: "bu hafta toplanan" },
+          { value: "0", label: "manuel hesaplama" },
+        ],
+      },
+      {
+        timeline: [
+          { time: "07:20", text: "“Özel ders istiyorum” DM'i gelir" },
+          { time: "07:21", text: "Karvan linki paylaşılır, müşteri paket seçer" },
+          { time: "07:22", text: "Fatura otomatik oluşur, QR ile gönderilir" },
+        ],
+        quote: {
+          text: "Paketleri elle hesaplamaktan yoruldum, artık hepsi otomatik.",
+          author: "Aysel, fitness koçu",
+        },
+        miniStats: [
+          { value: "+12", label: "bugünkü seans" },
+          { value: "3.1 sn", label: "fatura oluşma süresi" },
+          { value: "260 ₼", label: "bugün toplanan" },
+          { value: "0", label: "manuel hesaplama" },
+        ],
+      },
     ],
   },
 
