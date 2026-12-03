@@ -46,7 +46,7 @@ export const az = {
     text: "Sosial şəbəkə bio-nuza bir link qoyun. Müştəri qiyməti görür, bir kliklə sifariş verir, faktura özü gedir, ödəniş paneldə görünür.",
     primary: "Pulsuz səhifə yarat",
     secondary: "Canlı demoya bax",
-    note: "Kart tələb olunmur · 3 dəqiqəyə hazır · Komissiya yoxdur · 24/7 sifariş qəbulu",
+    note: "Kart tələb olunmur · 3 dəqiqəyə hazır · 0 ₼-la başla · Komissiya yoxdur · 24/7 sifariş qəbulu",
     phone: {
       name: "Leyla Həsənova",
       role: "Makiyaj ustası · Bakı",

@@ -45,7 +45,7 @@ export const en: typeof az = {
     text: "Put one link in your social media bio. Customers see your prices, order in one click, the invoice goes out automatically and the payment shows up in your dashboard.",
     primary: "Create your free page",
     secondary: "See the live demo",
-    note: "No card needed · Ready in 3 minutes · No commission · Orders 24/7",
+    note: "No card needed · Ready in 3 minutes · Free to start · No commission · Orders 24/7",
     phone: {
       name: "Leyla Hasanova",
       role: "Makeup artist · Baku",

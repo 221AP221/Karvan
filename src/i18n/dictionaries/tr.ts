@@ -45,7 +45,7 @@ export const tr: typeof az = {
     text: "Sosyal medya biyografinize tek bir link koyun. Müşteri fiyatı görür, tek tıkla sipariş verir, fatura kendiliğinden gider, ödeme panelinizde görünür.",
     primary: "Ücretsiz sayfa oluştur",
     secondary: "Canlı demoyu gör",
-    note: "Kart gerekmez · 3 dakikada hazır · Komisyon yok · 7/24 sipariş",
+    note: "Kart gerekmez · 3 dakikada hazır · 0 ₼ ile başla · Komisyon yok · 7/24 sipariş",
     phone: {
       name: "Leyla Həsənova",
       role: "Makyaj sanatçısı · Bakü",
