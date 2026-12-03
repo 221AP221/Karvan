@@ -45,7 +45,7 @@ export const en: typeof az = {
     text: "Put one link in your social media bio. Customers see your prices, order in one click, the invoice goes out automatically and the payment shows up in your dashboard.",
     primary: "Create your free page",
     secondary: "See the live demo",
-    note: "No card needed · Ready in 3 minutes · No commission",
+    note: "No card needed · Ready in 3 minutes · No commission · Orders 24/7",
     phone: {
       name: "Leyla Hasanova",
       role: "Makeup artist · Baku",
@@ -130,6 +130,27 @@ export const en: typeof az = {
     ],
   },
 
+  orderStory: {
+    eyebrow: "How it happens",
+    title: "From one message — to a whole day",
+    text: "See how fast one order wraps up — then how many times that repeats in a day.",
+    timeline: [
+      { time: "09:14", text: "A “can I order this?” DM comes in" },
+      { time: "09:15", text: "The Karvan link is shared, the customer fills the form" },
+      { time: "09:16", text: "The invoice is created automatically, sent with a QR code" },
+    ],
+    quote: {
+      text: "I don't dig through spreadsheets to see who paid anymore.",
+      author: "Nermin, makeup artist",
+    },
+    miniStats: [
+      { value: "+18", label: "orders today" },
+      { value: "2.4 sec", label: "invoice generation time" },
+      { value: "340 ₼", label: "collected today" },
+      { value: "0", label: "manual calculations" },
+    ],
+  },
+
   steps: {
     eyebrow: "How it works",
     title: "Four steps to your first payment",
@@ -173,14 +194,6 @@ export const en: typeof az = {
       {
         title: "Payment tracking",
         text: "Earned, pending and overdue amounts, plus polite reminders for late payers.",
-      },
-      {
-        title: "Analytics",
-        text: "Where visitors come from, which service sells best and your conversion rate.",
-      },
-      {
-        title: "Services directory",
-        text: "Get found even without your bio link: customers discover you through search.",
       },
     ],
   },

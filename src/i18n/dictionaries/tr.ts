@@ -45,7 +45,7 @@ export const tr: typeof az = {
     text: "Sosyal medya biyografinize tek bir link koyun. Müşteri fiyatı görür, tek tıkla sipariş verir, fatura kendiliğinden gider, ödeme panelinizde görünür.",
     primary: "Ücretsiz sayfa oluştur",
     secondary: "Canlı demoyu gör",
-    note: "Kart gerekmez · 3 dakikada hazır · Komisyon yok",
+    note: "Kart gerekmez · 3 dakikada hazır · Komisyon yok · 7/24 sipariş",
     phone: {
       name: "Leyla Həsənova",
       role: "Makyaj sanatçısı · Bakü",
@@ -130,6 +130,27 @@ export const tr: typeof az = {
     ],
   },
 
+  orderStory: {
+    eyebrow: "Nasıl oluyor",
+    title: "Bir mesajdan — bir güne",
+    text: "Bir siparişin kaç dakikada bittiğine bakın — sonra bunun gün içinde kaç kez tekrarlandığına.",
+    timeline: [
+      { time: "09:14", text: "“Sipariş vermek istiyorum” DM'i gelir" },
+      { time: "09:15", text: "Karvan linki paylaşılır, müşteri formu doldurur" },
+      { time: "09:16", text: "Fatura otomatik oluşur, QR ile gönderilir" },
+    ],
+    quote: {
+      text: "Artık kimin ödediğini Excel'de aramıyorum.",
+      author: "Nermin, makyaj uzmanı",
+    },
+    miniStats: [
+      { value: "+18", label: "bugünkü sipariş" },
+      { value: "2.4 sn", label: "fatura oluşma süresi" },
+      { value: "340 ₼", label: "bugün toplanan" },
+      { value: "0", label: "manuel hesaplama" },
+    ],
+  },
+
   steps: {
     eyebrow: "Nasıl çalışır",
     title: "4 adımda ilk ödemeye",
@@ -173,14 +194,6 @@ export const tr: typeof az = {
       {
         title: "Ödeme takibi",
         text: "Kazanılan, beklenen ve geciken tutarlar. Gecikenlere kibar hatırlatma.",
-      },
-      {
-        title: "Analitik",
-        text: "Ziyaretçiler nereden geliyor, hangi hizmet satıyor, dönüşüm oranı kaç.",
-      },
-      {
-        title: "Hizmet kataloğu",
-        text: "Bio linkiniz olmadan da bulunun: müşteriler sizi aramada görür.",
       },
     ],
   },

@@ -46,7 +46,7 @@ export const az = {
     text: "Sosial şəbəkə bio-nuza bir link qoyun. Müştəri qiyməti görür, bir kliklə sifariş verir, faktura özü gedir, ödəniş paneldə görünür.",
     primary: "Pulsuz səhifə yarat",
     secondary: "Canlı demoya bax",
-    note: "Kart tələb olunmur · 3 dəqiqəyə hazır · Komissiya yoxdur",
+    note: "Kart tələb olunmur · 3 dəqiqəyə hazır · Komissiya yoxdur · 24/7 sifariş qəbulu",
     phone: {
       name: "Leyla Həsənova",
       role: "Makiyaj ustası · Bakı",
@@ -131,6 +131,27 @@ export const az = {
     ],
   },
 
+  orderStory: {
+    eyebrow: "Necə baş verir",
+    title: "Bir mesajdan — bir günə",
+    text: "Bir sifarişin neçə dəqiqəyə bitdiyinə baxın — sonra bunu gün ərzində neçə dəfə təkrarlandığına.",
+    timeline: [
+      { time: "09:14", text: "“Sifariş etmək istəyirəm” DM-i gəlir" },
+      { time: "09:15", text: "Karvan linki paylaşılır, müştəri formu doldurur" },
+      { time: "09:16", text: "Faktura avtomatik yaranır, QR ilə göndərilir" },
+    ],
+    quote: {
+      text: "Artıq kimin ödədiyini Excel-də axtarmıram.",
+      author: "Nərmin, makiyaj ustası",
+    },
+    miniStats: [
+      { value: "+18", label: "sifariş bu gün" },
+      { value: "2.4 san", label: "faktura yaranma vaxtı" },
+      { value: "340 ₼", label: "bu gün yığılan" },
+      { value: "0", label: "əl hesablama" },
+    ],
+  },
+
   steps: {
     eyebrow: "Necə işləyir",
     title: "4 addımda ilk ödənişə",
@@ -174,14 +195,6 @@ export const az = {
       {
         title: "Ödəniş izləmə",
         text: "Qazanılan, gözlənilən və gecikən məbləğlər. Gecikənə nəzakətli xatırlatma.",
-      },
-      {
-        title: "Analitika",
-        text: "Ziyarətçilər haradan gəlir, hansı xidmət satır, konversiya neçə faizdir.",
-      },
-      {
-        title: "Xidmətlər kataloqu",
-        text: "Bio linkiniz olmadan da tapılın: müştəri sizi axtarışda görür.",
       },
     ],
   },
