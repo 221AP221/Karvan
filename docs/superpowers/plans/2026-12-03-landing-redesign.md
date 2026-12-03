@@ -142,7 +142,7 @@ git commit -m "content: add orderStory copy, extend hero note, trim features to 
 - [ ] **Step 1: Create `src/components/landing/OrderStory.tsx`** with a default export... (named export) `OrderStory({ t }: { t: import("@/i18n/server").Dict["orderStory"] })` that renders, inside a `<SectionTitle eyebrow={t.eyebrow} title={t.title} text={t.text} />` followed by three stacked, mobile-first blocks in a single `max-w-2xl mx-auto` column (no responsive multi-column — this section is deliberately a single narrative column at every width per the design doc):
   1. `t.timeline.map(...)` rendered as a vertical list, each item showing `time` then `text`, with the **last item visually emphasized** (bolder weight / stronger background — reuse the violet/pink brand tones, e.g. `bg-[var(--brand)]/10` on the last item only, `bg-gray-50 dark:bg-white/[0.03]` on the others).
   2. `t.quote` rendered as a single centered card using the existing final-CTA gradient treatment (`bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-600 text-white`, rounded-2xl, padding), with `t.quote.text` bold and `t.quote.author` smaller/muted below it.
-  3. `t.miniStats.map(...)` rendered as a `grid grid-cols-2 gap-3` (stays 2x2 at every width, per design doc — do not add a `sm:grid-cols-4`), each cell showing `value` (large, bold) over `label` (small, muted), consistent with the existing "Rəqəmlər" stat styling being removed in Task 4 (reuse its `font-display text-4xl font-bold` treatment for `value`, scaled down to fit a 2-col cell, e.g. `text-3xl`).
+  3. `t.miniStats.map(...)` rendered as a `grid grid-cols-2 sm:grid-cols-4 gap-3` (4 side-by-side on `sm` and up, per the owner's revised call; 2x2 only below `sm`), each cell showing `value` (large, bold) over `label` (small, muted), consistent with the existing "Rəqəmlər" stat styling being removed in Task 4 (reuse its `font-display text-4xl font-bold` treatment for `value`, scaled down to fit the cell, e.g. `text-2xl sm:text-3xl`).
   Wrap the whole three-block stack (or each block) in `Appear stagger={0.08}` for entrance animation, matching how other sections in `LandingPage.tsx` animate.
 
 - [ ] **Step 2: Run typecheck**
@@ -180,7 +180,7 @@ git commit -m "feat: add OrderStory landing section component"
 
 - [ ] **Step 4: Delete the now-unused `ChatMock` and `InvoiceMock` functions** (`LandingPage.tsx:135-194`) and remove any icon imports that were only used by them (check `CheckCheck` and `QrCode` against the rest of the file — `npm run build`'s ESLint pass will flag unused imports if any remain).
 
-- [ ] **Step 5: Move the "AI" section** (currently `<section id="ai" ...>`, around `LandingPage.tsx:363-374`) to immediately after the "Etibar zolağı" marquee section and before the `<OrderStory />` section from Step 3. Keep its JSX unchanged, only its position in the file moves.
+- [ ] **Step 5: Move the "AI" section** (currently `<section id="ai" ...>`, around `LandingPage.tsx:363-374`) to immediately after the `<OrderStory />` section from Step 3 (and before "İmkanlar") — i.e. final order is Hero → Etibar zolağı → OrderStory → AI → İmkanlar (owner swapped the AI/OrderStory order from the original design doc draft; `<OrderStory />` sits directly after the marquee section, AI comes right after it). Keep its JSX unchanged, only its position in the file moves.
 
 - [ ] **Step 6: Move the "Necə işləyir" section** (currently `<section id="nece-isleyir" ...>`, around `LandingPage.tsx:323-337`) to immediately after the "İmkanlar" section (after Step 7 below). Keep its JSX unchanged, only its position moves.
 
@@ -201,7 +201,7 @@ Expected: no errors
 Run: `npm run build`
 Expected: succeeds, no ESLint unused-import/variable warnings
 
-- [ ] **Step 11: Manual visual check** — run `npm run dev`, open the landing page in a desktop viewport and a 390px-wide mobile viewport (via the Browser pane's `resize_window` or equivalent), and confirm in this order, top to bottom: Hero → Etibar zolağı (marquee) → AI demo → OrderStory → İmkanlar (4 cards) → Necə işləyir → Qiymətlər → FAQ → Son çağırış. Confirm no section is empty, duplicated, or visually broken in either viewport, and that dark mode (toggle via the existing `ThemeToggle`) renders correctly on the new/moved sections.
+- [ ] **Step 11: Manual visual check** — run `npm run dev`, open the landing page in a desktop viewport and a 390px-wide mobile viewport (via the Browser pane's `resize_window` or equivalent), and confirm in this order, top to bottom: Hero → Etibar zolağı (marquee) → OrderStory → AI demo → İmkanlar (4 cards) → Necə işləyir → Qiymətlər → FAQ → Son çağırış. Confirm no section is empty, duplicated, or visually broken in either viewport, and that dark mode (toggle via the existing `ThemeToggle`) renders correctly on the new/moved sections.
 
 - [ ] **Step 12: Commit**
 

@@ -72,11 +72,7 @@ Yuxarıdan aşağı, bu sırayla:
    bölmə kimi deyil — kiçik, incə mətn/badge zolağı kimi (dəqiq yer və
    vizual builder-in çağırışı, amma **itirilə bilməz** — sahib açıq şəkildə
    təsdiqlədi).
-3. **AI demo** — indi səhifənin aşağısında (~8-ci bölmə) idi, **3-cü yerə
-   köçürülür**. Mövcud `AiDemo` komponenti istifadə olunur, qara fon (`bg-gray-950`)
-   saxlanıla bilər və ya hero-ya yaxın keçid üçün yumşaldıla bilər (builder-in
-   çağırışı).
-4. **YENİ bölmə — "Bir mesajdan — bir günə"** — indiki `ChatMock`/`InvoiceMock`
+3. **YENİ bölmə — "Bir mesajdan — bir günə"** — indiki `ChatMock`/`InvoiceMock`
    müqayisəsinin yerinə. Üç hissəli axın (brauzerdə təsdiqlənmiş wireframe
    əsasında):
    - Yuxarı: 3-4 addımlı canlı sifariş xətti (saat möhürləri ilə, son addım
@@ -86,7 +82,15 @@ Yuxarıdan aşağı, bu sırayla:
      "körpü" rolunda, vizual fasilə yaradır.
    - Aşağı: 4 mini-stat kartı (bu gün sifariş sayı, faktura yaranma vaxtı,
      yığılan məbləğ, əl hesablama sayı) — indiki "Rəqəmlər" bölməsinin əvəzinə.
-   - Mobildə eyni sıra, tək sütun.
+     Masaüstündə **4-ü yan-yana, tək sırada** (sahib təsdiqlədi); dar ekranlarda
+     2x2-yə düşə bilər.
+   - Mobildə timeline/sitat tək sütun, mini-statlar yuxarıda qeyd olunduğu kimi
+     kiçik ekranda 2x2-yə düşür.
+4. **AI demo** — indi səhifənin aşağısında (~8-ci bölmə) idi, **4-cü yerə
+   köçürülür** (yeni "Bir mesajdan — bir günə" bölməsindən dərhal sonra —
+   sahib iki bölmənin yerini bu cür dəyişdirdi). Mövcud `AiDemo` komponenti
+   istifadə olunur, qara fon (`bg-gray-950`) saxlanıla bilər və ya yuxarıdakı
+   açıq fonlu bölmədən keçid üçün yumşaldıla bilər (builder-in çağırışı).
 5. **İmkanlar** — indiki `FeatureCard` grid-i saxlanılır, amma indiki 6 kartdan
    builder məzmuna görə azalda bilər (brauzer sessiyasında sahib "İmkan 1,
    İmkan 2" dedi — bunun 2 kartlıq minimal grid demək olduğunu, yoxsa indiki

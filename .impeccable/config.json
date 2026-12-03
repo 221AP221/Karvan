@@ -8,6 +8,15 @@
         "value": "animate-bounce (tailwind)",
         "createdAt": "2026-11-21T10:20:39.341Z",
         "reason": "typing-indicator dots: literal messenger-app convention (iMessage/WhatsApp), not decorative bounce"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/components/landing/LandingPage.tsx"
+        ],
+        "createdAt": "2026-12-03T12:39:40.047Z",
+        "reason": "user confirmed: violet/pink brand gradient is the intentional, existing brand palette - design doc 2026-12-03-landing-redesign-design.md explicitly keeps colors unchanged (non-goal)"
       }
     ]
   }
