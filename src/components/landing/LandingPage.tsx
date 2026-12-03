@@ -5,9 +5,7 @@ import {
   Briefcase,
   Brush,
   Camera,
-  ChartColumn,
   Check,
-  CheckCheck,
   Clapperboard,
   Crown,
   Dumbbell,
@@ -15,16 +13,13 @@ import {
   GraduationCap,
   Hand,
   Languages,
-  LayoutGrid,
   Link2,
   Megaphone,
   Palette,
   PenTool,
   Plus,
-  QrCode,
   Receipt,
   Rocket,
-  Search,
   Send,
   ShoppingBag,
   Smartphone,
@@ -41,11 +36,11 @@ import { HeroHeadline } from "@/components/landing/HeroHeadline";
 import { HeroPhone } from "@/components/landing/HeroPhone";
 import { IconBadge } from "@/components/landing/IconBadge";
 import { Marquee } from "@/components/landing/Marquee";
+import { OrderStory } from "@/components/landing/OrderStory";
 import { SectionTitle } from "@/components/landing/SectionTitle";
 import { SmoothScroll } from "@/components/landing/SmoothScroll";
 import { StepsTimeline } from "@/components/landing/StepsTimeline";
 import Magnet from "@/components/reactbits/Magnet";
-import ScrollReveal from "@/components/reactbits/ScrollReveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CATALOG_PATH, HOME_PATH, type Locale, SITE_URL } from "@/i18n/config";
 import type { Dict } from "@/i18n/server";
@@ -54,7 +49,7 @@ import { jsonLdScript } from "@/lib/seo";
 
 const NICHE_ICONS = [Brush, GraduationCap, PenTool, Megaphone, Camera, Hand, Dumbbell, Brain, Briefcase, Send, Clapperboard, Languages];
 const STEP_ICONS = [Palette, Link2, Receipt, TrendingUp];
-const FEATURE_ICONS = [Smartphone, ShoppingBag, FileText, Wallet, ChartColumn, LayoutGrid];
+const FEATURE_ICONS = [Smartphone, ShoppingBag, FileText, Wallet];
 const PLAN_KEYS = ["FREE", "PRO", "PRO_MAX"] as const;
 const PLAN_ICONS = [Rocket, BadgeCheck, Crown];
 
@@ -121,69 +116,6 @@ function StructuredData({ t, locale }: { t: Dict; locale: Locale }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(data)} />;
 }
 
-// "Əvvəl": DM yazışması
-// Qutu/kart yoxdur — birbaşa səhifə fonunda, xətlərlə (rule) ayrılmış açıq kompozisiya.
-function ChatMock({ t }: { t: Dict["compare"] }) {
-  return (
-    <div>
-      <div className="flex items-center gap-3 border-b border-gray-200 pb-4 dark:border-white/10">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-gray-900 text-xs font-bold text-white dark:bg-white dark:text-gray-900">N</span>
-        <div className="leading-tight">
-          <p className="text-sm font-semibold">nermin.a</p>
-          <p className="text-xs text-gray-400">Direct</p>
-        </div>
-      </div>
-      <ul className="flex flex-col gap-2 pt-4 text-sm">
-        {t.chat.map((m, i) => (
-          <li key={i} className={`max-w-[80%] rounded-2xl px-3.5 py-2 ${m.me ? "self-end rounded-br-md bg-gray-900 text-white dark:bg-white/15" : "self-start rounded-bl-md bg-gray-100 text-gray-800 dark:bg-white/10 dark:text-gray-100"}`}>
-            {m.text}
-          </li>
-        ))}
-        <li className="flex w-fit items-center gap-1 self-start rounded-2xl rounded-bl-md bg-gray-100 px-3.5 py-3 dark:bg-white/10" aria-hidden>
-          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-gray-400 [animation-delay:-0.3s]" />
-          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-gray-400 [animation-delay:-0.15s]" />
-          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-gray-400" />
-        </li>
-      </ul>
-    </div>
-  );
-}
-
-// "Karvan ilə": qutu yoxdur — kağız qəbz kimi, sadəcə xətlərlə bölünmüş sətirlər.
-function InvoiceMock({ t }: { t: Dict["compare"] }) {
-  return (
-    <div>
-      <div className="flex items-start justify-between border-b border-gray-200 pb-4 dark:border-white/10">
-        <div>
-          <p className="text-xs uppercase tracking-wider text-gray-400">{t.invoice.label}</p>
-          <p className="text-sm font-semibold tabular-nums">LEY-2026-0042</p>
-        </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-          <CheckCheck size={13} strokeWidth={2.5} aria-hidden /> {t.invoice.status}
-        </span>
-      </div>
-      <div className="flex justify-between border-b border-dashed border-gray-200 py-3 text-sm dark:border-white/10">
-        <span>{t.invoice.service}</span>
-        <span className="tabular-nums">40,00 AZN</span>
-      </div>
-      <div className="flex items-end justify-between py-3">
-        <span className="text-sm text-gray-500">{t.invoice.total}</span>
-        <span className="text-2xl font-bold tabular-nums">40,00 AZN</span>
-      </div>
-      <div className="flex items-center gap-3 border-t border-gray-200 pt-4 dark:border-white/10">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-gray-900 text-white">
-          <QrCode size={28} strokeWidth={1.6} aria-hidden />
-        </span>
-        <span className="text-xs leading-relaxed text-gray-500">Kapital Bank · 4169 •••• 1234 · IBAN AZ21••••</span>
-      </div>
-      <div className="mt-5 flex items-center justify-between gap-3 border-y border-gray-200 py-3 text-sm dark:border-white/10">
-        <span className="text-gray-700 dark:text-gray-300">{t.invoice.claimed}</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">{t.invoice.confirm}</span>
-      </div>
-    </div>
-  );
-}
-
 export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
   const catalog = CATALOG_PATH[locale];
   return (
@@ -246,69 +178,48 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
           </div>
         </section>
 
-        <section aria-label={t.features.eyebrow} className="border-y border-gray-100 bg-gray-50/80 py-8 dark:border-white/5 dark:bg-white/[0.02]">
+        <section aria-label={t.features.eyebrow} className="border-y border-gray-100 bg-gray-50/80 py-6 dark:border-white/5 dark:bg-white/[0.02]">
           <Marquee
             rows={[0, 6].map((start) => t.niches.slice(start, start + 6).map((label, i) => ({ label, icon: NICHE_ICONS[start + i] })))}
             more={{ label: t.nichesMore, href: catalog }}
           />
         </section>
 
-        {/* Rəqəmlər */}
-        <section className="mx-auto max-w-6xl px-4 py-20">
-          <Appear stagger={0.08} className="grid grid-cols-2 gap-y-10 md:grid-cols-4">
-            {t.stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="font-display text-4xl font-bold tracking-tight sm:text-6xl">{s.value}</p>
-                <p className="mt-2 text-sm text-gray-500 sm:text-base dark:text-gray-400">{s.label}</p>
-              </div>
-            ))}
-          </Appear>
+        {/* Bir mesajdan — bir günə */}
+        <section className="mx-auto max-w-6xl px-4 py-28">
+          <OrderStory t={t.orderStory} />
         </section>
 
-        {/* Böyük bəyanat + kataloqa keçid */}
-        <section className="mx-auto max-w-5xl px-4 pb-20">
-          <ScrollReveal
-            baseOpacity={0.22}
-            enableBlur={false}
-            baseRotation={0}
-            wordAnimationEnd="center 55%"
-            containerClassName="text-center"
-            textClassName="text-balance font-display text-3xl font-bold leading-snug tracking-tight sm:text-5xl sm:leading-tight"
-          >
-            {t.statement}
-          </ScrollReveal>
-          <Appear className="mt-10 flex flex-col items-center gap-4 text-center">
-            <p className="max-w-xl text-pretty text-gray-600 dark:text-gray-400">{t.catalogCta.text}</p>
-            <Link
-              href={catalog}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-gray-900 bg-gray-900 px-7 py-3.5 font-semibold text-white shadow-xl shadow-gray-900/15 transition hover:-translate-y-0.5 dark:border-white dark:bg-white dark:text-gray-900"
-            >
-              <Search size={18} strokeWidth={2} aria-hidden />
-              {t.catalogCta.button}
-              <ArrowRight size={18} strokeWidth={2} className="transition-transform group-hover:translate-x-1" aria-hidden />
-            </Link>
-          </Appear>
-        </section>
-
-        {/* Fərq: DM yazışması kiçik və solğun qalır, Karvan fakturası böyük, canlı və önə çıxmış görünür —
-            tərəzinin hansı tərəfə əyildiyi mətn oxunmadan, kompozisiyadan özü görünsün deyə. */}
-        <section className="mx-auto max-w-6xl px-4 pb-28">
-          <SectionTitle eyebrow={t.compare.eyebrow} title={t.compare.title} />
-          <div className="mt-14 grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-            <Appear className="lg:col-span-5">
-              <div className="grayscale-[60%] saturate-50 opacity-75 lg:origin-top-right lg:scale-[0.94]">
-                <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gray-400">{t.compare.before}</p>
-                <ChatMock t={t.compare} />
-              </div>
-            </Appear>
-            <Appear delay={0.1} className="lg:col-span-7">
-              <div className="relative lg:origin-top-left lg:scale-[1.05]">
-                <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[var(--brand)]/10 blur-2xl" />
-                <p className="mb-3 text-base font-bold uppercase tracking-wider text-[var(--brand)]">{t.compare.after}</p>
-                <InvoiceMock t={t.compare} />
-              </div>
+        {/* AI */}
+        <section id="ai" className="relative overflow-hidden bg-gray-950 py-28 text-white">
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <div className="animate-blob absolute -left-20 top-0 h-96 w-96 rounded-full bg-violet-600/30 blur-3xl" />
+            <div className="animate-blob absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-pink-600/25 blur-3xl" style={{ animationDelay: "-9s" }} />
+          </div>
+          <div className="relative mx-auto max-w-6xl px-4">
+            <SectionTitle dark eyebrow={<><Sparkles size={16} strokeWidth={1.75} aria-hidden /> {t.ai.eyebrow}</>} title={t.ai.title} text={t.ai.text} />
+            <Appear delay={0.1} className="mt-14">
+              <AiDemo t={t.ai.demo} />
             </Appear>
           </div>
+        </section>
+
+        {/* İmkanlar: ilkin halda yalnız ikonlar görünür; üzərinə gələndə başlıq, sonra mətn bir-bir açılır. */}
+        <section id="imkanlar" className="mx-auto max-w-6xl px-4 py-28">
+          <SectionTitle eyebrow={t.features.eyebrow} title={t.features.title} text={t.features.text} />
+          <Appear stagger={0.08} className="mt-16 grid gap-5 sm:grid-cols-2">
+            {t.features.items.map((f, i) => {
+              const Icon = FEATURE_ICONS[i];
+              return (
+                <FeatureCard
+                  key={f.title}
+                  icon={<Icon size={30} strokeWidth={1.6} className="text-[var(--brand)]" aria-hidden />}
+                  title={f.title}
+                  text={f.text}
+                />
+              );
+            })}
+          </Appear>
         </section>
 
         {/* Necə işləyir */}
@@ -324,43 +235,6 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                 })}
               />
             </div>
-          </div>
-        </section>
-
-        {/* İmkanlar: ilkin halda yalnız ikonlar görünür; üzərinə gələndə başlıq, sonra mətn bir-bir açılır. */}
-        <section id="imkanlar" className="mx-auto max-w-6xl px-4 py-28">
-          <SectionTitle eyebrow={t.features.eyebrow} title={t.features.title} text={t.features.text} />
-          <Appear stagger={0.08} className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.features.items.map((f, i) => {
-              const lead = i === 0 || i === 3;
-              return (
-                <FeatureCard
-                  key={f.title}
-                  icon={(() => {
-                    // Çərçivəsiz ikon: kartın öz sərhədi var, ikinci qutu artıq idi
-                    const Icon = FEATURE_ICONS[i];
-                    return <Icon size={lead ? 34 : 30} strokeWidth={1.6} className="text-[var(--brand)]" aria-hidden />;
-                  })()}
-                  title={f.title}
-                  text={f.text}
-                  lead={lead}
-                />
-              );
-            })}
-          </Appear>
-        </section>
-
-        {/* AI */}
-        <section id="ai" className="relative overflow-hidden bg-gray-950 py-28 text-white">
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="animate-blob absolute -left-20 top-0 h-96 w-96 rounded-full bg-violet-600/30 blur-3xl" />
-            <div className="animate-blob absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-pink-600/25 blur-3xl" style={{ animationDelay: "-9s" }} />
-          </div>
-          <div className="relative mx-auto max-w-6xl px-4">
-            <SectionTitle dark eyebrow={<><Sparkles size={16} strokeWidth={1.75} aria-hidden /> {t.ai.eyebrow}</>} title={t.ai.title} text={t.ai.text} />
-            <Appear delay={0.1} className="mt-14">
-              <AiDemo t={t.ai.demo} />
-            </Appear>
           </div>
         </section>
 
