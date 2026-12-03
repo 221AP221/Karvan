@@ -27,8 +27,8 @@ export function Header({ locale, nav, common, paths, onHome = true }: Props) {
   const anchor = (id: string) => (onHome ? `#${id}` : `${home === "/" ? "" : home}/#${id}`);
 
   const items = [
-    { href: anchor("nece-isleyir"), label: nav.how },
     { href: anchor("imkanlar"), label: nav.features },
+    { href: anchor("nece-isleyir"), label: nav.how },
     { href: CATALOG_PATH[locale], label: nav.catalog, page: true },
     { href: anchor("qiymetler"), label: nav.pricing },
     { href: anchor("suallar"), label: nav.faq },
