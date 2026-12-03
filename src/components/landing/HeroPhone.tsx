@@ -3,9 +3,8 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BatteryFull, Check, FileText, ShoppingBag, SignalHigh, Wifi } from "lucide-react";
+import { BatteryFull, SignalHigh, Wifi } from "lucide-react";
 import { useRef } from "react";
-import { IconBadge } from "./IconBadge";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -18,41 +17,6 @@ export type PhoneText = {
   cards: { order: string; orderValue: string; invoice: string; paid: string };
 };
 
-function cards(t: PhoneText) {
-  return [
-    {
-      position: "-left-4 -top-6 sm:-left-28 sm:top-24",
-      speed: -60,
-      className: "border border-gray-200 bg-white/95",
-      icon: <IconBadge icon={ShoppingBag} size="sm" />,
-      label: t.cards.order,
-      value: t.cards.orderValue,
-    },
-    {
-      position: "-right-28 top-[52%] hidden sm:block",
-      speed: -110,
-      className: "border border-gray-200 bg-white/95",
-      icon: <IconBadge icon={FileText} size="sm" tone="info" />,
-      label: t.cards.invoice,
-      value: "LEY-2026-0042",
-      mono: true,
-    },
-    {
-      position: "-bottom-6 left-4 sm:-left-8",
-      speed: -30,
-      className: "bg-emerald-600 text-white shadow-emerald-600/30",
-      icon: (
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/20 ring-1 ring-white/30">
-          <Check size={18} strokeWidth={2.5} aria-hidden />
-        </span>
-      ),
-      label: t.cards.paid,
-      labelClass: "text-emerald-100",
-      value: "+40,00 AZN",
-    },
-  ];
-}
-
 // Hero telefonu: giriş animasiyası, siçana görə 3D əyilmə, scroll zamanı parallaks.
 export function HeroPhone({ t }: { t: PhoneText }) {
   const root = useRef<HTMLDivElement>(null);
@@ -60,48 +24,23 @@ export function HeroPhone({ t }: { t: PhoneText }) {
   useGSAP(
     () => {
       const phone = root.current!.querySelector<HTMLElement>("[data-phone]")!;
-      const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
 
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set([phone, ...cards], { autoAlpha: 1 });
+        gsap.set(phone, { autoAlpha: 1 });
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-        intro
-          .fromTo(
-            phone,
-            { autoAlpha: 0, y: 120, rotateX: 25, rotateZ: -6, scale: 0.9 },
-            { autoAlpha: 1, y: 0, rotateX: 0, rotateZ: 0, scale: 1, duration: 1.1 },
-            0,
-          )
-          .fromTo(
-            cards,
-            { autoAlpha: 0, scale: 0.6, y: 40 },
-            { autoAlpha: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.6)", stagger: 0.18 },
-            0.5,
-          );
+        gsap.fromTo(
+          phone,
+          { autoAlpha: 0, y: 120, rotateX: 25, rotateZ: -6, scale: 0.9 },
+          { autoAlpha: 1, y: 0, rotateX: 0, rotateZ: 0, scale: 1, duration: 1.1, ease: "expo.out" },
+        );
 
-        // Kartlar müstəqil şəkildə yüngülcə üzür
-        cards.forEach((card, i) => {
-          gsap.to(card.firstElementChild, {
-            y: -12,
-            duration: 2.4 + i * 0.6,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-            delay: i * 0.4,
-          });
-        });
-
-        // Scroll parallaksı: telefon və kartlar müxtəlif sürətlə hərəkət edir
+        // Scroll parallaksı
         const scroll = { trigger: root.current, start: "top 30%", end: "bottom top", scrub: 1 };
         gsap.to(phone, { yPercent: 18, rotateZ: 4, ease: "none", scrollTrigger: scroll });
-        cards.forEach((card) => {
-          gsap.to(card, { y: Number(card.dataset.speed), ease: "none", scrollTrigger: scroll });
-        });
       });
 
       // Masaüstündə siçana görə 3D əyilmə
@@ -170,18 +109,6 @@ export function HeroPhone({ t }: { t: PhoneText }) {
           ))}
         </div>
       </div>
-
-      {cards(t).map((card) => (
-        <div key={card.label} data-card data-speed={card.speed} className={`invisible absolute ${card.position}`}>
-          <div className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-gray-900 shadow-xl backdrop-blur ${card.className}`}>
-            {card.icon}
-            <span className="text-left">
-              <span className={`block text-xs ${card.labelClass ?? "text-gray-500"}`}>{card.label}</span>
-              <span className={`block text-sm font-semibold ${card.mono ? "tabular-nums" : ""}`}>{card.value}</span>
-            </span>
-          </div>
-        </div>
-      ))}
     </div>
   );
 }

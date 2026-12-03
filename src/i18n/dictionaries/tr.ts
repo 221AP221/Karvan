@@ -132,7 +132,7 @@ export const tr: typeof az = {
 
   orderStory: {
     eyebrow: "Nasıl oluyor",
-    title: "Bir mesajdan — bir güne",
+    title: "Bir mesajdan — bir siparişe",
     text: "Bir siparişin kaç dakikada bittiğine bakın — sonra bunun gün içinde kaç kez tekrarlandığına.",
     scenarios: [
       {

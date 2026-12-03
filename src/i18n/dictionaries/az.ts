@@ -133,7 +133,7 @@ export const az = {
 
   orderStory: {
     eyebrow: "Necə baş verir",
-    title: "Bir mesajdan — bir günə",
+    title: "Bir mesajdan — bir sifarişə",
     text: "Bir sifarişin neçə dəqiqəyə bitdiyinə baxın — sonra bunu gün ərzində neçə dəfə təkrarlandığına.",
     scenarios: [
       {

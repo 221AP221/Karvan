@@ -132,7 +132,7 @@ export const en: typeof az = {
 
   orderStory: {
     eyebrow: "How it happens",
-    title: "From one message — to a whole day",
+    title: "From one message — to one order",
     text: "See how fast one order wraps up — then how many times that repeats in a day.",
     scenarios: [
       {
