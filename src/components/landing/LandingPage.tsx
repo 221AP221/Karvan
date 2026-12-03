@@ -41,6 +41,7 @@ import { HeroHeadline } from "@/components/landing/HeroHeadline";
 import { HeroPhone } from "@/components/landing/HeroPhone";
 import { IconBadge } from "@/components/landing/IconBadge";
 import { Marquee } from "@/components/landing/Marquee";
+import { SectionTitle } from "@/components/landing/SectionTitle";
 import { SmoothScroll } from "@/components/landing/SmoothScroll";
 import { StepsTimeline } from "@/components/landing/StepsTimeline";
 import Magnet from "@/components/reactbits/Magnet";
@@ -63,16 +64,6 @@ const PLAN_HOVER = [
   "bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-500",
   "bg-gradient-to-br from-[#2a0a1f] via-violet-800 to-amber-600",
 ];
-
-function SectionTitle({ eyebrow, title, text, dark = false }: { eyebrow: React.ReactNode; title: string; text?: string; dark?: boolean }) {
-  return (
-    <Appear stagger={0.08} className="mx-auto max-w-3xl text-center">
-      <p className={`inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] ${dark ? "text-violet-300" : "text-violet-600 dark:text-violet-300"}`}>{eyebrow}</p>
-      <h2 className="mt-4 text-balance text-3xl font-bold leading-tight sm:text-5xl sm:leading-[1.1]">{title}</h2>
-      {text && <p className={`mt-5 text-pretty text-lg ${dark ? "text-gray-400" : "text-gray-600 dark:text-gray-400"}`}>{text}</p>}
-    </Appear>
-  );
-}
 
 function StructuredData({ t, locale }: { t: Dict; locale: Locale }) {
   const url = `${SITE_URL}${HOME_PATH[locale] === "/" ? "" : HOME_PATH[locale]}`;
