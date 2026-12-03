@@ -25,7 +25,7 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
           );
         })}
 
-        <div className="my-4 rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-600 px-6 py-7 text-center text-white shadow-xl shadow-violet-500/30">
+        <div className="my-4 rounded-2xl bg-[var(--brand)] px-6 py-7 text-center text-white shadow-xl shadow-[var(--brand)]/20">
           <p className="text-lg font-bold leading-snug">“{t.quote.text}”</p>
           <p className="mt-2 text-xs font-medium uppercase tracking-wide text-white/75">— {t.quote.author}</p>
         </div>
