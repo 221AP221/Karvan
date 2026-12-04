@@ -191,13 +191,13 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         </section>
 
         {/* AI */}
-        <section id="ai" className="relative overflow-hidden bg-gray-950 py-28 text-white">
+        <section id="ai" className="relative overflow-hidden bg-gray-50 py-28 text-gray-900 dark:bg-gray-950 dark:text-white">
           <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="animate-blob absolute -left-20 top-0 h-96 w-96 rounded-full bg-violet-600/30 blur-3xl" />
-            <div className="animate-blob absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-pink-600/25 blur-3xl" style={{ animationDelay: "-9s" }} />
+            <div className="animate-blob absolute -left-20 top-0 h-96 w-96 rounded-full bg-violet-300/40 blur-3xl dark:bg-violet-600/30" />
+            <div className="animate-blob absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-pink-300/40 blur-3xl dark:bg-pink-600/25" style={{ animationDelay: "-9s" }} />
           </div>
           <div className="relative mx-auto max-w-6xl px-4">
-            <SectionTitle dark eyebrow={<><Sparkles size={16} strokeWidth={1.75} aria-hidden /> {t.ai.eyebrow}</>} title={t.ai.title} text={t.ai.text} />
+            <SectionTitle eyebrow={<><Sparkles size={16} strokeWidth={1.75} aria-hidden /> {t.ai.eyebrow}</>} title={t.ai.title} text={t.ai.text} />
             <Appear delay={0.1} className="mt-14">
               <AiDemo t={t.ai.demo} />
             </Appear>
@@ -240,7 +240,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
 
         {/* Qiymətlər: 3 paket, üzərinə gəldikdə fon dəyişir */}
         <section id="qiymetler" className="mx-auto max-w-6xl px-4 py-28">
-          <SectionTitle eyebrow={t.pricing.eyebrow} title={t.pricing.title} text={t.pricing.text} />
+          <SectionTitle eyebrow={t.pricing.eyebrow} title={t.pricing.title} />
           <Appear stagger={0.12} className="mt-16 grid gap-6 lg:grid-cols-3">
             {t.pricing.plans.map((plan, i) => {
               const Icon = PLAN_ICONS[i];
@@ -297,7 +297,6 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
               );
             })}
           </Appear>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-gray-500 dark:text-gray-400">{t.pricing.soon}</p>
         </section>
 
         {/* Suallar */}
