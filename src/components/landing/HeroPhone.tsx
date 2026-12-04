@@ -85,7 +85,7 @@ export function HeroPhone({ t }: { t: PhoneText }) {
   const profile = t.profiles[index];
 
   return (
-    <div ref={root} className="relative mx-auto w-full max-w-[255px] [perspective:1200px]">
+    <div ref={root} className="relative mx-auto w-full max-w-[215px] [perspective:1200px]">
       <div
         aria-hidden
         className="absolute -inset-10 -z-10 rounded-full bg-gradient-to-tr from-violet-400/40 via-pink-300/40 to-amber-200/40 blur-3xl"
@@ -100,35 +100,35 @@ export function HeroPhone({ t }: { t: PhoneText }) {
           style={{ left: "4.1%", right: "4.1%", top: "7.2%", bottom: "1.6%" }}
         >
           {/* Status bar: ekranın real tətbiq olduğunu dərhal göstərir */}
-          <div className="flex items-center justify-between pb-1 pt-2 text-[10px] font-semibold text-gray-900">
+          <div className="flex items-center justify-between pb-0.5 pt-1.5 text-[8px] font-semibold text-gray-900">
             <span>9:41</span>
             <span className="flex items-center gap-1 text-gray-900">
-              <SignalHigh size={12} strokeWidth={2.2} aria-hidden />
-              <Wifi size={12} strokeWidth={2.2} aria-hidden />
-              <BatteryFull size={13} strokeWidth={2.2} aria-hidden />
+              <SignalHigh size={9} strokeWidth={2.2} aria-hidden />
+              <Wifi size={9} strokeWidth={2.2} aria-hidden />
+              <BatteryFull size={10} strokeWidth={2.2} aria-hidden />
             </span>
           </div>
 
           <div className={`transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
-            <div className="pt-2.5 text-center">
-              <div className="mx-auto h-14 w-14 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 p-0.5">
-                <div className="grid h-full w-full place-items-center rounded-full bg-white text-lg font-bold text-pink-600">{initials(profile.name)}</div>
+            <div className="pt-1.5 text-center">
+              <div className="mx-auto h-10 w-10 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 p-0.5">
+                <div className="grid h-full w-full place-items-center rounded-full bg-white text-xs font-bold text-pink-600">{initials(profile.name)}</div>
               </div>
-              <p className="mt-1.5 text-sm font-semibold">{profile.name}</p>
-              <p className="text-[11px] text-gray-500">{profile.role}</p>
+              <p className="mt-1 text-[11px] font-semibold">{profile.name}</p>
+              <p className="text-[9px] text-gray-500">{profile.role}</p>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-1.5 text-[11px] font-medium">
-              <span className="rounded-xl border border-gray-200 bg-white py-1.5 text-center">Instagram</span>
-              <span className="rounded-xl border border-gray-200 bg-white py-1.5 text-center">WhatsApp</span>
+            <div className="mt-1.5 grid grid-cols-2 gap-1 text-[9px] font-medium">
+              <span className="rounded-lg border border-gray-200 bg-white py-1 text-center">Instagram</span>
+              <span className="rounded-lg border border-gray-200 bg-white py-1 text-center">WhatsApp</span>
             </div>
-            <p className="mb-1.5 mt-3.5 text-[11px] font-semibold uppercase text-gray-500">{t.services}</p>
+            <p className="mb-1 mt-2 text-[9px] font-semibold uppercase text-gray-500">{t.services}</p>
             {profile.items.map((s) => (
-              <div key={s.title} className="mb-1.5 rounded-xl border border-gray-200 bg-white p-2.5">
-                <div className="flex items-center justify-between text-xs">
+              <div key={s.title} className="mb-1 rounded-lg border border-gray-200 bg-white p-1.5">
+                <div className="flex items-center justify-between text-[10px]">
                   <span className="font-medium">{s.title}</span>
                   <span className="font-semibold text-gray-700">{s.price}</span>
                 </div>
-                <span className="mt-1.5 block rounded-full bg-pink-600 py-1 text-center text-[11px] font-medium text-white">
+                <span className="mt-1 block rounded-full bg-pink-600 py-0.5 text-center text-[9px] font-medium text-white">
                   {t.order}
                 </span>
               </div>

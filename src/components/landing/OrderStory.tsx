@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Appear } from "@/components/landing/Appear";
 import { SectionTitle } from "@/components/landing/SectionTitle";
@@ -8,9 +7,11 @@ import type { Dict } from "@/i18n/server";
 
 // Hər ssenari bir müddət ekranda qalır, sonra incə fade ilə növbətiyə keçir.
 // Hover/fokusda dayanır (WCAG 2.2.2) və hərəkətə üstünlük verməyənlərdə heç
-// fırlanmır — ilk ssenari sabit qalır. Ox düymələri eyni keçidi əl ilə tətikləyir.
+// fırlanmır — ilk ssenari sabit qalır. Kartı siçanla sağa/sola sürükləmək eyni
+// keçidi əl ilə tətikləyir (görünən ox düymələri yoxdur).
 const ROTATE_MS = 7000;
 const FADE_MS = 300;
+const SWIPE_THRESHOLD = 40;
 
 export function OrderStory({ t }: { t: Dict["orderStory"] }) {
   const scenarios = t.scenarios;
@@ -41,6 +42,18 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
   const scenario = scenarios[index];
   const pause = () => (paused.current = true);
   const resume = () => (paused.current = false);
+  const dragStartX = useRef<number | null>(null);
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartX.current = e.clientX;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartX.current === null) return;
+    const delta = e.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (Math.abs(delta) > SWIPE_THRESHOLD) step(delta < 0 ? 1 : -1);
+  };
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -51,7 +64,10 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
         onMouseLeave={resume}
         onFocus={pause}
         onBlur={resume}
-        className="relative mt-12 overflow-hidden rounded-3xl border border-gray-200 bg-white px-6 py-10 sm:px-12 sm:py-14 dark:border-white/10 dark:bg-white/[0.02]"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        style={{ touchAction: "pan-y" }}
+        className="relative mt-12 cursor-grab overflow-hidden rounded-3xl border border-gray-200 bg-white px-6 py-10 active:cursor-grabbing sm:px-12 sm:py-14 dark:border-white/10 dark:bg-white/[0.02]"
       >
         <span
           aria-hidden
@@ -83,28 +99,10 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
         </div>
 
         {scenarios.length > 1 && (
-          <div className="relative mt-8 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label="Əvvəlki"
-              className="grid h-8 w-8 place-items-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/10 dark:hover:text-gray-200"
-            >
-              <ChevronLeft size={18} strokeWidth={2} aria-hidden />
-            </button>
-            <div className="flex gap-1.5" aria-hidden>
-              {scenarios.map((s, i) => (
-                <span key={s.quote.author} className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-5 bg-[var(--brand)]" : "w-1.5 bg-gray-200 dark:bg-white/15"}`} />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label="Növbəti"
-              className="grid h-8 w-8 place-items-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/10 dark:hover:text-gray-200"
-            >
-              <ChevronRight size={18} strokeWidth={2} aria-hidden />
-            </button>
+          <div className="relative mt-8 flex items-center justify-center gap-1.5" aria-hidden>
+            {scenarios.map((s, i) => (
+              <span key={s.quote.author} className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-5 bg-[var(--brand)]" : "w-1.5 bg-gray-200 dark:bg-white/15"}`} />
+            ))}
           </div>
         )}
       </Appear>
