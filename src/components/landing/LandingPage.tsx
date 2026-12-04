@@ -121,7 +121,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
   return (
     <SmoothScroll>
       <StructuredData t={t} locale={locale} />
-      <div className="overflow-x-clip bg-white text-gray-900 [color-scheme:light] dark:bg-[#0c0c0f] dark:text-gray-100 dark:[color-scheme:dark]">
+      <div className="overflow-x-clip bg-white text-gray-900 [color-scheme:light] dark:bg-[#170d15] dark:text-gray-100 dark:[color-scheme:dark]">
         <Header locale={locale} nav={t.nav} common={t.common} paths={HOME_PATH} />
 
         {/* Hero */}
@@ -172,7 +172,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
               </Appear>
             </div>
 
-            <div className="px-8 sm:px-0">
+            <div className="px-8 sm:px-0 lg:self-start lg:pt-2">
               <HeroPhone t={t.hero.phone} />
             </div>
           </div>
@@ -191,7 +191,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         </section>
 
         {/* AI */}
-        <section id="ai" className="relative overflow-hidden bg-gray-50 py-28 text-gray-900 dark:bg-gray-950 dark:text-white">
+        <section id="ai" className="relative overflow-hidden bg-gray-50 py-28 text-gray-900 dark:bg-[#170d15] dark:text-white">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="animate-blob absolute -left-20 top-0 h-96 w-96 rounded-full bg-violet-300/40 blur-3xl dark:bg-violet-600/30" />
             <div className="animate-blob absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-pink-300/40 blur-3xl dark:bg-pink-600/25" style={{ animationDelay: "-9s" }} />

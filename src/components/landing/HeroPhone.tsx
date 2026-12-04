@@ -16,7 +16,7 @@ export type PhoneText = {
 };
 
 const ROTATE_MS = 10000;
-const FADE_MS = 300;
+const FADE_MS = 400;
 
 function initials(name: string) {
   const parts = name.split(" ").filter(Boolean);
@@ -96,7 +96,7 @@ export function HeroPhone({ t }: { t: PhoneText }) {
         <img src="/mockups/iphone17-frame.webp" alt="" aria-hidden className="pointer-events-none relative z-10 w-full select-none" draggable={false} />
 
         <div
-          className="absolute overflow-hidden rounded-[1.9rem] px-4 pb-4 text-gray-900"
+          className="absolute overflow-hidden rounded-[1.9rem] px-4 pb-4 text-gray-900 dark:bg-gradient-to-b dark:from-pink-50 dark:to-white"
           style={{ left: "4.1%", right: "4.1%", top: "7.2%", bottom: "1.6%" }}
         >
           {/* Status bar: ekranın real tətbiq olduğunu dərhal göstərir */}
@@ -109,7 +109,7 @@ export function HeroPhone({ t }: { t: PhoneText }) {
             </span>
           </div>
 
-          <div className={`transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
+          <div className={`transition-all duration-500 ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
             <div className="pt-1.5 text-center">
               <div className="mx-auto h-10 w-10 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 p-0.5">
                 <div className="grid h-full w-full place-items-center rounded-full bg-white text-xs font-bold text-pink-600">{initials(profile.name)}</div>
