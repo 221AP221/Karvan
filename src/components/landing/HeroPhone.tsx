@@ -4,22 +4,46 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BatteryFull, SignalHigh, Wifi } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export type PhoneText = {
-  name: string;
-  role: string;
   services: string;
-  items: { title: string; price: string }[];
   order: string;
   cards: { order: string; orderValue: string; invoice: string; paid: string };
+  profiles: { name: string; role: string; items: { title: string; price: string }[] }[];
 };
 
-// Hero telefonu: giriş animasiyası, siçana görə 3D əyilmə, scroll zamanı parallaks.
+const ROTATE_MS = 10000;
+const FADE_MS = 300;
+
+function initials(name: string) {
+  const parts = name.split(" ").filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase();
+}
+
+// Hero telefonu: giriş animasiyası, siçana görə 3D əyilmə, scroll zamanı parallaks,
+// ekran daxilindəki profil hər 10 saniyədə başqa bir sahə nümayəndəsinə keçir.
 export function HeroPhone({ t }: { t: PhoneText }) {
   const root = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (t.profiles.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const id = setInterval(() => {
+      setVisible(false);
+      window.setTimeout(() => {
+        setIndex((i) => (i + 1) % t.profiles.length);
+        setVisible(true);
+      }, FADE_MS);
+    }, ROTATE_MS);
+
+    return () => clearInterval(id);
+  }, [t.profiles.length]);
 
   useGSAP(
     () => {
@@ -58,6 +82,8 @@ export function HeroPhone({ t }: { t: PhoneText }) {
     { scope: root },
   );
 
+  const profile = t.profiles[index];
+
   return (
     <div ref={root} className="relative mx-auto w-full max-w-[255px] [perspective:1200px]">
       <div
@@ -82,29 +108,32 @@ export function HeroPhone({ t }: { t: PhoneText }) {
               <BatteryFull size={13} strokeWidth={2.2} aria-hidden />
             </span>
           </div>
-          <div className="pt-2.5 text-center">
-            <div className="mx-auto h-14 w-14 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 p-0.5">
-              <div className="grid h-full w-full place-items-center rounded-full bg-white text-lg font-bold text-pink-600">LH</div>
-            </div>
-            <p className="mt-1.5 text-sm font-semibold">{t.name}</p>
-            <p className="text-[11px] text-gray-500">{t.role}</p>
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-1.5 text-[11px] font-medium">
-            <span className="rounded-xl border border-gray-200 bg-white py-1.5 text-center">Instagram</span>
-            <span className="rounded-xl border border-gray-200 bg-white py-1.5 text-center">WhatsApp</span>
-          </div>
-          <p className="mb-1.5 mt-3.5 text-[11px] font-semibold uppercase text-gray-500">{t.services}</p>
-          {t.items.map((s) => (
-            <div key={s.title} className="mb-1.5 rounded-xl border border-gray-200 bg-white p-2.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium">{s.title}</span>
-                <span className="font-semibold text-gray-700">{s.price}</span>
+
+          <div className={`transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
+            <div className="pt-2.5 text-center">
+              <div className="mx-auto h-14 w-14 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 p-0.5">
+                <div className="grid h-full w-full place-items-center rounded-full bg-white text-lg font-bold text-pink-600">{initials(profile.name)}</div>
               </div>
-              <span className="mt-1.5 block rounded-full bg-pink-600 py-1 text-center text-[11px] font-medium text-white">
-                {t.order}
-              </span>
+              <p className="mt-1.5 text-sm font-semibold">{profile.name}</p>
+              <p className="text-[11px] text-gray-500">{profile.role}</p>
             </div>
-          ))}
+            <div className="mt-3 grid grid-cols-2 gap-1.5 text-[11px] font-medium">
+              <span className="rounded-xl border border-gray-200 bg-white py-1.5 text-center">Instagram</span>
+              <span className="rounded-xl border border-gray-200 bg-white py-1.5 text-center">WhatsApp</span>
+            </div>
+            <p className="mb-1.5 mt-3.5 text-[11px] font-semibold uppercase text-gray-500">{t.services}</p>
+            {profile.items.map((s) => (
+              <div key={s.title} className="mb-1.5 rounded-xl border border-gray-200 bg-white p-2.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium">{s.title}</span>
+                  <span className="font-semibold text-gray-700">{s.price}</span>
+                </div>
+                <span className="mt-1.5 block rounded-full bg-pink-600 py-1 text-center text-[11px] font-medium text-white">
+                  {t.order}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

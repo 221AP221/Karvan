@@ -47,13 +47,7 @@ export const en: typeof az = {
     secondary: "See the live demo",
     note: "No card needed · Ready in 3 minutes · Free to start · No commission · Orders 24/7",
     phone: {
-      name: "Leyla Hasanova",
-      role: "Makeup artist · Baku",
       services: "Services",
-      items: [
-        { title: "Everyday makeup", price: "40 AZN" },
-        { title: "Bridal makeup", price: "Negotiable" },
-      ],
       order: "Order now",
       cards: {
         order: "New order",
@@ -61,6 +55,32 @@ export const en: typeof az = {
         invoice: "Invoice sent",
         paid: "Paid",
       },
+      profiles: [
+        {
+          name: "Leyla Hasanova",
+          role: "Makeup artist · Baku",
+          items: [
+            { title: "Everyday makeup", price: "40 AZN" },
+            { title: "Bridal makeup", price: "Negotiable" },
+          ],
+        },
+        {
+          name: "Gunel Abbasova",
+          role: "Influencer · Baku",
+          items: [
+            { title: "Ad photoshoot", price: "120 AZN" },
+            { title: "Instagram package", price: "Negotiable" },
+          ],
+        },
+        {
+          name: "Elvin Aliyev",
+          role: "Math tutor · Baku",
+          items: [
+            { title: "Private lesson", price: "25 AZN" },
+            { title: "Group lesson", price: "15 AZN" },
+          ],
+        },
+      ],
     },
   },
 

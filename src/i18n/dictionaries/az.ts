@@ -48,13 +48,7 @@ export const az = {
     secondary: "Canlı demoya bax",
     note: "Kart tələb olunmur · 3 dəqiqəyə hazır · 0 ₼-la başla · Komissiya yoxdur · 24/7 sifariş qəbulu",
     phone: {
-      name: "Leyla Həsənova",
-      role: "Makiyaj ustası · Bakı",
       services: "Xidmətlər",
-      items: [
-        { title: "Gündəlik makiyaj", price: "40 AZN" },
-        { title: "Gəlin makiyajı", price: "Razılaşma ilə" },
-      ],
       order: "Sifariş et",
       cards: {
         order: "Yeni sifariş",
@@ -62,6 +56,32 @@ export const az = {
         invoice: "Faktura göndərildi",
         paid: "Ödənildi",
       },
+      profiles: [
+        {
+          name: "Leyla Həsənova",
+          role: "Makiyaj ustası · Bakı",
+          items: [
+            { title: "Gündəlik makiyaj", price: "40 AZN" },
+            { title: "Gəlin makiyajı", price: "Razılaşma ilə" },
+          ],
+        },
+        {
+          name: "Günel Abbasova",
+          role: "İnfluencer · Bakı",
+          items: [
+            { title: "Reklam çəkilişi", price: "120 AZN" },
+            { title: "Instagram paketi", price: "Razılaşma ilə" },
+          ],
+        },
+        {
+          name: "Elvin Əliyev",
+          role: "Riyaziyyat repetitoru · Bakı",
+          items: [
+            { title: "Fərdi dərs", price: "25 AZN" },
+            { title: "Qrup dərsi", price: "15 AZN" },
+          ],
+        },
+      ],
     },
   },
 

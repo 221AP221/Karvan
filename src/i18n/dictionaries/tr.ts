@@ -47,13 +47,7 @@ export const tr: typeof az = {
     secondary: "Canlı demoyu gör",
     note: "Kart gerekmez · 3 dakikada hazır · 0 ₼ ile başla · Komisyon yok · 7/24 sipariş",
     phone: {
-      name: "Leyla Həsənova",
-      role: "Makyaj sanatçısı · Bakü",
       services: "Hizmetler",
-      items: [
-        { title: "Günlük makyaj", price: "40 AZN" },
-        { title: "Gelin makyajı", price: "Fiyat görüşülür" },
-      ],
       order: "Sipariş ver",
       cards: {
         order: "Yeni sipariş",
@@ -61,6 +55,32 @@ export const tr: typeof az = {
         invoice: "Fatura gönderildi",
         paid: "Ödendi",
       },
+      profiles: [
+        {
+          name: "Leyla Həsənova",
+          role: "Makyaj sanatçısı · Bakü",
+          items: [
+            { title: "Günlük makyaj", price: "40 AZN" },
+            { title: "Gelin makyajı", price: "Fiyat görüşülür" },
+          ],
+        },
+        {
+          name: "Günel Abbasova",
+          role: "Fenomen (influencer) · Bakü",
+          items: [
+            { title: "Reklam çekimi", price: "120 AZN" },
+            { title: "Instagram paketi", price: "Fiyat görüşülür" },
+          ],
+        },
+        {
+          name: "Elvin Əliyev",
+          role: "Matematik özel ders öğretmeni · Bakü",
+          items: [
+            { title: "Özel ders", price: "25 AZN" },
+            { title: "Grup dersi", price: "15 AZN" },
+          ],
+        },
+      ],
     },
   },
 
