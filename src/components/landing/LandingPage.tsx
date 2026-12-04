@@ -273,8 +273,8 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                       <span className="font-display text-5xl font-bold tracking-tight">{PLAN_PRICES[PLAN_KEYS[i]]}</span>
                       <span className="text-gray-500 transition-colors duration-500 group-hover:text-white/70 dark:text-gray-400">{t.common.perMonth}</span>
                     </p>
-                    <p className="mt-2 text-gray-600 transition-colors duration-500 group-hover:text-white/80 dark:text-gray-400">{plan.tagline}</p>
-                    <ul className="mt-8 flex-1 space-y-3 text-gray-700 transition-colors duration-500 group-hover:text-white dark:text-gray-300">
+                    <p className="mt-2 select-none text-gray-600 transition-colors duration-500 group-hover:text-white/80 dark:text-gray-400">{plan.tagline}</p>
+                    <ul className="mt-8 flex-1 select-none space-y-3 text-gray-700 transition-colors duration-500 group-hover:text-white dark:text-gray-300">
                       {plan.features.map((f) => (
                         <li key={f} className="flex gap-3">
                           <Check size={18} strokeWidth={2.25} className="mt-0.5 shrink-0 text-violet-600 transition-colors duration-500 group-hover:text-white dark:text-violet-300" aria-hidden />
@@ -312,7 +312,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                       <Plus size={16} strokeWidth={2} aria-hidden />
                     </span>
                   </summary>
-                  <p className="mt-3 text-gray-600 dark:text-gray-400">{item.a}</p>
+                  <p className="mt-3 select-none text-gray-600 dark:text-gray-400">{item.a}</p>
                 </details>
               ))}
             </Appear>
