@@ -117,14 +117,14 @@ export function HeroPhone({ t }: { t: PhoneText }) {
               <p className="mt-0.5 text-[9px] font-semibold">{profile.name}</p>
               <p className="text-[7px] text-gray-500 dark:text-pink-200/80">{profile.role}</p>
             </div>
-            <div className="mt-1 grid grid-cols-2 gap-1.5 text-[7px] font-medium">
+            <div className="mt-1 grid grid-cols-2 gap-1.5 text-[7px] font-medium text-gray-900">
               <span className="rounded-md border border-gray-200 bg-white py-0.5 text-center">Instagram</span>
               <span className="rounded-md border border-gray-200 bg-white py-0.5 text-center">WhatsApp</span>
             </div>
             <p className="mb-1 mt-2 text-[7px] font-semibold uppercase text-gray-500">{t.services}</p>
             <div className="flex flex-col gap-1.5">
               {profile.items.map((s) => (
-                <div key={s.title} className="rounded-md border border-gray-200 bg-white p-1.5">
+                <div key={s.title} className="rounded-md border border-gray-200 bg-white p-1.5 text-gray-900">
                   <div className="mb-1 flex items-center justify-between text-[8px]">
                     <span className="font-medium">{s.title}</span>
                     <span className="font-semibold text-gray-700">{s.price}</span>
