@@ -96,13 +96,13 @@ export function HeroPhone({ t }: { t: PhoneText }) {
         <img src="/mockups/iphone17-frame.webp" alt="" aria-hidden className="pointer-events-none relative z-10 w-full select-none" draggable={false} />
 
         <div
-          className="absolute overflow-hidden rounded-[1.6rem] px-3 pb-3 text-gray-900"
+          className="absolute overflow-hidden rounded-[1.6rem] px-3 pb-3 text-gray-900 dark:text-pink-50"
           style={{ left: "4.1%", right: "4.1%", top: "7.2%", bottom: "1.6%" }}
         >
           {/* Status bar: ekranın real tətbiq olduğunu dərhal göstərir */}
-          <div className="flex items-center justify-between pb-0.5 pt-1 text-[7px] font-semibold text-gray-900">
+          <div className="flex items-center justify-between pb-0.5 pt-1 text-[7px] font-semibold text-gray-900 dark:text-pink-50">
             <span>9:41</span>
-            <span className="flex items-center gap-0.5 text-gray-900">
+            <span className="flex items-center gap-0.5 text-gray-900 dark:text-pink-50">
               <SignalHigh size={7} strokeWidth={2.2} aria-hidden />
               <Wifi size={7} strokeWidth={2.2} aria-hidden />
               <BatteryFull size={8} strokeWidth={2.2} aria-hidden />
@@ -115,7 +115,7 @@ export function HeroPhone({ t }: { t: PhoneText }) {
                 <div className="grid h-full w-full place-items-center rounded-full bg-white text-[9px] font-bold text-pink-600">{initials(profile.name)}</div>
               </div>
               <p className="mt-0.5 text-[9px] font-semibold">{profile.name}</p>
-              <p className="text-[7px] text-gray-500">{profile.role}</p>
+              <p className="text-[7px] text-gray-500 dark:text-pink-200/80">{profile.role}</p>
             </div>
             <div className="mt-1 grid grid-cols-2 gap-1.5 text-[7px] font-medium">
               <span className="rounded-md border border-gray-200 bg-white py-0.5 text-center">Instagram</span>
