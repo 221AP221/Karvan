@@ -110,29 +110,31 @@ export function HeroPhone({ t }: { t: PhoneText }) {
           </div>
 
           <div className={`transition-all duration-500 ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
-            <div className="pt-1 text-center">
-              <div className="mx-auto h-8 w-8 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 p-0.5">
-                <div className="grid h-full w-full place-items-center rounded-full bg-white text-[10px] font-bold text-pink-600">{initials(profile.name)}</div>
+            <div className="pt-0.5 text-center">
+              <div className="mx-auto h-7 w-7 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 p-0.5">
+                <div className="grid h-full w-full place-items-center rounded-full bg-white text-[9px] font-bold text-pink-600">{initials(profile.name)}</div>
               </div>
               <p className="mt-0.5 text-[9px] font-semibold">{profile.name}</p>
               <p className="text-[7px] text-gray-500">{profile.role}</p>
             </div>
-            <div className="mt-1 grid grid-cols-2 gap-1 text-[7px] font-medium">
+            <div className="mt-1 grid grid-cols-2 gap-1.5 text-[7px] font-medium">
               <span className="rounded-md border border-gray-200 bg-white py-0.5 text-center">Instagram</span>
               <span className="rounded-md border border-gray-200 bg-white py-0.5 text-center">WhatsApp</span>
             </div>
-            <p className="mb-0.5 mt-1.5 text-[7px] font-semibold uppercase text-gray-500">{t.services}</p>
-            {profile.items.map((s) => (
-              <div key={s.title} className="mb-0.5 rounded-md border border-gray-200 bg-white p-1">
-                <div className="flex items-center justify-between text-[8px]">
-                  <span className="font-medium">{s.title}</span>
-                  <span className="font-semibold text-gray-700">{s.price}</span>
+            <p className="mb-1 mt-2 text-[7px] font-semibold uppercase text-gray-500">{t.services}</p>
+            <div className="flex flex-col gap-1.5">
+              {profile.items.map((s) => (
+                <div key={s.title} className="rounded-md border border-gray-200 bg-white p-1.5">
+                  <div className="mb-1 flex items-center justify-between text-[8px]">
+                    <span className="font-medium">{s.title}</span>
+                    <span className="font-semibold text-gray-700">{s.price}</span>
+                  </div>
+                  <span className="block rounded-full bg-pink-600 py-1 text-center text-[7px] font-medium text-white">
+                    {t.order}
+                  </span>
                 </div>
-                <span className="mt-0.5 block rounded-full bg-pink-600 py-0.5 text-center text-[7px] font-medium text-white">
-                  {t.order}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
