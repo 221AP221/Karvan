@@ -76,7 +76,7 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
           {scenario.timeline[scenario.timeline.length - 1].time}
         </span>
 
-        <div className={`relative transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
+        <div className={`relative select-none transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
           <div className="flex flex-col gap-1.5 text-sm text-gray-500 dark:text-gray-400">
             {scenario.timeline.map((item) => (
               <p key={item.time} className="tabular-nums">

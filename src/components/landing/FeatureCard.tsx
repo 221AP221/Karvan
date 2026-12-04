@@ -28,7 +28,7 @@ export function FeatureCard({ icon, title, text, lead }: { icon: React.ReactNode
         {title}
       </h3>
       <p
-        className={`mt-2 text-gray-600 transition-all delay-100 duration-300 dark:text-gray-400 ${revealed ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"} ${lead ? "max-w-md" : ""}`}
+        className={`mt-2 select-none text-gray-600 transition-all delay-100 duration-300 dark:text-gray-400 ${revealed ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"} ${lead ? "max-w-md" : ""}`}
       >
         {text}
       </p>
