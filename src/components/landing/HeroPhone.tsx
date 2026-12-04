@@ -59,7 +59,7 @@ export function HeroPhone({ t }: { t: PhoneText }) {
   );
 
   return (
-    <div ref={root} className="relative mx-auto w-full max-w-[300px] [perspective:1200px]">
+    <div ref={root} className="relative mx-auto w-full max-w-[255px] [perspective:1200px]">
       <div
         aria-hidden
         className="absolute -inset-10 -z-10 rounded-full bg-gradient-to-tr from-violet-400/40 via-pink-300/40 to-amber-200/40 blur-3xl"
@@ -70,7 +70,7 @@ export function HeroPhone({ t }: { t: PhoneText }) {
         <img src="/mockups/iphone17-frame.webp" alt="" aria-hidden className="pointer-events-none relative z-10 w-full select-none" draggable={false} />
 
         <div
-          className="absolute overflow-hidden rounded-[1.9rem] bg-gradient-to-b from-pink-50 to-white px-4 pb-4 text-gray-900"
+          className="absolute overflow-hidden rounded-[1.9rem] px-4 pb-4 text-gray-900"
           style={{ left: "4.1%", right: "4.1%", top: "7.2%", bottom: "1.6%" }}
         >
           {/* Status bar: ekranın real tətbiq olduğunu dərhal göstərir */}
