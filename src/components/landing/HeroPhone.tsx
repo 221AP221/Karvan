@@ -96,7 +96,7 @@ export function HeroPhone({ t }: { t: PhoneText }) {
         <img src="/mockups/iphone17-frame.webp" alt="" aria-hidden className="pointer-events-none relative z-10 w-full select-none" draggable={false} />
 
         <div
-          className="absolute overflow-hidden rounded-[1.6rem] px-3 pb-3 text-gray-900 dark:bg-gradient-to-b dark:from-pink-50 dark:to-white"
+          className="absolute overflow-hidden rounded-[1.6rem] px-3 pb-3 text-gray-900"
           style={{ left: "4.1%", right: "4.1%", top: "7.2%", bottom: "1.6%" }}
         >
           {/* Status bar: ekranın real tətbiq olduğunu dərhal göstərir */}
