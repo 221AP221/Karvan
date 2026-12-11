@@ -4,8 +4,10 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { CHANNEL_LABELS, EVENT_LABELS, STATUS_LABELS, channelReady } from "@/lib/notifications";
+import { ActionForm } from "@/components/ActionForm";
 import { FilterBar } from "@/components/FilterBar";
 import { Badge, Kpi, Pager, PageTitle, card, dateTime, hrefWith, td, th } from "../ui";
+import { sendTestNotification } from "./actions";
 
 export const metadata: Metadata = { title: "Bildirişlər" };
 
@@ -73,6 +75,23 @@ export default async function AdminNotifications({ searchParams }: { searchParam
           </div>
         </div>
       )}
+
+      <section className={`${card} mb-4 p-5`}>
+        <h2 className="mb-3 font-semibold">Kanalı sına</h2>
+        <div className="flex flex-wrap gap-3">
+          {(["EMAIL", "SMS", "PUSH"] as const).map((channel) => (
+            <ActionForm
+              key={channel}
+              action={sendTestNotification.bind(null, channel)}
+              submitLabel={`${CHANNEL_LABELS[channel]} test göndər`}
+              successMessage="Göndərildi — gələn qutunuzu yoxlayın"
+              className="min-w-[220px] flex-1"
+            >
+              <span className="sr-only">{CHANNEL_LABELS[channel]} test bildirişi</span>
+            </ActionForm>
+          ))}
+        </div>
+      </section>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi icon={CheckCircle2} label="Göndərilib (7 gün)" value={String(sent7d)} tone="money" hint={deliveryRate !== null ? `${deliveryRate}% çatdırılma faizi` : undefined} />

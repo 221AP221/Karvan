@@ -1,4 +1,5 @@
 import { runInactivityCleanup } from "@/lib/inactivity";
+import { runRetentionCleanup } from "@/lib/retention";
 import { safeEqual } from "@/lib/safe-equal";
 
 export const dynamic = "force-dynamic";
@@ -20,8 +21,11 @@ async function handle(request: Request) {
 
   const dryRun = new URL(request.url).searchParams.get("dryRun") === "1";
   const result = await runInactivityCleanup({ dryRun });
+  // NFR-PRV-05: hesab təmizləməsindən kənar saxlama-müddəti işləri — dryRun-da işə düşmür,
+  // çünki sadəcə köhnə sessiya/analitika/bildiriş sətirlərini silir, riskli dəyişiklik deyil.
+  const retention = dryRun ? null : await runRetentionCleanup();
   return Response.json(
-    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length },
+    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length, retention },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

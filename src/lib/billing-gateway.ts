@@ -30,7 +30,7 @@ const epoint: BillingGateway = {
     const privateKey = process.env.EPOINT_PRIVATE_KEY!;
     const data = Buffer.from(JSON.stringify({ public_key: process.env.EPOINT_PUBLIC_KEY, transaction: payment.externalId })).toString("base64");
     const signature = createHash("sha1").update(privateKey + data + privateKey).digest("base64");
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data, signature }) });
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data, signature }), signal: AbortSignal.timeout(15_000) });
     const json = (await res.json().catch(() => null)) as { status?: string; amount?: number | string } | null;
     const status = String(json?.status ?? "").toLowerCase();
     if (!res.ok || !status || status === "new" || status === "pending") return null;
@@ -57,6 +57,7 @@ const epoint: BillingGateway = {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ data, signature }),
+      signal: AbortSignal.timeout(15_000),
     });
     const json = (await res.json().catch(() => null)) as { status?: string; redirect_url?: string; transaction?: string; message?: string } | null;
     if (!res.ok || json?.status !== "success" || !json.redirect_url) throw new Error(json?.message ?? "Ödəniş sistemi cavab vermədi");
@@ -96,7 +97,7 @@ function payriffResult(reference: string, externalId: string, json: PayriffOrder
 }
 
 async function payriffFetch(orderId: string) {
-  const res = await fetch(`${payriffBase()}/orders/${encodeURIComponent(orderId)}`, { headers: { Authorization: process.env.PAYRIFF_SECRET_KEY! } });
+  const res = await fetch(`${payriffBase()}/orders/${encodeURIComponent(orderId)}`, { headers: { Authorization: process.env.PAYRIFF_SECRET_KEY! }, signal: AbortSignal.timeout(15_000) });
   return res.ok ? ((await res.json().catch(() => null)) as PayriffOrder | null) : null;
 }
 
@@ -108,6 +109,7 @@ const payriff: BillingGateway = {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: process.env.PAYRIFF_SECRET_KEY! },
       body: JSON.stringify({ amount: Number((input.amountQepik / 100).toFixed(2)), language: "AZ", currency: "AZN", description: input.description, callbackUrl: input.callbackUrl, cardSave: false, operation: "PURCHASE" }),
+      signal: AbortSignal.timeout(15_000),
     });
     const json = (await res.json().catch(() => null)) as (PayriffOrder & { message?: string }) | null;
     if (!res.ok || !json?.payload?.paymentUrl || !json.payload.orderId) throw new Error(json?.message ?? "Ödəniş sistemi cavab vermədi");

@@ -20,13 +20,20 @@ export async function sendEmail(input: { to: string; subject: string; text: stri
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
   if (!key || !from) return false;
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: input.to, subject: input.subject, text: input.text }),
-  });
-  if (!res.ok) console.error("E-poçt göndərilmədi", res.status, await res.text().catch(() => ""));
-  return res.ok;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: input.to, subject: input.subject, text: input.text }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!res.ok) console.error("E-poçt göndərilmədi", res.status, await res.text().catch(() => ""));
+    return res.ok;
+  } catch (error) {
+    // Timeout və ya şəbəkə xətası: çağıranlar `false`-u "bir daha cəhd et" kimi oxuyur
+    console.error("E-poçt göndərilmədi (şəbəkə/timeout)", error);
+    return false;
+  }
 }
 
 // M5: SMS (yerli provayder) və WhatsApp Business API

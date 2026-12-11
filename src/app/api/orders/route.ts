@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { normalizePhone } from "@/lib/phone";
 import { z } from "zod";
 import { logActivity } from "@/lib/activity";
@@ -102,17 +102,21 @@ export async function POST(request: Request) {
   const seller = await db.profile.findUnique({ where: { id: service.profileId }, select: { userId: true, user: { select: { email: true } } } });
   await logActivity({ userId: seller?.userId, email: seller?.user.email, action: "order_received", details: `${service.title} · ${input.customerName}` });
 
-  // Satıcıya bildiriş: ayarına görə dərhal gedir və ya növbəyə düşür (FR-BLD-03)
-  await notify({
-    profileId: service.profileId,
-    event: "ORDER_NEW",
-    title: `Yeni sifariş: ${service.title}`,
-    body: `${input.customerName} (${input.customerPhone}) “${service.title}” xidmətini sifariş etdi.${
-      schedule ? `\nVaxt: ${schedule.start.toLocaleString("az-AZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}` : ""
-    }${input.address ? `\nÜnvan: ${input.address}` : ""}${input.note ? `\nQeyd: ${input.note}` : ""}`,
-    linkPath: "/dashboard/orders",
-    entityId: order.id,
-  });
+  // Satıcıya bildiriş: ayarına görə dərhal gedir və ya növbəyə düşür (FR-BLD-03).
+  // FR-SIF-09 / NFR-PER-09: müştəri cavabı bildiriş göndərilməsini gözləməsin —
+  // `after()` ilə cavab qayıtdıqdan SONRA işə düşür.
+  after(() =>
+    notify({
+      profileId: service.profileId,
+      event: "ORDER_NEW",
+      title: `Yeni sifariş: ${service.title}`,
+      body: `${input.customerName} (${input.customerPhone}) “${service.title}” xidmətini sifariş etdi.${
+        schedule ? `\nVaxt: ${schedule.start.toLocaleString("az-AZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}` : ""
+      }${input.address ? `\nÜnvan: ${input.address}` : ""}${input.note ? `\nQeyd: ${input.note}` : ""}`,
+      linkPath: "/dashboard/orders",
+      entityId: order.id,
+    }),
+  );
 
   if (!autoInvoice) {
     return NextResponse.json({ pending: true });

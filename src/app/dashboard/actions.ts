@@ -210,6 +210,11 @@ export async function approveOrder(_: FormState, form: FormData): Promise<FormSt
   if (!(amount > 0)) return { error: "Məbləğ yazın" };
   const dueDays = Number(form.get("dueDays") ?? 3);
 
+  // FR-SIF-10: statusu burada, faktura yaranmadan ƏVVƏL "tuturuq" — ikinci (paralel) klik
+  // artıq APPROVED statusu tapıb aydın mesajla dayanır, ikinci faktura yaratmağa çatmır.
+  const claimed = await db.order.updateMany({ where: { id: order.id, profileId: profile.id, status: "PENDING_APPROVAL" }, data: { status: "APPROVED" } });
+  if (claimed.count === 0) return { error: "Bu sifariş artıq təsdiqlənib" };
+
   let invoiceId: string;
   try {
     const invoice = await createInvoice({
@@ -231,7 +236,6 @@ export async function approveOrder(_: FormState, form: FormData): Promise<FormSt
     if (error instanceof InvoiceLimitError) return { error: error.message };
     throw error;
   }
-  await db.order.update({ where: { id: order.id }, data: { status: "APPROVED" } });
   await logActivity({ userId: profile.userId, email: profile.user.email, profileId: profile.id, actor: profile.actor, action: "order_approve", details: `${order.customerName} · ${amount} ${order.service?.currency ?? "AZN"}` });
   redirect(`/dashboard/invoices/${invoiceId}`);
 }
@@ -351,19 +355,23 @@ export async function markInvoicePaid(id: string) {
     include: { payments: { select: { amountQepik: true, status: true, kind: true } } },
   });
   if (!invoice || invoice.status === "PAID" || invoice.status === "CANCELLED") return;
+
+  // FR-ODN-07 / NFR-REL-07: statusu atomik "tuturuq" — ikinci (paralel) çağırış `count: 0` görüb
+  // çıxır, ikinci Payment sətri yaratmır. Oxu/hesablama bundan sonra edilir.
+  const claimed = await db.invoice.updateMany({
+    where: { id, profileId: profile.id, status: { notIn: ["PAID", "CANCELLED"] } },
+    data: { status: "PAID", paidAt: new Date() },
+  });
+  if (claimed.count === 0) return;
+
   // Beh artıq alınıbsa, qalan məbləğ "qalıq" kimi yazılır (FR-BEH-04)
   const already = paidQepik(invoice.payments);
   const rest = Math.max(0, invoice.totalQepik - already);
-  await db.$transaction([
-    db.invoice.update({ where: { id }, data: { status: "PAID", paidAt: new Date() } }),
-    ...(rest > 0
-      ? [
-          db.payment.create({
-            data: { invoiceId: id, provider: "manual", amountQepik: rest, kind: already > 0 ? ("BALANCE" as const) : ("FULL" as const), status: "SUCCEEDED" },
-          }),
-        ]
-      : []),
-  ]);
+  if (rest > 0) {
+    await db.payment.create({
+      data: { invoiceId: id, provider: "manual", amountQepik: rest, kind: already > 0 ? ("BALANCE" as const) : ("FULL" as const), status: "SUCCEEDED" },
+    });
+  }
   await logActivity({ userId: profile.userId, email: profile.user.email, profileId: profile.id, actor: profile.actor, action: "invoice_paid", details: invoice.number });
 
   // Müştəri e-poçt yazıbsa, ödəniş qəbzi ona da göndərilir (kanal qoşulmayıbsa, sakitcə ötürülür)
