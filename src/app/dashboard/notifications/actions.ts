@@ -7,6 +7,7 @@ import { requirePermission, requireProfile } from "@/lib/auth";
 import { db } from "@/lib/db";
 import type { FormState } from "@/lib/forms";
 import { deliver } from "@/lib/notifications";
+import { normalizePhone } from "@/lib/phone";
 
 const CHANNELS: NotificationChannel[] = ["EMAIL", "SMS", "PUSH"];
 const EVENTS: NotificationEvent[] = ["ORDER_NEW", "PAYMENT_CLAIMED", "PAYMENT_CONFIRMED", "REVIEW_NEW"];
@@ -17,9 +18,11 @@ export async function saveNotifySettings(_: FormState, form: FormData): Promise<
   const channels = form.getAll("channels").map(String).filter((c): c is NotificationChannel => CHANNELS.includes(c as NotificationChannel));
   const events = form.getAll("events").map(String).filter((e): e is NotificationEvent => EVENTS.includes(e as NotificationEvent));
   const email = String(form.get("notifyEmail") ?? "").trim();
-  const phone = String(form.get("notifyPhone") ?? "").trim();
+  const phoneInput = String(form.get("notifyPhone") ?? "").trim();
 
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "E-poçt düzgün deyil" };
+  const phone = phoneInput ? normalizePhone(phoneInput) : null;
+  if (phoneInput && phone === null) return { error: "Telefon nömrəsi düzgün deyil" };
 
   await db.profile.update({
     where: { id: profile.id },
@@ -28,7 +31,7 @@ export async function saveNotifySettings(_: FormState, form: FormData): Promise<
       notifyChannels: channels,
       notifyEvents: events,
       notifyEmail: email || null,
-      notifyPhone: phone || null,
+      notifyPhone: phone,
     },
   });
   await logActivity({

@@ -1,4 +1,5 @@
 import { runInactivityCleanup } from "@/lib/inactivity";
+import { safeEqual } from "@/lib/safe-equal";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ async function handle(request: Request) {
   if (!secret) return Response.json({ error: "CRON_SECRET təyin edilməyib" }, { status: 503 });
 
   const header = request.headers.get("authorization") ?? "";
-  if (header !== `Bearer ${secret}`) return new Response("Not found", { status: 404 });
+  if (!safeEqual(header, `Bearer ${secret}`)) return new Response("Not found", { status: 404 });
 
   const dryRun = new URL(request.url).searchParams.get("dryRun") === "1";
   const result = await runInactivityCleanup({ dryRun });

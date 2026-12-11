@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { logActivity } from "@/lib/activity";
+import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import type { FormState } from "@/lib/forms";
 import { notify } from "@/lib/notifications";
@@ -28,6 +29,16 @@ export async function submitReview(_: FormState, form: FormData): Promise<FormSt
   const { invoice, existing } = await reviewableInvoice(publicId);
   if (existing) return { error: "Bu faktura üçün rəy artıq yazılıb" };
   if (!invoice) return { error: "Rəy yalnız ödənişi təsdiqlənmiş faktura üçün yazıla bilər" };
+
+  // FR-REY-08: satıcı və ya komanda üzvü öz fakturasına rəy yaza bilməz (saxta rəy qarşısı)
+  const currentUser = await getCurrentUser();
+  if (currentUser) {
+    const [owns, isMember] = await Promise.all([
+      db.profile.findFirst({ where: { id: invoice.profileId, userId: currentUser.id }, select: { id: true } }),
+      db.membership.findFirst({ where: { profileId: invoice.profileId, userId: currentUser.id, status: "ACTIVE" }, select: { id: true } }),
+    ]);
+    if (owns || isMember) return { error: "Öz fakturanıza rəy yaza bilməzsiniz" };
+  }
 
   await db.review.create({
     data: {

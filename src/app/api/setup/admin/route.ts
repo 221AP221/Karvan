@@ -1,5 +1,6 @@
 import { hashPassword } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { safeEqual } from "@/lib/safe-equal";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
   if (!secret) return Response.json({ error: "CRON_SECRET təyin edilməyib" }, { status: 503 });
 
   const header = request.headers.get("authorization") ?? "";
-  if (header !== `Bearer ${secret}`) return new Response("Not found", { status: 404 });
+  if (!safeEqual(header, `Bearer ${secret}`)) return new Response("Not found", { status: 404 });
 
   const body = await request.json().catch(() => null);
   const email = typeof body?.email === "string" ? body.email.toLowerCase().trim() : "";

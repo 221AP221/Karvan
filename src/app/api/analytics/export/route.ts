@@ -1,12 +1,9 @@
 import { getCurrentProfile } from "@/lib/auth";
 import { PERIODS, buildReport, type Period } from "@/lib/analytics-report";
+import { csvCell } from "@/lib/csv";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { can } from "@/lib/team";
 
-const cell = (v: string | number) => {
-  const s = String(v);
-  return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
 const money = (q: number) => (q / 100).toFixed(2);
 
 // Pro Max: analitika hesabatı CSV (Excel-də açılır; ; ayırıcı və BOM Excel-in Azərbaycan hərflərini düzgün oxuması üçündür)
@@ -43,11 +40,12 @@ export async function GET(request: Request) {
     ["Xidmət", "Forma açılıb", "Sifariş", "Gəlir (AZN)"],
     ...r.topServices.map((s) => [s.title, s.opens, s.orders, money(s.revenue)]),
   ];
-  const csv = "﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n");
+  const csv = "﻿" + rows.map((r) => r.map(csvCell).join(";")).join("\r\n");
   return new Response(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="karvan-hesabat-${period}-gun.csv"`,
+      "Cache-Control": "no-store",
     },
   });
 }

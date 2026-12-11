@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { safeEqual } from "@/lib/safe-equal";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ export async function POST(request: Request) {
   if (!secret) return Response.json({ error: "CRON_SECRET təyin edilməyib" }, { status: 503 });
 
   const header = request.headers.get("authorization") ?? "";
-  if (header !== `Bearer ${secret}`) return new Response("Not found", { status: 404 });
+  if (!safeEqual(header, `Bearer ${secret}`)) return new Response("Not found", { status: 404 });
 
   try {
     const { stdout, stderr } = await execFileAsync("npx", ["prisma", "db", "seed"], {

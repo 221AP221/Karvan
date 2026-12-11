@@ -270,10 +270,11 @@ const InvoiceInput = z.object({
           z.object({
             title: z.string().trim().min(1, "Hər sətirdə xidmətin adı olmalıdır"),
             quantity: z.coerce.number().int().min(1, "Say ən azı 1 olmalıdır"),
-            unitPrice: z.coerce.number().positive("Qiymət 0-dan böyük olmalıdır"),
+            unitPrice: z.coerce.number().positive("Qiymət 0-dan böyük olmalıdır").max(10_000_000, "Qiymət çox böyükdür"),
           }),
         )
-        .min(1, "Ən azı bir sətir əlavə edin"),
+        .min(1, "Ən azı bir sətir əlavə edin")
+        .max(50, "Ən çox 50 sətir əlavə edə bilərsiniz"),
     ),
 });
 
