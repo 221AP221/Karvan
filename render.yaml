@@ -61,3 +61,13 @@ services:
         sync: false
       - key: CRON_SECRET
         generateValue: true
+      # Veb push (FR-BLD-09): `npx web-push generate-vapid-keys` ilə öz açar cütünüzü yaradın.
+      # NEXT_PUBLIC_VAPID_PUBLIC_KEY build zamanı brauzerə bağlanır, build-dən əvvəl dəyəri olmalıdır.
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: NEXT_PUBLIC_VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        value: "mailto:hello@karvan.az"

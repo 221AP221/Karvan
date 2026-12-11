@@ -19,6 +19,49 @@ import type { NotificationChannel, NotificationEvent, NotifyMode } from "@/gener
 import type { Dict } from "@/i18n/server";
 import { dismissNotification, saveNotifySettings, sendAllQueued, sendNotification } from "./actions";
 
+function urlBase64ToUint8Array(base64String: string) {
+  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const rawData = atob(base64);
+  return Uint8Array.from([...rawData].map((c) => c.charCodeAt(0)));
+}
+
+/** Bu brauzeri push abunəçisi edir (FR-BLD-09) — serverin hazır olması ayrıdır, bu, konkret cihazı qoşur. */
+function PushSubscribeButton({ enable, enabled, denied }: { enable: string; enabled: string; denied: string }) {
+  const [state, setState] = useState<"idle" | "loading" | "on" | "denied" | "error">("idle");
+  const envKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+  if (!envKey) return null;
+  const key = envKey;
+
+  async function subscribe() {
+    setState("loading");
+    try {
+      const reg = await navigator.serviceWorker.register("/sw.js");
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        setState("denied");
+        return;
+      }
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(key) });
+      await fetch("/api/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub.toJSON()) });
+      setState("on");
+    } catch {
+      setState("error");
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={subscribe}
+      disabled={state === "loading" || state === "on"}
+      className="ml-auto shrink-0 rounded-full border border-gray-200 px-2.5 py-0.5 text-xs font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-60"
+    >
+      {state === "on" ? enabled : state === "denied" ? denied : enable}
+    </button>
+  );
+}
+
 const CHANNELS: { value: NotificationChannel; icon: typeof Mail }[] = [
   { value: "EMAIL", icon: Mail },
   { value: "SMS", icon: MessageSquare },
@@ -102,8 +145,10 @@ function NotifySettingsForm({
                     </span>
                     <Icon size={16} className="shrink-0 text-gray-400" aria-hidden />
                     <span className="text-sm font-medium text-gray-800">{channelLabels[value]}</span>
-                    {!ready[value] && (
+                    {!ready[value] ? (
                       <span className="ml-auto shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">{t.noProvider}</span>
+                    ) : (
+                      value === "PUSH" && <PushSubscribeButton enable={t.pushEnable} enabled={t.pushEnabled} denied={t.pushDenied} />
                     )}
                   </label>
                 ))}

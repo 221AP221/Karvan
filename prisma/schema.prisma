@@ -200,6 +200,20 @@ model Profile {
   notifyEmail    String? // boşdursa hesabın e-poçtu
   notifyPhone    String? // boşdursa profilin nömrəsi
   memberships    Membership[]
+  pushSubscriptions PushSubscription[]
+}
+
+// Veb push abunəliyi (FR-BLD-09): brauzerin Push API-dən aldığı abunəlik profilə bağlanır
+model PushSubscription {
+  id        String   @id @default(cuid())
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  @@index([profileId])
 }
 
 model SocialLink {

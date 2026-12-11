@@ -1,4 +1,5 @@
 import { runInactivityCleanup } from "@/lib/inactivity";
+import { runOverdueCheck } from "@/lib/overdue";
 import { runRetentionCleanup } from "@/lib/retention";
 import { safeEqual } from "@/lib/safe-equal";
 
@@ -24,8 +25,10 @@ async function handle(request: Request) {
   // NFR-PRV-05: hesab təmizləməsindən kənar saxlama-müddəti işləri — dryRun-da işə düşmür,
   // çünki sadəcə köhnə sessiya/analitika/bildiriş sətirlərini silir, riskli dəyişiklik deyil.
   const retention = dryRun ? null : await runRetentionCleanup();
+  // FR-BLD-04/FR-FAK-15: son tarixi keçmiş fakturaları OVERDUE edir — dryRun-da işə düşmür.
+  const overdue = dryRun ? null : await runOverdueCheck();
   return Response.json(
-    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length, retention },
+    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length, retention, overdue },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

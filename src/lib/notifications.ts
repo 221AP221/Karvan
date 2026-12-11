@@ -1,6 +1,7 @@
 import type { NotificationChannel, NotificationEvent, NotifyMode } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { sendEmail } from "@/lib/notify";
+import { pushReady, sendPush } from "@/lib/push";
 
 /**
  * Bildiriş mühərriki (FR-BLD-03).
@@ -35,7 +36,8 @@ export const STATUS_LABELS: Record<string, string> = {
 /** Kanalın texniki olaraq hazır olub-olmaması (açar / provayder). */
 export function channelReady(channel: NotificationChannel) {
   if (channel === "EMAIL") return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
-  return false; // SMS və push üçün provayder hələ qoşulmayıb (IR-03)
+  if (channel === "PUSH") return pushReady();
+  return false; // SMS üçün provayder hələ qoşulmayıb (IR-03)
 }
 
 export type NotifyInput = {
@@ -100,7 +102,7 @@ export async function deliver(notificationId: string) {
   const n = await db.notification.findUnique({ where: { id: notificationId } });
   if (!n || n.status === "SENT") return { ok: false, reason: "Bildiriş tapılmadı və ya artıq göndərilib" };
 
-  if (!n.target) {
+  if (!n.target && n.channel !== "PUSH") {
     await db.notification.update({ where: { id: n.id }, data: { status: "FAILED", error: "Ünvan yoxdur" } });
     return { ok: false, reason: "Göndəriləcək ünvan yoxdur — bildiriş ayarlarını yoxlayın" };
   }
@@ -114,12 +116,15 @@ export async function deliver(notificationId: string) {
   }
 
   try {
-    const sent = await sendEmail({ to: n.target, subject: n.title, text: n.body });
+    const sent =
+      n.channel === "PUSH"
+        ? await sendPush(n.profileId, { title: n.title, body: n.body, linkPath: n.linkPath ?? undefined })
+        : await sendEmail({ to: n.target!, subject: n.title, text: n.body });
     await db.notification.update({
       where: { id: n.id },
       data: sent ? { status: "SENT", sentAt: new Date(), error: null } : { status: "FAILED", error: "Provayder cavab vermədi" },
     });
-    return sent ? { ok: true } : { ok: false, reason: "E-poçt provayderi cavab vermədi" };
+    return sent ? { ok: true } : { ok: false, reason: "Provayder cavab vermədi" };
   } catch (error) {
     await db.notification.update({ where: { id: n.id }, data: { status: "FAILED", error: String((error as Error).message).slice(0, 200) } });
     return { ok: false, reason: "Göndərmə zamanı xəta baş verdi" };
