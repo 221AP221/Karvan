@@ -1,14 +1,31 @@
-// Render Cron Job: /api/health-i yoxlayır, çökübsə Resend ilə xəbərdarlıq e-poçtu göndərir.
-// Mühit dəyişənləri: HEALTH_URL, ALERT_EMAIL, RESEND_API_KEY, EMAIL_FROM.
+// Render Cron Job: /api/health-i yoxlayır, çökübsə Resend ilə xəbərdarlıq e-poçtu göndərir
+// və (mümkün olarsa) admin jurnalına qeyd yazır. Email əsas kanaldır — DB/sayt çökəndə də işləyir.
+// Mühit dəyişənləri: HEALTH_URL, ALERT_EMAIL, RESEND_API_KEY, EMAIL_FROM. İxtiyari: APP_URL, CRON_SECRET.
 
 const healthUrl = process.env.HEALTH_URL;
 const alertEmail = process.env.ALERT_EMAIL;
 const resendKey = process.env.RESEND_API_KEY;
 const emailFrom = process.env.EMAIL_FROM;
+const appUrl = process.env.APP_URL;
+const cronSecret = process.env.CRON_SECRET;
 
 if (!healthUrl || !alertEmail || !resendKey || !emailFrom) {
   console.error("HEALTH_URL, ALERT_EMAIL, RESEND_API_KEY, EMAIL_FROM mühit dəyişənləri lazımdır");
   process.exit(1);
+}
+
+async function reportToAdminLog(reason) {
+  if (!appUrl || !cronSecret) return;
+  try {
+    await fetch(`${appUrl}/api/cron/monitor-report`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${cronSecret}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ reason }),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    // DB/sayt çökübsə bu da uğursuz ola bilər — email əsas kanal olduğu üçün buranı udub keçirik
+  }
 }
 
 async function sendAlert(reason) {
@@ -25,6 +42,7 @@ async function sendAlert(reason) {
   if (!res.ok) {
     console.error("Xəbərdarlıq e-poçtu göndərilmədi:", res.status, await res.text().catch(() => ""));
   }
+  await reportToAdminLog(reason);
 }
 
 try {
