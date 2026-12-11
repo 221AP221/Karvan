@@ -20,7 +20,15 @@ export async function runInactivityCleanup({ dryRun = false } = {}) {
   const now = Date.now();
   const candidates = await db.user.findMany({
     where: { autoDeleteAfterDays: { not: null }, role: "USER", blockedAt: null },
-    select: { id: true, email: true, lastSeenAt: true, createdAt: true, autoDeleteAfterDays: true, inactiveNoticeAt: true },
+    select: {
+      id: true,
+      email: true,
+      lastSeenAt: true,
+      createdAt: true,
+      autoDeleteAfterDays: true,
+      inactiveNoticeAt: true,
+      subscription: { select: { plan: true, currentPeriodEnd: true } },
+    },
     take: 5000,
   });
 
@@ -32,7 +40,12 @@ export async function runInactivityCleanup({ dryRun = false } = {}) {
     const last = u.lastSeenAt ?? u.createdAt;
     const idleDays = (now - last.getTime()) / DAY;
 
+    // FR-HES-11: aktiv ödənişli abunəçi passivlikdən silinmir — ödəniş etmiş istifadəçi
+    // unutqanlığına görə hesabını (və gəlirini) itirməməlidir.
+    const activePaid = u.subscription?.plan !== "FREE" && !!u.subscription?.currentPeriodEnd && u.subscription.currentPeriodEnd.getTime() > now;
+
     if (idleDays >= days) {
+      if (activePaid) continue;
       deleted.push(u.email ?? u.id);
       if (!dryRun) {
         await logActivity({ userId: u.id, email: u.email ?? undefined, action: "inactive_delete", details: `${Math.floor(idleDays)} gün passiv` });
@@ -42,10 +55,9 @@ export async function runInactivityCleanup({ dryRun = false } = {}) {
     }
 
     if (idleDays >= days - NOTICE_DAYS && !u.inactiveNoticeAt && u.email) {
-      warned.push(u.email);
       if (!dryRun) {
         const left = Math.max(1, Math.ceil(days - idleDays));
-        await sendEmail({
+        const sent = await sendEmail({
           to: u.email,
           subject: "Karvan: hesabınız silinmək üzrədir",
           text:
@@ -54,8 +66,14 @@ export async function runInactivityCleanup({ dryRun = false } = {}) {
             `Saxlamaq üçün sadəcə hesabınıza daxil olun: ${process.env.NEXT_PUBLIC_APP_URL ?? "https://karvan.az"}/login\n\n` +
             `Bu ayarı Parametrlər bölməsindən söndürə bilərsiniz.`,
         });
+        // G-06/G-15: e-poçt getmədən `inactiveNoticeAt` qoyulmasın — yoxsa heç bir real
+        // xəbərdarlıq almadan hesab sakitcə silinə bilər. Göndərilməsə, sabah yenidən cəhd olunur.
+        if (!sent) continue;
+        warned.push(u.email);
         await db.user.update({ where: { id: u.id }, data: { inactiveNoticeAt: new Date() } });
         await logActivity({ userId: u.id, email: u.email, action: "inactive_notice", details: `${left} gün qalıb` });
+      } else {
+        warned.push(u.email);
       }
     }
   }

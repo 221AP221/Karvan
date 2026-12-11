@@ -27,6 +27,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ publicId: 
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${invoice.number}.pdf"`,
+      // Faktura müştəri adı/qiyməti daşıyır: paylaşılan keşlərdə (CDN, proxy) saxlanmasın
+      "Cache-Control": "private, no-store",
     },
   });
 }

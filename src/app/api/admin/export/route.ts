@@ -1,6 +1,7 @@
 import { ACTIVITY_LABELS } from "@/lib/activity";
 import { getCurrentUser } from "@/lib/auth";
 import { activityWhere, adminLogWhere, flat, paymentsWhere, usersWhere } from "@/lib/admin-queries";
+import { csvCell } from "@/lib/csv";
 import { db } from "@/lib/db";
 import { PLAN_NAMES } from "@/lib/plans";
 
@@ -14,15 +15,8 @@ const BILLING_STATUS: Record<string, string> = {
   FAILED: "Alınmadı",
 };
 
-const cell = (v: unknown) => {
-  const s = v === null || v === undefined ? "" : v instanceof Date ? v.toISOString().replace("T", " ").slice(0, 19) : String(v);
-  // Excel düstur kimi icra etməsin (=, +, -, @ ilə başlayan dəyərlər)
-  const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
-  return /[",;\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
-};
-
 function csv(name: string, rows: unknown[][]) {
-  const body = "﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n");
+  const body = "﻿" + rows.map((r) => r.map(csvCell).join(";")).join("\r\n");
   const stamp = new Date().toISOString().slice(0, 10);
   return new Response(body, {
     headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="karvan-${name}-${stamp}.csv"`, "Cache-Control": "no-store" },

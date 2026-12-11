@@ -80,7 +80,7 @@ export const LIMITS = {
   review: { max: 5, windowMs: 10 * 60_000 },
   login: { max: 12, windowMs: 10 * 60_000 },
   // IP-dən asılı olmayan ikinci qat: hədəf hesab sabit qalır, IP saxtalaşdırılsa belə bu limit keçilmir
-  loginByAccount: { max: 8, windowMs: 10 * 60_000 },
+  loginByAccount: { max: 8, windowMs: 15 * 60_000 },
   signup: { max: 5, windowMs: 60 * 60_000 },
   passwordReset: { max: 5, windowMs: 60 * 60_000 },
 } as const;
