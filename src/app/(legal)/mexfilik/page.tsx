@@ -122,8 +122,8 @@ export default function Privacy() {
           ]}
         />
         <p>
-          Müraciət üçün: <a href="mailto:hello@karvan.az" className="underline">hello@karvan.az</a>. Cavab 30 gün
-          ərzində verilir.
+          Müraciət üçün: <a href="mailto:hello@karvan.az" className="underline">hello@karvan.az</a>. Cavab 7 iş günü
+          ərzində, zərurət yarandıqda daha 7 iş günü uzadılmaqla, verilir (Fərdi məlumatlar haqqında Qanun, maddə 12.4).
         </p>
       </Section>
 
