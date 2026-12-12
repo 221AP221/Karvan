@@ -1,0 +1,47 @@
+# Gündəlik şifrəli baza nüsxəsi (NFR-REL-04), 14 gün saxlanılır.
+# Secrets: BACKUP_DATABASE_URL (Render → Postgres → External Database URL), BACKUP_PASSPHRASE (ən azı 20 simvol).
+# Şifrə itərsə nüsxə açılmaz — onu GitHub-dan kənarda da saxlayın.
+# Bərpa: gpg -d karvan.dump.gpg > karvan.dump && pg_restore --clean --if-exists --no-owner -d "$DATABASE_URL" karvan.dump
+name: Database backup
+
+on:
+  schedule:
+    - cron: "23 1 * * *" # 05:23 Bakı
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::warning::BACKUP_DATABASE_URL / BACKUP_PASSPHRASE yoxdur, nüsxə götürülmədi"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
+          fi
+          if [ ${#BACKUP_PASSPHRASE} -lt 20 ]; then echo "BACKUP_PASSPHRASE 20 simvoldan qısadır"; exit 1; fi
+      - name: Install pg_dump 18
+        if: env.SKIP != '1'
+        run: |
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-18
+      - name: Dump and encrypt
+        if: env.SKIP != '1'
+        run: |
+          set -euo pipefail
+          # Şifrələnməmiş nüsxə diskə yazılmır
+          /usr/lib/postgresql/18/bin/pg_dump --no-owner --no-privileges -Fc "$DATABASE_URL" \
+            | gpg --batch --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 -o karvan.dump.gpg 3<<<"$BACKUP_PASSPHRASE"
+          test -s karvan.dump.gpg
+      - uses: actions/upload-artifact@v4
+        if: env.SKIP != '1'
+        with:
+          name: karvan-db-${{ github.run_id }}
+          path: karvan.dump.gpg
+          retention-days: 14

@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import { CircleDollarSign, Clock, CreditCard, Download, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,6 +26,7 @@ const STATUS: Record<BillingStatus, { label: string; tone: "warning" | "info" | 
 };
 
 export default async function AdminPayments({ searchParams }: { searchParams: SearchParams }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const q = param(sp, "q");
@@ -42,35 +45,34 @@ export default async function AdminPayments({ searchParams }: { searchParams: Se
 
   return (
     <div>
-      <PageTitle title="Ödənişlər" text="Karvan abunəlikləri: kart ödənişləri gateway təsdiqi ilə avtomatik aktivləşir, bank köçürmələrini burada təsdiqləyin">
+      <PageTitle title={tr("Ödənişlər")} text={tr("Karvan abunəlikləri: kart ödənişləri gateway təsdiqi ilə avtomatik aktivləşir, bank köçürmələrini burada təsdiqləyin")}>
         <a href={hrefWith("/api/admin/export", { ...sp, type: "payments" }, { page: null })} className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
-          <Download size={15} aria-hidden /> Excel-ə ixrac
-        </a>
+          <Download size={15} aria-hidden />{" "}<T>Excel-ə ixrac</T></a>
       </PageTitle>
       <div className="mb-4 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
-        <Kpi icon={Clock} label="Təsdiq gözləyir" value={String(pending)} href="/admin/payments?status=PENDING" />
-        <Kpi icon={CircleDollarSign} label="Gəlir (30 gün)" value={formatMoney(revenue30._sum.amountQepik ?? 0, "AZN")} />
-        <Kpi icon={TrendingUp} label="Ümumi gəlir" value={formatMoney(revenueAll._sum.amountQepik ?? 0, "AZN")} />
-        <Kpi icon={CreditCard} label="Ödənişli abunə" value={String(activeSubs)} hint="Müddəti bitməmiş" />
+        <Kpi icon={Clock} label={tr("Təsdiq gözləyir")} value={String(pending)} href="/admin/payments?status=PENDING" />
+        <Kpi icon={CircleDollarSign} label={tr("Gəlir (30 gün)")} value={formatMoney(revenue30._sum.amountQepik ?? 0, "AZN")} />
+        <Kpi icon={TrendingUp} label={tr("Ümumi gəlir")} value={formatMoney(revenueAll._sum.amountQepik ?? 0, "AZN")} />
+        <Kpi icon={CreditCard} label={tr("Ödənişli abunə")} value={String(activeSubs)} hint={tr("Müddəti bitməmiş")} />
       </div>
-      <FilterBar
+      <FilterBar labels={{ all: tr("hamısı"), results: tr("{n} nəticə"), clear: tr("Təmizlə") }}
         total={total}
         fields={[
-          { type: "search", name: "q", placeholder: "Ödəniş kodu (KRV-...) və ya e-poçt..." },
-          { type: "select", name: "status", label: "Status", options: [{ value: "", label: "Status: hamısı" }, ...Object.entries(STATUS).map(([value, s]) => ({ value, label: s.label }))] },
+          { type: "search", name: "q", placeholder: tr("Ödəniş kodu (KRV-...) və ya e-poçt...") },
+          { type: "select", name: "status", label: "Status", options: [{ value: "", label: tr("Status: hamısı") }, ...Object.entries(STATUS).map(([value, s]) => ({ value, label: tr(s.label) }))] },
         ]}
       />
       <div className={`${card} overflow-x-auto`}>
         <table className="w-full min-w-[860px] text-sm">
           <thead className="bg-gray-50">
             <tr>
-              <th className={th}>Kod</th>
-              <th className={th}>Satıcı</th>
-              <th className={th}>Tarif</th>
-              <th className={th}>Üsul</th>
-              <th className={`${th} text-right`}>Məbləğ</th>
-              <th className={th}>Status</th>
-              <th className={`${th} text-right`}>Tarix</th>
+              <th className={th}><T>Kod</T></th>
+              <th className={th}><T>Satıcı</T></th>
+              <th className={th}><T>Tarif</T></th>
+              <th className={th}><T>Üsul</T></th>
+              <th className={`${th} text-right`}><T>Məbləğ</T></th>
+              <th className={th}><T>Status</T></th>
+              <th className={`${th} text-right`}><T>Tarix</T></th>
               <th className={th} />
             </tr>
           </thead>
@@ -82,19 +84,19 @@ export default async function AdminPayments({ searchParams }: { searchParams: Se
                   <Link href={`/admin/users/${p.user.id}`} className="hover:underline">{p.user.profile?.displayName ?? p.user.email}</Link>
                   <span className="block text-xs text-gray-500">{p.user.email}</span>
                 </td>
-                <td className={td}>{PLAN_NAMES[p.plan]} · {p.months === 12 ? "illik" : "aylıq"}</td>
-                <td className={td}>{p.method === "CARD" ? `Kart${p.provider ? ` · ${p.provider}` : ""}` : "Köçürmə"}{p.provider === "sandbox" && <span className="ml-1 text-xs text-sky-700">(test)</span>}</td>
+                <td className={td}>{tr(PLAN_NAMES[p.plan])} · {p.months === 12 ? "illik" : tr("aylıq")}</td>
+                <td className={td}>{p.method === "CARD" ? `Kart${p.provider ? ` · ${p.provider}` : ""}` : tr("Köçürmə")}{p.provider === "sandbox" && <span className="ml-1 text-xs text-sky-700"><T>(test)</T></span>}</td>
                 <td className={`${td} text-right font-medium`}>{formatMoney(p.amountQepik, "AZN")}</td>
-                <td className={td}><Badge tone={STATUS[p.status].tone}>{STATUS[p.status].label}</Badge></td>
+                <td className={td}><Badge tone={STATUS[p.status].tone}>{tr(STATUS[p.status].label)}</Badge></td>
                 <td className={`${td} text-right text-xs text-gray-500`}>{dateTime(p.createdAt)}</td>
                 <td className={`${td} text-right`}>
                   {p.status === "PENDING" && p.method === "BANK_TRANSFER" && (
                     <div className="flex justify-end gap-1.5">
                       <form action={confirmBillingPayment.bind(null, p.id)}>
-                        <button className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700">Təsdiqlə</button>
+                        <button className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"><T>Təsdiqlə</T></button>
                       </form>
                       <form action={rejectBillingPayment.bind(null, p.id)}>
-                        <button className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-700 ring-1 ring-red-200 hover:bg-red-50">Rədd et</button>
+                        <button className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-700 ring-1 ring-red-200 hover:bg-red-50"><T>Rədd et</T></button>
                       </form>
                     </div>
                   )}
@@ -103,7 +105,7 @@ export default async function AdminPayments({ searchParams }: { searchParams: Se
             ))}
           </tbody>
         </table>
-        {!rows.length && <p className="p-8 text-center text-sm text-gray-500">Ödəniş yoxdur.</p>}
+        {!rows.length && <p className="p-8 text-center text-sm text-gray-500"><T>Ödəniş yoxdur.</T></p>}
       </div>
       <Pager page={page} pages={Math.ceil(total / PAGE)} href={(n) => hrefWith("/admin/payments", sp, { page: n > 1 ? String(n) : null })} />
     </div>

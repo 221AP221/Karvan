@@ -136,9 +136,8 @@ export function ServiceForm({ service }: { service: ServiceValues }) {
                 type="button"
                 onClick={generate}
                 disabled={ai.busy}
-                className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-violet-500/25 transition hover:shadow-lg hover:shadow-violet-500/40 disabled:opacity-70"
+                className="inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-violet-700 disabled:opacity-70"
               >
-                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" aria-hidden />
                 {ai.busy ? <LoaderCircle size={14} className="animate-spin" aria-hidden /> : <Sparkles size={14} strokeWidth={2} aria-hidden />}
                 {ai.busy ? "Yazır..." : "AI ilə yaz"}
               </button>

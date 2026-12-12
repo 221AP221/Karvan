@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,6 +17,7 @@ const PAGE = 50;
 const WARN = new Set(["login_failed", "login_blocked", "account_delete"]);
 
 export default async function AdminLogs({ searchParams }: { searchParams: SearchParams }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const tab = param(sp, "tab") === "admin" ? "admin" : "activity";
@@ -45,36 +48,35 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
 
   const actionOptions =
     tab === "admin"
-      ? Object.entries(ACTION_LABELS).map(([value, label]) => ({ value, label }))
-      : Object.entries(ACTIVITY_GROUPS).flatMap(([group, keys]) => keys.map((k) => ({ value: k, label: `${group}: ${ACTIVITY_LABELS[k]}` })));
+      ? Object.entries(ACTION_LABELS).map(([value, label]) => ({ value, label: tr(label) }))
+      : Object.entries(ACTIVITY_GROUPS).flatMap(([group, keys]) => keys.map((k) => ({ value: k, label: `${tr(group)}: ${tr(ACTIVITY_LABELS[k])}` })));
 
   return (
     <div>
-      <PageTitle title="Jurnal" text="İstifadəçilərin fəaliyyəti və adminlərin etdiyi dəyişikliklər">
+      <PageTitle title={tr("Jurnal")} text={tr("İstifadəçilərin fəaliyyəti və adminlərin etdiyi dəyişikliklər")}>
         <a href={hrefWith("/api/admin/export", { ...sp, type: tab === "admin" ? "admin" : "activity" }, { page: null, tab: null })} className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
-          <Download size={15} aria-hidden /> Excel-ə ixrac
-        </a>
+          <Download size={15} aria-hidden />{" "}<T>Excel-ə ixrac</T></a>
       </PageTitle>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        {tabLink("activity", "İstifadəçi fəaliyyəti", activityTotal)}
-        {tabLink("admin", "Admin əməliyyatları", adminTotal)}
+        {tabLink("activity", tr("İstifadəçi fəaliyyəti"), activityTotal)}
+        {tabLink("admin", tr("Admin əməliyyatları"), adminTotal)}
         {forUser && (
           <span className="ml-2 inline-flex items-center gap-2 rounded-md bg-gray-100 px-3 py-1.5 text-sm text-gray-900">
             {[forUser.firstName, forUser.lastName].filter(Boolean).join(" ") || forUser.email}
-            <Link href={hrefWith("/admin/logs", sp, { user: null, page: null })} className="font-semibold" aria-label="Filtri götür">
+            <Link href={hrefWith("/admin/logs", sp, { user: null, page: null })} className="font-semibold" aria-label={tr("Filtri götür")}>
               ×
             </Link>
           </span>
         )}
       </div>
 
-      <FilterBar
+      <FilterBar labels={{ all: tr("hamısı"), results: tr("{n} nəticə"), clear: tr("Təmizlə") }}
         total={total}
         fields={[
-          { type: "search", name: "q", placeholder: tab === "admin" ? "Admin e-poçtu və ya ətraflı..." : "E-poçt, ətraflı və ya IP..." },
-          { type: "select", name: "action", label: "Əməliyyat", options: [{ value: "", label: "Əməliyyat: hamısı" }, ...actionOptions] },
-          { type: "date", name: "from", label: "Başlanğıc" },
+          { type: "search", name: "q", placeholder: tab === "admin" ? tr("Admin e-poçtu və ya ətraflı...") : tr("E-poçt, ətraflı və ya IP...") },
+          { type: "select", name: "action", label: tr("Əməliyyat"), options: [{ value: "", label: tr("Əməliyyat: hamısı") }, ...actionOptions] },
+          { type: "date", name: "from", label: tr("Başlanğıc") },
           { type: "date", name: "to", label: "Son" },
         ]}
       />
@@ -84,10 +86,10 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
           <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-gray-50">
               <tr>
-                <th className={th}>Vaxt</th>
-                <th className={th}>İstifadəçi</th>
-                <th className={th}>Əməliyyat</th>
-                <th className={th}>Ətraflı</th>
+                <th className={th}><T>Vaxt</T></th>
+                <th className={th}><T>İstifadəçi</T></th>
+                <th className={th}><T>Əməliyyat</T></th>
+                <th className={th}><T>Ətraflı</T></th>
                 <th className={th}>IP</th>
               </tr>
             </thead>
@@ -104,7 +106,7 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
                       <span className="text-gray-500">{a.email ?? "—"}</span>
                     )}
                   </td>
-                  <td className={`${td} font-medium ${WARN.has(a.action) ? "text-red-700" : ""}`}>{ACTIVITY_LABELS[a.action] ?? a.action}</td>
+                  <td className={`${td} font-medium ${WARN.has(a.action) ? "text-red-700" : ""}`}>{tr(ACTIVITY_LABELS[a.action] ?? a.action)}</td>
                   <td className={`${td} max-w-xs truncate text-gray-600`} title={a.details ?? undefined}>
                     {a.details ?? "—"}
                   </td>
@@ -117,10 +119,10 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
           <table className="w-full min-w-[640px] text-sm">
             <thead className="bg-gray-50">
               <tr>
-                <th className={th}>Vaxt</th>
-                <th className={th}>Admin</th>
-                <th className={th}>Əməliyyat</th>
-                <th className={th}>Ətraflı</th>
+                <th className={th}><T>Vaxt</T></th>
+                <th className={th}><T>Admin</T></th>
+                <th className={th}><T>Əməliyyat</T></th>
+                <th className={th}><T>Ətraflı</T></th>
               </tr>
             </thead>
             <tbody>
@@ -131,10 +133,10 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
                   <td className={`${td} font-medium`}>
                     {l.targetType === "user" && existing.has(l.targetId) ? (
                       <Link href={`/admin/users/${l.targetId}`} className="hover:underline">
-                        {ACTION_LABELS[l.action] ?? l.action}
+                        {tr(ACTION_LABELS[l.action] ?? l.action)}
                       </Link>
                     ) : (
-                      (ACTION_LABELS[l.action] ?? l.action)
+                      tr(ACTION_LABELS[l.action] ?? l.action)
                     )}
                   </td>
                   <td className={`${td} text-gray-600`}>{l.details ?? "—"}</td>
@@ -143,7 +145,7 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
             </tbody>
           </table>
         )}
-        {!(tab === "admin" ? adminLogs : activity).length && <p className="p-8 text-center text-sm text-gray-500">Qeyd tapılmadı.</p>}
+        {!(tab === "admin" ? adminLogs : activity).length && <p className="p-8 text-center text-sm text-gray-500"><T>Qeyd tapılmadı.</T></p>}
       </div>
       <Pager page={page} pages={Math.ceil(total / PAGE)} href={(n) => hrefWith("/admin/logs", sp, { page: n > 1 ? String(n) : null })} />
     </div>

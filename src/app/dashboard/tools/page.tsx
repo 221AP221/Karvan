@@ -83,6 +83,10 @@ export default async function Tools() {
             <Field label={t.packageName} name="title" required />
             <Field label={t.sessionCount} name="total" type="number" min={1} max={200} required />
           </div>
+          <label className="flex items-start gap-2 text-sm text-gray-700">
+            <input type="checkbox" name="autoCount" className="mt-1" />
+            {t.autoCount}
+          </label>
         </ActionForm>
       </Card>
 

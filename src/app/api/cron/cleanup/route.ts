@@ -1,3 +1,4 @@
+import { runAutomations } from "@/lib/automations";
 import { runInactivityCleanup } from "@/lib/inactivity";
 import { runOverdueCheck } from "@/lib/overdue";
 import { runRecurring } from "@/lib/recurring";
@@ -31,8 +32,9 @@ async function handle(request: Request) {
   const overdue = dryRun ? null : await runOverdueCheck();
   const recurring = dryRun ? null : await runRecurring();
   const reminders = dryRun ? null : await runReminders();
+  const automations = dryRun ? null : await runAutomations();
   return Response.json(
-    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length, retention, overdue, recurring, reminders },
+    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length, retention, overdue, recurring, reminders, automations },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

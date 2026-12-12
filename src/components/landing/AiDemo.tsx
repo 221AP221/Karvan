@@ -64,7 +64,7 @@ export function AiDemo({ t }: { t: AiDemoText }) {
   return (
     <div ref={ref} className="grid gap-4 md:grid-cols-2">
       <div className="rounded-3xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-white/5">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300">{t.you}</p>
+        <p className="mb-3 text-xs font-semibold text-violet-600 dark:text-violet-300">{t.you}</p>
         <p className="min-h-[96px] tabular-nums text-sm leading-relaxed text-gray-900 sm:text-base dark:text-white">
           {PROMPT.slice(0, typed)}
           {phase === "typing" && <span className="animate-caret ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-violet-600 dark:bg-violet-300" />}
@@ -87,7 +87,7 @@ export function AiDemo({ t }: { t: AiDemoText }) {
 
       <div className="rounded-3xl border border-gray-100 bg-white p-5 text-gray-900 shadow-2xl shadow-gray-200 dark:border-transparent dark:shadow-violet-950/40">
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">{t.ready}</p>
+          <p className="text-xs font-semibold text-gray-400">{t.ready}</p>
           <span className={`rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 transition-opacity ${rows === RESULT.length ? "opacity-100" : "opacity-0"}`}>
             {t.check}
           </span>

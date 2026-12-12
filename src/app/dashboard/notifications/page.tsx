@@ -34,7 +34,7 @@ export default async function NotificationsPage() {
         <p className="text-sm text-gray-500">{t.text}</p>
       </div>
 
-      <AutoRemind enabled={profile.autoRemind} emailReady={ready.EMAIL} />
+      <AutoRemind enabled={profile.autoRemind} emailReady={ready.EMAIL} weekly={profile.weeklySummary} />
 
       {ready.TELEGRAM && <Telegram connected={Boolean(profile.telegramChatId)} />}
 

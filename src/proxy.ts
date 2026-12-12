@@ -4,8 +4,8 @@ import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, localeFromPath } from "@/i18n/
 // Dil prefiksi olmayan, amma ziyarətçinin seçdiyi dildə göstərilən səhifələr.
 // Satıcı səhifəsi (/<username>) də buraya aiddir: ünvanı dəyişmir, dili cookie ilə seçilir.
 const AUTH_PATHS = ["/login", "/signup", "/forgot-password", "/reset-password"];
-// Admin paneli və ödəniş simulyasiyası hələ Azərbaycan dilindədir; satıcı paneli artıq çoxdillidir
-const AZ_ONLY = ["/admin", "/pay"];
+// Ödəniş simulyasiyası hələ Azərbaycan dilindədir
+const AZ_ONLY = ["/pay"];
 
 // Hər sorğuya dil başlığı (x-locale) əlavə edir: <html lang> və giriş/qeydiyyat səhifələrinin dili bundan asılıdır.
 // Dil prefiksli səhifəyə (/, /tr, /ru, kataloq) baxan ziyarətçinin seçimi cookie-də yadda qalır.
@@ -20,7 +20,9 @@ export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.set("x-locale", locale);
   const response = NextResponse.next({ request: { headers } });
-  if (fromPath && saved !== fromPath) {
+  // Link prefetch-i istifadəçinin seçimi deyil: yoxsa "Sayta keç" linki görünən kimi dil az-a qayıdır
+  const prefetch = request.headers.has("next-router-prefetch") || request.headers.get("purpose") === "prefetch";
+  if (fromPath && !prefetch && saved !== fromPath) {
     response.cookies.set(LOCALE_COOKIE, fromPath, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   }
   return response;

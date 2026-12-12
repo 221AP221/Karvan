@@ -123,3 +123,9 @@ export async function sendChannelTest(channel: "EMAIL" | "PUSH" | "TELEGRAM"): P
   const to = profile.notifyEmail ?? profile.user.email;
   return { ok: to ? await sendEmail({ to, subject: "Karvan: sınaq", text }) : false };
 }
+
+export async function setWeeklySummary(enabled: boolean) {
+  const profile = await requirePermission("notifications");
+  await db.profile.update({ where: { id: profile.id }, data: { weeklySummary: enabled } });
+  revalidatePath("/dashboard/notifications");
+}

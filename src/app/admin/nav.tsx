@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr } from "@/i18n/admin/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -7,9 +8,10 @@ export type NavItem = { href: string; label: string; icon: React.ReactNode; badg
 export type NavGroup = { label?: string; items: NavItem[] };
 
 export function AdminNav({ groups }: { groups: NavGroup[] }) {
+  const tr = useTr();
   const pathname = usePathname();
   return (
-    <nav aria-label="Admin bölmələri" className="flex gap-4 overflow-x-auto px-3 pb-3 lg:flex-col lg:gap-4 lg:overflow-visible">
+    <nav aria-label={tr("Admin bölmələri")} className="flex gap-4 overflow-x-auto px-3 pb-3 lg:flex-col lg:gap-4 lg:overflow-visible">
       {groups.map((group, gi) => (
         <div key={gi} className="flex shrink-0 flex-col lg:shrink">
           {group.label && <p className="hidden px-2 pb-1 text-xs text-gray-500 lg:block">{group.label}</p>}

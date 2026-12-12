@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import { Ticket, TrendingDown, Users2 } from "lucide-react";
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin";
@@ -10,6 +12,7 @@ import { CouponForm, CouponRow } from "./ui";
 export const metadata: Metadata = { title: "Kampaniyalar" };
 
 export default async function Campaigns({ searchParams }: { searchParams: SearchParams }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const editId = param(sp, "edit");
@@ -43,21 +46,21 @@ export default async function Campaigns({ searchParams }: { searchParams: Search
   return (
     <div>
       <PageTitle
-        title="Kampaniyalar"
-        text="Endirim kodları yaradın: müddət, istifadə sayı və tarif məhdudiyyəti ilə. Ödəniş səhifəsində qiymət avtomatik yenidən hesablanır."
+        title={tr("Kampaniyalar")}
+        text={tr("Endirim kodları yaradın: müddət, istifadə sayı və tarif məhdudiyyəti ilə. Ödəniş səhifəsində qiymət avtomatik yenidən hesablanır.")}
       />
 
       <div className="mb-5 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-3">
-        <Kpi icon={Ticket} label="Aktiv kod" value={String(active)} hint={`Ümumi: ${coupons.length}`} />
-        <Kpi icon={Users2} label="İstifadə" value={String(redemptions)} hint="Aktivləşmiş ödənişlər" />
-        <Kpi icon={TrendingDown} label="Verilmiş endirim" value={formatMoney(discountSum._sum.discountQepik ?? 0, "AZN")} />
+        <Kpi icon={Ticket} label={tr("Aktiv kod")} value={String(active)} hint={tr("Ümumi: {0}", coupons.length)} />
+        <Kpi icon={Users2} label={tr("İstifadə")} value={String(redemptions)} hint={tr("Aktivləşmiş ödənişlər")} />
+        <Kpi icon={TrendingDown} label={tr("Verilmiş endirim")} value={formatMoney(discountSum._sum.discountQepik ?? 0, "AZN")} />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
         <CouponForm key={editing?.id ?? "new"} editing={editing} />
 
         <section className="rounded-lg border border-gray-200 bg-white">
-          <h2 className="border-b border-gray-100 px-5 py-4 font-semibold">Kodlar</h2>
+          <h2 className="border-b border-gray-100 px-5 py-4 font-semibold"><T>Kodlar</T></h2>
           {coupons.length ? (
             <ul className="divide-y divide-gray-100">
               {coupons.map((c) => (
@@ -83,7 +86,7 @@ export default async function Campaigns({ searchParams }: { searchParams: Search
               ))}
             </ul>
           ) : (
-            <p className="px-5 py-8 text-center text-sm text-gray-500">Hələ kod yaradılmayıb.</p>
+            <p className="px-5 py-8 text-center text-sm text-gray-500"><T>Hələ kod yaradılmayıb.</T></p>
           )}
         </section>
       </div>

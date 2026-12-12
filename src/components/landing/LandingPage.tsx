@@ -126,18 +126,6 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
 
         {/* Hero */}
         <section className="relative pt-28 sm:pt-36">
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="animate-blob absolute -left-32 -top-24 h-96 w-96 rounded-full bg-violet-300/40 blur-3xl dark:bg-violet-600/25" />
-            <div className="animate-blob absolute -right-24 top-20 h-96 w-96 rounded-full bg-pink-300/40 blur-3xl dark:bg-pink-600/20" style={{ animationDelay: "-6s" }} />
-            <div
-              className="absolute inset-0 opacity-[0.35] dark:opacity-[0.12] dark:invert"
-              style={{
-                backgroundImage: "radial-gradient(circle at 1px 1px, rgb(17 24 39 / 0.12) 1px, transparent 0)",
-                backgroundSize: "28px 28px",
-                maskImage: "linear-gradient(to bottom, black, transparent 85%)",
-              }}
-            />
-          </div>
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 lg:grid-cols-[1.1fr_1fr]">
             <div className="text-center lg:text-left">
@@ -151,7 +139,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                 <Magnet padding={60} magnetStrength={3} wrapperClassName="w-full sm:w-auto">
                   <Link
                     href="/signup"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-pink-600 px-8 py-4 font-semibold text-white shadow-xl shadow-violet-500/30 transition-shadow hover:shadow-2xl hover:shadow-violet-500/40 sm:w-auto"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-8 py-4 font-semibold text-white transition-colors hover:bg-violet-700 sm:w-auto"
                   >
                     {t.hero.primary}
                     <ArrowRight size={18} strokeWidth={2} className="transition-transform group-hover:translate-x-1" aria-hidden />
@@ -194,10 +182,6 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
 
         {/* AI */}
         <section id="ai" className="relative overflow-hidden bg-gray-50 py-28 text-gray-900 dark:bg-[#170d15] dark:text-white">
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="animate-blob absolute -left-20 top-0 h-96 w-96 rounded-full bg-violet-300/40 blur-3xl dark:bg-violet-600/30" />
-            <div className="animate-blob absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-pink-300/40 blur-3xl dark:bg-pink-600/25" style={{ animationDelay: "-9s" }} />
-          </div>
           <div className="relative mx-auto max-w-6xl px-4">
             <SectionTitle eyebrow={<><Sparkles size={16} strokeWidth={1.75} aria-hidden /> {t.ai.eyebrow}</>} title={t.ai.title} text={t.ai.text} />
             <Appear delay={0.1} className="mt-14">
@@ -250,10 +234,10 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
               return (
                 <div
                   key={plan.name}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-8 transition duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-2xl ${
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-8 transition duration-500 hover:border-transparent ${
                     popular
-                      ? "border-violet-300 bg-white shadow-xl shadow-violet-500/15 hover:shadow-violet-500/30 dark:border-violet-400/40 dark:bg-white/[0.04]"
-                      : "border-gray-200 bg-white hover:shadow-gray-900/20 dark:border-white/10 dark:bg-white/[0.03]"
+                      ? "border-violet-600 bg-white dark:border-violet-400/40 dark:bg-white/[0.04]"
+                      : "border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"
                   }`}
                 >
                   <span aria-hidden className={`absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${PLAN_HOVER[i]}`} />
@@ -266,7 +250,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                         {plan.name}
                       </span>
                       {popular && (
-                        <span className="rounded-full bg-gradient-to-r from-violet-600 to-pink-600 px-3 py-1 text-xs font-semibold text-white transition group-hover:bg-none group-hover:bg-white group-hover:text-violet-700">
+                        <span className="rounded-full bg-violet-600 px-3 py-1 text-xs font-semibold text-white transition group-hover:bg-none group-hover:bg-white group-hover:text-violet-700">
                           {t.pricing.popular}
                         </span>
                       )}
@@ -288,7 +272,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                       href={i === 0 ? "/signup" : `/signup?plan=${PLAN_KEYS[i]}`}
                       className={`mt-8 rounded-full py-3 text-center font-semibold transition duration-500 ${
                         popular
-                          ? "bg-gradient-to-r from-violet-600 to-pink-600 text-white shadow-lg shadow-violet-500/30 group-hover:bg-none group-hover:bg-white group-hover:text-violet-700"
+                          ? "bg-violet-600 text-white group-hover:bg-none group-hover:bg-white group-hover:text-violet-700"
                           : "border border-gray-300 group-hover:border-white group-hover:bg-white group-hover:text-gray-900 dark:border-white/20"
                       }`}
                     >
@@ -323,9 +307,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
 
         {/* Son çağırış */}
         <section className="px-4 py-24">
-          <Appear className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-600 px-6 py-20 text-center text-white shadow-2xl shadow-violet-500/30 sm:px-16">
-            <div aria-hidden className="animate-blob absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/15 blur-2xl" />
-            <div aria-hidden className="animate-blob absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-amber-300/20 blur-2xl" style={{ animationDelay: "-7s" }} />
+          <Appear className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl bg-[var(--brand)] px-6 py-20 text-center text-white sm:px-16">
             <h2 className="relative text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{t.cta.title}</h2>
             <p className="relative mx-auto mt-5 max-w-xl text-lg text-violet-100">{t.cta.text}</p>
             <div className="relative mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

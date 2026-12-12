@@ -1,5 +1,6 @@
 "use client";
 
+import { useTr, T } from "@/i18n/admin/client";
 import { Pencil, Power, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -31,14 +32,15 @@ const label = "mb-1 block text-xs font-medium text-gray-600";
 const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "");
 
 export function CouponForm({ editing }: { editing: Coupon | null }) {
+  const tr = useTr();
   const [type, setType] = useState<DiscountType>(editing?.type ?? "PERCENT");
 
   return (
     <section className="h-fit border-t border-gray-200 pt-5">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-semibold">{editing ? "Kodu dəyiş" : "Yeni endirim kodu"}</h2>
+        <h2 className="font-semibold">{editing ? tr("Kodu dəyiş") : "Yeni endirim kodu"}</h2>
         {editing && (
-          <Link href="/admin/campaigns" className="rounded-full p-1 text-gray-400 hover:bg-gray-100" aria-label="Redaktəni bağla">
+          <Link href="/admin/campaigns" className="rounded-full p-1 text-gray-400 hover:bg-gray-100" aria-label={tr("Redaktəni bağla")}>
             <X size={16} aria-hidden />
           </Link>
         )}
@@ -47,18 +49,18 @@ export function CouponForm({ editing }: { editing: Coupon | null }) {
       <ActionForm
         action={editing ? updateCoupon : createCoupon}
         submitLabel={editing ? "Yadda saxla" : "Kodu yarat"}
-        successMessage={editing ? "Kod yeniləndi" : "Kod yaradıldı"}
+        successMessage={editing ? tr("Kod yeniləndi") : tr("Kod yaradıldı")}
         resetOnSuccess={!editing}
       >
         {editing && <input type="hidden" name="id" value={editing.id} />}
 
         <label className="block">
-          <span className={label}>Kod</span>
+          <span className={label}><T>Kod</T></span>
           <input
             name="code"
             required
             defaultValue={editing?.code ?? ""}
-            placeholder="YAZ2026"
+            placeholder={tr("YAZ2026")}
             maxLength={24}
             className={`${field} uppercase tabular-nums`}
             onChange={(e) => (e.target.value = e.target.value.toUpperCase())}
@@ -67,20 +69,20 @@ export function CouponForm({ editing }: { editing: Coupon | null }) {
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className={label}>Endirim növü</span>
+            <span className={label}><T>Endirim növü</T></span>
             <Select
               name="type"
               value={type}
               onChange={(v) => setType(v as DiscountType)}
-              ariaLabel="Endirim növü"
+              ariaLabel={tr("Endirim növü")}
               options={[
-                { value: "PERCENT", label: "Faizlə" },
-                { value: "FIXED", label: "Sabit məbləğ" },
+                { value: "PERCENT", label: tr("Faizlə") },
+                { value: "FIXED", label: tr("Sabit məbləğ") },
               ]}
             />
           </label>
           <label className="block">
-            <span className={label}>{type === "PERCENT" ? "Faiz (1-100)" : "Məbləğ (AZN)"}</span>
+            <span className={label}>{type === "PERCENT" ? "Faiz (1-100)" : tr("Məbləğ (AZN)")}</span>
             <input
               name="value"
               required
@@ -95,7 +97,7 @@ export function CouponForm({ editing }: { editing: Coupon | null }) {
         </div>
 
         <fieldset>
-          <span className={label}>Hansı tariflərə aiddir</span>
+          <span className={label}><T>Hansı tariflərə aiddir</T></span>
           <div className="flex gap-4 text-sm">
             {(["PRO", "PRO_MAX"] as const).map((p) => (
               <label key={p} className="flex items-center gap-2">
@@ -104,51 +106,51 @@ export function CouponForm({ editing }: { editing: Coupon | null }) {
               </label>
             ))}
           </div>
-          <span className="mt-1 block text-xs text-gray-500">Heç biri seçilməyibsə, hər iki tarifə aiddir.</span>
+          <span className="mt-1 block text-xs text-gray-500"><T>Heç biri seçilməyibsə, hər iki tarifə aiddir.</T></span>
         </fieldset>
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className={label}>Müddət məhdudiyyəti</span>
+            <span className={label}><T>Müddət məhdudiyyəti</T></span>
             <SelectInput
               name="months"
               defaultValue={editing?.months ? String(editing.months) : ""}
-              ariaLabel="Müddət məhdudiyyəti"
+              ariaLabel={tr("Müddət məhdudiyyəti")}
               options={[
-                { value: "", label: "Hamısı" },
-                { value: "1", label: "Yalnız aylıq" },
-                { value: "12", label: "Yalnız illik" },
+                { value: "", label: tr("Hamısı") },
+                { value: "1", label: tr("Yalnız aylıq") },
+                { value: "12", label: tr("Yalnız illik") },
               ]}
             />
           </label>
           <label className="block">
-            <span className={label}>Ümumi istifadə limiti</span>
-            <input name="maxUses" type="number" min={1} defaultValue={editing?.maxUses ?? ""} placeholder="limitsiz" className={field} />
+            <span className={label}><T>Ümumi istifadə limiti</T></span>
+            <input name="maxUses" type="number" min={1} defaultValue={editing?.maxUses ?? ""} placeholder={tr("limitsiz")} className={field} />
           </label>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className={label}>Bir istifadəçi üçün</span>
-            <input name="maxUsesPerUser" type="number" min={1} defaultValue={editing?.maxUsesPerUser ?? 1} placeholder="limitsiz" className={field} />
+            <span className={label}><T>Bir istifadəçi üçün</T></span>
+            <input name="maxUsesPerUser" type="number" min={1} defaultValue={editing?.maxUsesPerUser ?? 1} placeholder={tr("limitsiz")} className={field} />
           </label>
           <div />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className={label}>Başlama tarixi</span>
-            <DateFieldInput name="startsAt" defaultValue={day(editing?.startsAt ?? null)} ariaLabel="Başlama tarixi" />
+            <span className={label}><T>Başlama tarixi</T></span>
+            <DateFieldInput name="startsAt" defaultValue={day(editing?.startsAt ?? null)} ariaLabel={tr("Başlama tarixi")} />
           </label>
           <label className="block">
-            <span className={label}>Bitmə tarixi</span>
-            <DateFieldInput name="endsAt" defaultValue={day(editing?.endsAt ?? null)} ariaLabel="Bitmə tarixi" />
+            <span className={label}><T>Bitmə tarixi</T></span>
+            <DateFieldInput name="endsAt" defaultValue={day(editing?.endsAt ?? null)} ariaLabel={tr("Bitmə tarixi")} />
           </label>
         </div>
 
         <label className="block">
-          <span className={label}>Qeyd (yalnız admin görür)</span>
-          <input name="note" defaultValue={editing?.note ?? ""} placeholder="Yaz kampaniyası, Instagram reklamı..." maxLength={200} className={field} />
+          <span className={label}><T>Qeyd (yalnız admin görür)</T></span>
+          <input name="note" defaultValue={editing?.note ?? ""} placeholder={tr("Yaz kampaniyası, Instagram reklamı...")} maxLength={200} className={field} />
         </label>
       </ActionForm>
     </section>
@@ -166,11 +168,12 @@ function Pill({ children, tone = "gray" }: { children: React.ReactNode; tone?: "
 }
 
 export function CouponRow({ coupon: c }: { coupon: Coupon }) {
+  const tr = useTr();
   const now = Date.now();
   const expired = c.endsAt !== null && new Date(c.endsAt).getTime() < now;
   const notStarted = c.startsAt !== null && new Date(c.startsAt).getTime() > now;
   const exhausted = c.maxUses !== null && c.usedCount >= c.maxUses;
-  const state = !c.isActive ? ["Deaktiv", "red"] : expired ? ["Müddəti bitib", "amber"] : notStarted ? ["Başlamayıb", "amber"] : exhausted ? ["Limit dolub", "amber"] : ["Aktiv", "green"];
+  const state = !c.isActive ? ["Deaktiv", "red"] : expired ? [tr("Müddəti bitib"), "amber"] : notStarted ? [tr("Başlamayıb"), "amber"] : exhausted ? ["Limit dolub", "amber"] : ["Aktiv", "green"];
 
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
@@ -181,19 +184,18 @@ export function CouponRow({ coupon: c }: { coupon: Coupon }) {
           <Pill tone={state[1] as "green"}>{state[0]}</Pill>
         </p>
         <p className="mt-1 text-xs text-gray-500">
-          {c.plans.length === 0 ? "Bütün tariflər" : c.plans.map((p) => (p === "PRO" ? "Pro" : "Pro Max")).join(", ")}
-          {c.months ? ` · yalnız ${c.months === 1 ? "aylıq" : "illik"}` : ""}
+          {c.plans.length === 0 ? tr("Bütün tariflər") : c.plans.map((p) => (p === "PRO" ? "Pro" : "Pro Max")).join(", ")}
+          {c.months ? tr(" · yalnız {0}", c.months === 1 ? "aylıq" : "illik") : ""}
           {" · "}
           {c.usedCount}
-          {c.maxUses ? `/${c.maxUses}` : ""} istifadə
-          {c.maxUsesPerUser ? ` · hər istifadəçi ${c.maxUsesPerUser}` : ""}
+          {c.maxUses ? `/${c.maxUses}` : ""}{" "}<T>istifadə</T>{c.maxUsesPerUser ? tr(" · hər istifadəçi {0}", c.maxUsesPerUser) : ""}
           {c.startsAt || c.endsAt ? ` · ${day(c.startsAt) || "..."} — ${day(c.endsAt) || "..."}` : ""}
           {c.note ? ` · ${c.note}` : ""}
         </p>
       </div>
 
       <div className="flex shrink-0 items-center gap-1">
-        <Link href={`/admin/campaigns?edit=${c.id}`} aria-label={`${c.code} kodunu dəyiş`} className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900">
+        <Link href={`/admin/campaigns?edit=${c.id}`} aria-label={tr("{0} kodunu dəyiş", c.code)} className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900">
           <Pencil size={16} aria-hidden />
         </Link>
         <ActionForm action={toggleCoupon} submitLabel="" className="contents" buttonClassName="hidden">
@@ -205,7 +207,7 @@ export function CouponRow({ coupon: c }: { coupon: Coupon }) {
         {c.usedCount === 0 && (
           <ActionForm action={deleteCoupon} submitLabel="" className="contents" buttonClassName="hidden">
             <input type="hidden" name="id" value={c.id} />
-            <button type="submit" aria-label="Sil" className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600">
+            <button type="submit" aria-label={tr("Sil")} className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600">
               <Trash2 size={16} aria-hidden />
             </button>
           </ActionForm>

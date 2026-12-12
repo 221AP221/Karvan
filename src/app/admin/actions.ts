@@ -1,5 +1,6 @@
 "use server";
 
+import { getTr } from "@/i18n/admin/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { randomBytes } from "node:crypto";
@@ -34,10 +35,11 @@ function refresh(userId?: string, username?: string) {
 }
 
 export async function setPlan(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const userId = String(form.get("userId") ?? "");
   const plan = String(form.get("plan") ?? "");
-  if (!PLANS.includes(plan as (typeof PLANS)[number])) return { error: "Plan düzgün deyil" };
+  if (!PLANS.includes(plan as (typeof PLANS)[number])) return { error: tr("Plan düzgün deyil") };
   const user = await target(userId);
   const before = await db.subscription.findUnique({ where: { userId } });
   // Müddət itmir: eyni tarifdə toxunulmur, dəyişəndə qalan dəyər yeni tarifə keçir (FR-ABN-11)
@@ -48,12 +50,13 @@ export async function setPlan(_: FormState, form: FormData): Promise<FormState> 
 }
 
 export async function blockUser(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const userId = String(form.get("userId") ?? "");
   const reason = String(form.get("reason") ?? "").trim().slice(0, 300);
-  if (reason.length < 3) return { error: "Bloklama səbəbini yazın" };
+  if (reason.length < 3) return { error: tr("Bloklama səbəbini yazın") };
   const user = await target(userId);
-  if (user.role !== "USER") return { error: "Admin hesabı bloklana bilməz" };
+  if (user.role !== "USER") return { error: tr("Admin hesabı bloklana bilməz") };
   // Bloklananda bütün sessiyalar bağlanır: hesab dərhal çıxış edir
   await db.$transaction([
     db.user.update({ where: { id: userId }, data: { blockedAt: new Date(), blockReason: reason } }),
@@ -82,12 +85,13 @@ export async function endUserSessions(userId: string) {
 }
 
 export async function deleteUser(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const userId = String(form.get("userId") ?? "");
   const user = await target(userId);
-  if (user.role !== "USER") return { error: "Admin hesabı silinə bilməz" };
+  if (user.role !== "USER") return { error: tr("Admin hesabı silinə bilməz") };
   if (String(form.get("confirm") ?? "").trim().toLowerCase() !== (user.email ?? "").toLowerCase()) {
-    return { error: `Təsdiq üçün e-poçtu yazın: ${user.email}` };
+    return { error: tr("Təsdiq üçün e-poçtu yazın: {0}", user.email) };
   }
   // Profil, xidmətlər, fakturalar, şəkillər və sessiyalar cascade ilə silinir
   await db.user.delete({ where: { id: userId } });
@@ -116,11 +120,12 @@ const clean = (ids: unknown) => (Array.isArray(ids) ? ids.filter((x): x is strin
 
 // Tarifi bir pillə qaldırır (+1) və ya salır (-1)
 export async function stepPlan(userId: string, direction: 1 | -1): Promise<BulkResult> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const sub = await db.subscription.findUnique({ where: { userId } });
   const current = sub?.plan ?? "FREE";
   const next = PLANS[PLANS.indexOf(current) + direction];
-  if (!next) return { error: direction > 0 ? "Artıq ən yüksək tarifdədir" : "Artıq pulsuz tarifdədir" };
+  if (!next) return { error: direction > 0 ? tr("Artıq ən yüksək tarifdədir") : tr("Artıq pulsuz tarifdədir") };
   const user = await target(userId);
   await setPlanKeepingTime(userId, next);
   await logAdmin(admin, "plan_change", "user", userId, `${PLAN_NAMES[current]} → ${PLAN_NAMES[next]}`);
@@ -129,8 +134,9 @@ export async function stepPlan(userId: string, direction: 1 | -1): Promise<BulkR
 }
 
 export async function bulkSetPlan(ids: string[], plan: string): Promise<BulkResult> {
+  const tr = await getTr();
   const admin = await requireAdmin();
-  if (!PLANS.includes(plan as (typeof PLANS)[number])) return { error: "Plan düzgün deyil" };
+  if (!PLANS.includes(plan as (typeof PLANS)[number])) return { error: tr("Plan düzgün deyil") };
   const list = clean(ids);
   let done = 0;
   for (const userId of list) {
@@ -145,9 +151,10 @@ export async function bulkSetPlan(ids: string[], plan: string): Promise<BulkResu
 }
 
 export async function bulkBlock(ids: string[], reason: string): Promise<BulkResult> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const why = reason.trim().slice(0, 300);
-  if (why.length < 3) return { error: "Bloklama səbəbini yazın" };
+  if (why.length < 3) return { error: tr("Bloklama səbəbini yazın") };
   const list = clean(ids);
   // Adminlər və artıq bloklananlar ötürülür
   const users = await db.user.findMany({ where: { id: { in: list }, role: "USER", blockedAt: null }, select: { id: true } });
@@ -191,28 +198,29 @@ export async function bulkEndSessions(ids: string[]): Promise<BulkResult> {
 
 // İstifadəçi məlumatlarının düzəlişi
 export async function updateUser(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const userId = String(form.get("userId") ?? "");
   const user = await db.user.findUnique({ where: { id: userId }, include: { profile: true } });
-  if (!user) return { error: "İstifadəçi tapılmadı" };
+  if (!user) return { error: tr("İstifadəçi tapılmadı") };
 
   const str = (k: string) => String(form.get(k) ?? "").trim();
   const email = str("email").toLowerCase();
   const phoneRaw = str("phone");
   const phone = phoneRaw ? normalizePhone(phoneRaw) : null;
   const username = str("username").toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "E-poçt düzgün deyil" };
-  if (phoneRaw && !phone) return { error: "Telefon nömrəsi düzgün deyil" };
-  if (user.profile && (!USERNAME_RE.test(username) || RESERVED_USERNAMES.has(username))) return { error: "Səhifə ünvanı düzgün deyil (3-30 simvol: a-z, 0-9, _ və .)" };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: tr("E-poçt düzgün deyil") };
+  if (phoneRaw && !phone) return { error: tr("Telefon nömrəsi düzgün deyil") };
+  if (user.profile && (!USERNAME_RE.test(username) || RESERVED_USERNAMES.has(username))) return { error: tr("Səhifə ünvanı düzgün deyil (3-30 simvol: a-z, 0-9, _ və .)") };
 
   const [emailTaken, phoneTaken, usernameTaken] = await Promise.all([
     email !== user.email ? db.user.findUnique({ where: { email }, select: { id: true } }) : null,
     phone && phone !== user.phone ? db.user.findUnique({ where: { phone }, select: { id: true } }) : null,
     user.profile && username !== user.profile.username ? db.profile.findUnique({ where: { username }, select: { id: true } }) : null,
   ]);
-  if (emailTaken) return { error: "Bu e-poçt başqa hesabdadır" };
-  if (phoneTaken) return { error: "Bu nömrə başqa hesabdadır" };
-  if (usernameTaken) return { error: "Bu səhifə ünvanı tutulub" };
+  if (emailTaken) return { error: tr("Bu e-poçt başqa hesabdadır") };
+  if (phoneTaken) return { error: tr("Bu nömrə başqa hesabdadır") };
+  if (usernameTaken) return { error: tr("Bu səhifə ünvanı tutulub") };
 
   const changes: string[] = [];
   const track = (label: string, a: unknown, b: unknown) => a !== b && changes.push(`${label}: ${a ?? "—"} → ${b ?? "—"}`);
@@ -240,13 +248,14 @@ export async function updateUser(_: FormState, form: FormData): Promise<FormStat
 export type PasswordState = ({ error?: string; ok?: boolean; temp?: string }) | undefined;
 
 export async function setUserPassword(_: PasswordState, form: FormData): Promise<PasswordState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const userId = String(form.get("userId") ?? "");
   const user = await target(userId);
-  if (user.role !== "USER" && admin.role !== "SUPER_ADMIN") return { error: "Admin şifrəsini yalnız super admin dəyişə bilər" };
+  if (user.role !== "USER" && admin.role !== "SUPER_ADMIN") return { error: tr("Admin şifrəsini yalnız super admin dəyişə bilər") };
   const generate = form.get("generate") === "1";
   const password = generate ? tempPassword() : String(form.get("password") ?? "");
-  if (password.length < 8) return { error: "Şifrə ən azı 8 simvol olmalıdır" };
+  if (password.length < 8) return { error: tr("Şifrə ən azı 8 simvol olmalıdır") };
   // Yeni şifrə ilə köhnə sessiyalar və bərpa linkləri etibarsız olur
   await db.$transaction([
     db.user.update({ where: { id: userId }, data: { passwordHash: await hashPassword(password) } }),
@@ -309,6 +318,7 @@ export async function rejectBillingPayment(paymentId: string) {
 const AI_PROVIDERS = ["groq", "gemini", "openrouter", "xai", "ollama", "anthropic"];
 
 export async function saveAiSettings(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireSuperAdmin();
   const provider = String(form.get("provider") ?? "");
   if (provider === "off") {
@@ -317,18 +327,18 @@ export async function saveAiSettings(_: FormState, form: FormData): Promise<Form
     revalidatePath("/admin/settings");
     return { ok: true };
   }
-  if (!AI_PROVIDERS.includes(provider)) return { error: "Təminatçı seçin" };
+  if (!AI_PROVIDERS.includes(provider)) return { error: tr("Təminatçı seçin") };
   if (!settingsReady()) return { error: STALE_CLIENT };
   const previous = await getStoredAi();
   const typed = String(form.get("apiKey") ?? "").trim().replace(/^["']|["']$/g, "");
   // Boş buraxılıbsa, eyni təminatçının saxlanmış açarı qalır
   const apiKey = typed || (previous?.provider === provider ? previous.apiKey : undefined);
-  if (provider !== "ollama" && (!apiKey || apiKey.length < 10)) return { error: "Açarı yapışdırın (ən azı 10 simvol)" };
+  if (provider !== "ollama" && (!apiKey || apiKey.length < 10)) return { error: tr("Açarı yapışdırın (ən azı 10 simvol)") };
   try {
     await saveStoredAi({ provider, apiKey: provider === "ollama" ? undefined : apiKey, model: String(form.get("model") ?? "").trim() || undefined });
   } catch (error) {
     // Ən çox rast gəlinən hal: APP_SECRET yoxdur (serverdə mühit dəyişəni verilməyib)
-    return { error: error instanceof Error ? error.message : "Ayar saxlanılmadı" };
+    return { error: error instanceof Error ? error.message : tr("Ayar saxlanılmadı") };
   }
   await logAdmin(admin, "ai_settings", "service", "ai", `təminatçı: ${provider}`);
   revalidatePath("/admin/settings");
@@ -356,7 +366,8 @@ export async function testAi(): Promise<{ ok: boolean; message: string }> {
 
 // ---- Kampaniyalar (endirim kodları)
 
-const couponInput = (form: FormData) => {
+const couponInput = async (form: FormData) => {
+  const tr = await getTr();
   const code = normalizeCode(String(form.get("code") ?? ""));
   const type = String(form.get("type") ?? "PERCENT") as "PERCENT" | "FIXED";
   const rawValue = Number(form.get("value"));
@@ -373,14 +384,14 @@ const couponInput = (form: FormData) => {
   const plans = form.getAll("plans").map(String).filter((p): p is "PRO" | "PRO_MAX" => p === "PRO" || p === "PRO_MAX");
   const monthsRaw = String(form.get("months") ?? "");
 
-  if (!COUPON_RE.test(code)) return { error: "Kod 3-24 simvol olmalıdır: A-Z, 0-9, _ və -" };
-  if (!["PERCENT", "FIXED"].includes(type)) return { error: "Endirim növü düzgün deyil" };
-  if (!Number.isFinite(rawValue) || rawValue <= 0) return { error: "Endirim dəyəri sıfırdan böyük olmalıdır" };
-  if (type === "PERCENT" && rawValue > 100) return { error: "Faiz 100-dən böyük ola bilməz" };
+  if (!COUPON_RE.test(code)) return { error: tr("Kod 3-24 simvol olmalıdır: A-Z, 0-9, _ və -") };
+  if (!["PERCENT", "FIXED"].includes(type)) return { error: tr("Endirim növü düzgün deyil") };
+  if (!Number.isFinite(rawValue) || rawValue <= 0) return { error: tr("Endirim dəyəri sıfırdan böyük olmalıdır") };
+  if (type === "PERCENT" && rawValue > 100) return { error: tr("Faiz 100-dən böyük ola bilməz") };
 
   const startsAt = date("startsAt");
   const endsAt = date("endsAt");
-  if (startsAt && endsAt && endsAt < startsAt) return { error: "Bitmə tarixi başlama tarixindən əvvəl ola bilməz" };
+  if (startsAt && endsAt && endsAt < startsAt) return { error: tr("Bitmə tarixi başlama tarixindən əvvəl ola bilməz") };
 
   return {
     data: {
@@ -400,11 +411,12 @@ const couponInput = (form: FormData) => {
 };
 
 export async function createCoupon(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
-  const parsed = couponInput(form);
+  const parsed = await couponInput(form);
   if ("error" in parsed) return { error: parsed.error };
   const exists = await db.coupon.findUnique({ where: { code: parsed.data.code }, select: { id: true } });
-  if (exists) return { error: "Bu kod artıq mövcuddur" };
+  if (exists) return { error: tr("Bu kod artıq mövcuddur") };
 
   await db.coupon.create({ data: { ...parsed.data, createdBy: admin.email } });
   await logAdmin(admin, "coupon_create", "coupon", parsed.data.code, `${parsed.data.type} ${parsed.data.value}`);
@@ -413,15 +425,16 @@ export async function createCoupon(_: FormState, form: FormData): Promise<FormSt
 }
 
 export async function updateCoupon(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const id = String(form.get("id") ?? "");
-  const parsed = couponInput(form);
+  const parsed = await couponInput(form);
   if ("error" in parsed) return { error: parsed.error };
   const current = await db.coupon.findUnique({ where: { id } });
-  if (!current) return { error: "Kod tapılmadı" };
+  if (!current) return { error: tr("Kod tapılmadı") };
   if (current.code !== parsed.data.code) {
     const taken = await db.coupon.findUnique({ where: { code: parsed.data.code }, select: { id: true } });
-    if (taken) return { error: "Bu kod artıq mövcuddur" };
+    if (taken) return { error: tr("Bu kod artıq mövcuddur") };
   }
   await db.coupon.update({ where: { id }, data: parsed.data });
   await logAdmin(admin, "coupon_update", "coupon", parsed.data.code, `${parsed.data.type} ${parsed.data.value}`);
@@ -430,10 +443,11 @@ export async function updateCoupon(_: FormState, form: FormData): Promise<FormSt
 }
 
 export async function toggleCoupon(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const id = String(form.get("id") ?? "");
   const coupon = await db.coupon.findUnique({ where: { id } });
-  if (!coupon) return { error: "Kod tapılmadı" };
+  if (!coupon) return { error: tr("Kod tapılmadı") };
   await db.coupon.update({ where: { id }, data: { isActive: !coupon.isActive } });
   await logAdmin(admin, "coupon_toggle", "coupon", coupon.code, coupon.isActive ? "deaktiv" : "aktiv");
   revalidatePath("/admin/campaigns");
@@ -441,12 +455,13 @@ export async function toggleCoupon(_: FormState, form: FormData): Promise<FormSt
 }
 
 export async function deleteCoupon(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const id = String(form.get("id") ?? "");
   const coupon = await db.coupon.findUnique({ where: { id }, select: { code: true, usedCount: true } });
-  if (!coupon) return { error: "Kod tapılmadı" };
+  if (!coupon) return { error: tr("Kod tapılmadı") };
   // İstifadə olunmuş kod silinmir: hesabat və ödəniş tarixçəsi qalmalıdır
-  if (coupon.usedCount > 0) return { error: "İstifadə olunmuş kod silinmir — onu deaktiv edin" };
+  if (coupon.usedCount > 0) return { error: tr("İstifadə olunmuş kod silinmir — onu deaktiv edin") };
   await db.coupon.delete({ where: { id } });
   await logAdmin(admin, "coupon_delete", "coupon", coupon.code, null);
   revalidatePath("/admin/campaigns");
@@ -456,11 +471,12 @@ export async function deleteCoupon(_: FormState, form: FormData): Promise<FormSt
 // ---- Rəy moderasiyası
 
 export async function toggleReviewVisibility(_: FormState, form: FormData): Promise<FormState> {
+  const tr = await getTr();
   const admin = await requireAdmin();
   const id = String(form.get("id") ?? "");
   const reason = String(form.get("reason") ?? "").trim().slice(0, 200);
   const review = await db.review.findUnique({ where: { id }, select: { id: true, hidden: true, profileId: true, profile: { select: { username: true } } } });
-  if (!review) return { error: "Rəy tapılmadı" };
+  if (!review) return { error: tr("Rəy tapılmadı") };
 
   await db.review.update({
     where: { id },

@@ -12,6 +12,7 @@ const az = {
   packages: "Dərs / seans paketi", remaining: "qalıb", held: "Keçirildi", undo: "Geri qaytar", packageName: "Paketin adı", sessionCount: "Seans sayı", createPackage: "Paket yarat",
   offers: "Təklif və müqavilə", offerSENT: "Cavab gözlənilir", offerACCEPTED: "Qəbul edilib", offerDECLINED: "İmtina edilib", customerLink: "Müştəri linki ↗", offerName: "Təklifin adı", terms: "Şərtlər (iş, müddət, ödəniş, ləğv)", createOffer: "Təklif yarat",
   gifts: "Hədiyyə sertifikatı", giftNote: "Pulu özünüz alırsınız; Karvan yalnız kodu və qalığı izləyir.", balance: "qalıq", usedAmount: "İstifadə olunan məbləğ (AZN)", use: "İstifadə et", buyer: "Alan şəxs", createGift: "Sertifikat yarat",
+  autoCount: "Rezervasiya vaxtı keçəndə avtomatik çıx (müştərinin telefonu eyni olmalıdır)", weeklyTitle: "Həftəlik xülasə", weeklyText: "Bazar ertəsi e-poçtunuza keçən həftənin qazancı, sifarişləri və gecikən fakturaları gəlir.",
   soon: "Tezliklə", soonText: "Ödənişli tariflər hazırlanır. Pulsuz plan tam işləyir.", docTitle: "Ödənişdən əvvəl bir addım", docText: "Ödənişli tarif üçün şəxsiyyət sənədinizin nömrəsi lazımdır. O, ictimai səhifədə göstərilmir.", foreigner: "Xarici vətəndaşam", passport: "Pasport nömrəsi", fin: "FİN kod", proceed: "Davam et",
 };
 
@@ -28,6 +29,7 @@ const en: Extra = {
   packages: "Lesson / session package", remaining: "left", held: "Held", undo: "Undo", packageName: "Package name", sessionCount: "Number of sessions", createPackage: "Create package",
   offers: "Quote and agreement", offerSENT: "Waiting for reply", offerACCEPTED: "Accepted", offerDECLINED: "Declined", customerLink: "Customer link ↗", offerName: "Quote name", terms: "Terms (work, timing, payment, cancellation)", createOffer: "Create quote",
   gifts: "Gift certificate", giftNote: "You collect the money; Karvan only tracks the code and balance.", balance: "balance", usedAmount: "Amount used (AZN)", use: "Redeem", buyer: "Buyer", createGift: "Create certificate",
+  autoCount: "Deduct automatically when a booking time passes (the customer phone must match)", weeklyTitle: "Weekly summary", weeklyText: "On Mondays you get last week's income, orders and overdue invoices by email.",
   soon: "Coming soon", soonText: "Paid plans are being prepared. The free plan works fully.", docTitle: "One step before payment", docText: "A paid plan needs your ID document number. It is never shown on your public page.", foreigner: "I am a foreign citizen", passport: "Passport number", fin: "FIN code", proceed: "Continue",
 };
 
@@ -42,6 +44,7 @@ const ru: Extra = {
   packages: "Пакет занятий / сеансов", remaining: "осталось", held: "Проведено", undo: "Отменить", packageName: "Название пакета", sessionCount: "Количество сеансов", createPackage: "Создать пакет",
   offers: "Предложение и договор", offerSENT: "Ждём ответа", offerACCEPTED: "Принято", offerDECLINED: "Отклонено", customerLink: "Ссылка для клиента ↗", offerName: "Название предложения", terms: "Условия (работа, сроки, оплата, отмена)", createOffer: "Создать предложение",
   gifts: "Подарочный сертификат", giftNote: "Деньги вы получаете сами; Karvan только учитывает код и остаток.", balance: "остаток", usedAmount: "Использованная сумма (AZN)", use: "Списать", buyer: "Покупатель", createGift: "Создать сертификат",
+  autoCount: "Списывать автоматически, когда время брони прошло (телефон клиента должен совпадать)", weeklyTitle: "Еженедельная сводка", weeklyText: "По понедельникам на почту приходят доход, заказы и просроченные счета за прошлую неделю.",
   soon: "Скоро", soonText: "Платные тарифы готовятся. Бесплатный план работает полностью.", docTitle: "Один шаг перед оплатой", docText: "Для платного тарифа нужен номер удостоверения личности. На публичной странице он не показывается.", foreigner: "Я иностранный гражданин", passport: "Номер паспорта", fin: "FİN-код", proceed: "Продолжить",
 };
 
@@ -56,6 +59,7 @@ const tr: Extra = {
   packages: "Ders / seans paketi", remaining: "kaldı", held: "Yapıldı", undo: "Geri al", packageName: "Paket adı", sessionCount: "Seans sayısı", createPackage: "Paket oluştur",
   offers: "Teklif ve sözleşme", offerSENT: "Yanıt bekleniyor", offerACCEPTED: "Kabul edildi", offerDECLINED: "Reddedildi", customerLink: "Müşteri linki ↗", offerName: "Teklif adı", terms: "Şartlar (iş, süre, ödeme, iptal)", createOffer: "Teklif oluştur",
   gifts: "Hediye sertifikası", giftNote: "Parayı siz alırsınız; Karvan yalnızca kodu ve bakiyeyi izler.", balance: "bakiye", usedAmount: "Kullanılan tutar (AZN)", use: "Kullan", buyer: "Satın alan", createGift: "Sertifika oluştur",
+  autoCount: "Randevu saati geçince otomatik düş (müşteri telefonu aynı olmalı)", weeklyTitle: "Haftalık özet", weeklyText: "Pazartesi günleri geçen haftanın geliri, siparişleri ve geciken faturaları e-postanıza gelir.",
   soon: "Yakında", soonText: "Ücretli planlar hazırlanıyor. Ücretsiz plan tam çalışır.", docTitle: "Ödemeden önce bir adım", docText: "Ücretli plan için kimlik belge numaranız gerekir. Herkese açık sayfada gösterilmez.", foreigner: "Yabancı uyrukluyum", passport: "Pasaport numarası", fin: "FİN kodu", proceed: "Devam et",
 };
 

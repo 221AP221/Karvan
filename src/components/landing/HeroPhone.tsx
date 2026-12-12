@@ -86,10 +86,6 @@ export function HeroPhone({ t }: { t: PhoneText }) {
 
   return (
     <div ref={root} className="relative mx-auto w-full max-w-[170px] [perspective:1200px]">
-      <div
-        aria-hidden
-        className="absolute -inset-10 -z-10 rounded-full bg-gradient-to-tr from-violet-400/40 via-pink-300/40 to-amber-200/40 blur-3xl"
-      />
 
       <div data-phone className="invisible relative [transform-style:preserve-3d]">
         {/* Real iPhone 17 çərçivə fotosu (şəffaf ekran, kommersiya istifadəsi üçün sərbəst, atribusiya tələb olunmur) */}

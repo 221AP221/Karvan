@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FilterBar } from "@/components/FilterBar";
@@ -15,6 +17,7 @@ export const metadata: Metadata = { title: "Xidmətlər" };
 const PAGE = 40;
 
 export default async function AdminServices({ searchParams }: { searchParams: SearchParams }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const q = param(sp, "q");
@@ -50,29 +53,29 @@ export default async function AdminServices({ searchParams }: { searchParams: Se
 
   return (
     <div>
-      <PageTitle title="Xidmətlər" text="Bütün satıcıların xidmətləri və moderasiya. Bloklanan xidmət səhifədə və kataloqda görünmür." />
-      <FilterBar
+      <PageTitle title={tr("Xidmətlər")} text={tr("Bütün satıcıların xidmətləri və moderasiya. Bloklanan xidmət səhifədə və kataloqda görünmür.")} />
+      <FilterBar labels={{ all: tr("hamısı"), results: tr("{n} nəticə"), clear: tr("Təmizlə") }}
         total={total}
         fields={[
-          { type: "search", name: "q", placeholder: "Xidmət və ya satıcı..." },
+          { type: "search", name: "q", placeholder: tr("Xidmət və ya satıcı...") },
           {
             type: "select",
             name: "category",
-            label: "Sahə",
-            options: [{ value: "", label: "Sahə: hamısı" }, ...SERVICE_CATEGORIES.map((c) => ({ value: c.key, label: c.label })), { value: "none", label: "Kateqoriyasız" }],
+            label: tr("Sahə"),
+            options: [{ value: "", label: tr("Sahə: hamısı") }, ...SERVICE_CATEGORIES.map((c) => ({ value: c.key, label: tr(c.label) })), { value: "none", label: tr("Kateqoriyasız") }],
           },
-          { type: "select", name: "status", label: "Status", options: [{ value: "", label: "Status: hamısı" }, { value: "active", label: "Aktiv" }, { value: "hidden", label: "Satıcı gizlədib" }, { value: "blocked", label: "Bloklanıb" }] },
+          { type: "select", name: "status", label: "Status", options: [{ value: "", label: tr("Status: hamısı") }, { value: "active", label: "Aktiv" }, { value: "hidden", label: tr("Satıcı gizlədib") }, { value: "blocked", label: tr("Bloklanıb") }] },
         ]}
       />
       <div className={`${card} overflow-x-auto`}>
         <table className="w-full min-w-[760px] text-sm">
           <thead className="bg-gray-50">
             <tr>
-              <th className={th}>Xidmət</th>
-              <th className={th}>Satıcı</th>
-              <th className={`${th} text-right`}>Qiymət</th>
-              <th className={`${th} text-right`}>Sifariş</th>
-              <th className={th}>Status</th>
+              <th className={th}><T>Xidmət</T></th>
+              <th className={th}><T>Satıcı</T></th>
+              <th className={`${th} text-right`}><T>Qiymət</T></th>
+              <th className={`${th} text-right`}><T>Sifariş</T></th>
+              <th className={th}><T>Status</T></th>
               <th className={th} />
             </tr>
           </thead>
@@ -81,7 +84,7 @@ export default async function AdminServices({ searchParams }: { searchParams: Se
               <tr key={s.id} className="border-t border-gray-100 hover:bg-gray-50">
                 <td className={td}>
                   <span className="font-medium">{s.title}</span>
-                  <span className="block max-w-sm truncate text-xs text-gray-500">{categoryLabel(s.category) ?? "Kateqoriyasız"}{s.description ? ` · ${s.description}` : ""}</span>
+                  <span className="block max-w-sm truncate text-xs text-gray-500">{tr(categoryLabel(s.category) ?? "Kateqoriyasız")}{s.description ? ` · ${s.description}` : ""}</span>
                 </td>
                 <td className={td}>
                   <Link href={`/admin/users/${s.profile.userId}`} className="hover:underline">
@@ -89,15 +92,15 @@ export default async function AdminServices({ searchParams }: { searchParams: Se
                   </Link>
                   <span className="block text-xs text-gray-500">@{s.profile.username}</span>
                 </td>
-                <td className={`${td} text-right`}>{s.priceType === "FIXED" && s.amountQepik !== null ? formatMoney(s.amountQepik, s.currency) : "Razılaşma ilə"}</td>
+                <td className={`${td} text-right`}>{s.priceType === "FIXED" && s.amountQepik !== null ? formatMoney(s.amountQepik, s.currency) : tr("Razılaşma ilə")}</td>
                 <td className={`${td} text-right`}>{s._count.orders}</td>
                 <td className={td}>
-                  {s.blocked ? <Badge tone="danger">Bloklanıb</Badge> : s.isActive ? <Badge tone="success">Aktiv</Badge> : <Badge tone="neutral">Gizli</Badge>}
+                  {s.blocked ? <Badge tone="danger"><T>Bloklanıb</T></Badge> : s.isActive ? <Badge tone="success"><T>Aktiv</T></Badge> : <Badge tone="neutral"><T>Gizli</T></Badge>}
                 </td>
                 <td className={`${td} text-right`}>
                   <form action={setServiceBlocked.bind(null, s.id, !s.blocked)}>
                     <button className={`rounded-lg px-3 py-1.5 text-xs font-medium ${s.blocked ? "bg-gray-900 text-white hover:bg-gray-700" : "text-red-700 ring-1 ring-red-200 hover:bg-red-50"}`}>
-                      {s.blocked ? "Bərpa et" : "Blokla"}
+                      {s.blocked ? tr("Bərpa et") : "Blokla"}
                     </button>
                   </form>
                 </td>
@@ -105,7 +108,7 @@ export default async function AdminServices({ searchParams }: { searchParams: Se
             ))}
           </tbody>
         </table>
-        {!services.length && <p className="p-8 text-center text-sm text-gray-500">Heç nə tapılmadı.</p>}
+        {!services.length && <p className="p-8 text-center text-sm text-gray-500"><T>Heç nə tapılmadı.</T></p>}
       </div>
       <Pager page={page} pages={Math.ceil(total / PAGE)} href={(n) => hrefWith("/admin/services", sp, { page: n > 1 ? String(n) : null })} />
     </div>

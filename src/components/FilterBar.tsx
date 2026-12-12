@@ -22,7 +22,7 @@ export function FilterBar({
 }: {
   fields: FilterField[];
   total: number;
-  labels?: { all: string; results: string };
+  labels?: { all: string; results: string; clear?: string };
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -89,7 +89,7 @@ export function FilterBar({
             }}
             className="inline-flex h-10 items-center gap-1 rounded-md px-3 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900"
           >
-            <X size={15} aria-hidden /> Təmizlə
+            <X size={15} aria-hidden /> {labels.clear ?? "Təmizlə"}
           </button>
         )}
         <span className="ml-auto inline-flex h-10 items-center gap-2 px-2 text-sm text-gray-400">

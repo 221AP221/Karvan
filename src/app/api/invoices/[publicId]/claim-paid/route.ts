@@ -23,7 +23,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ pub
 
   const { count } = await db.invoice.updateMany({
     where: { publicId: (await params).publicId, status: { in: ["SENT", "VIEWED", "OVERDUE"] } },
-    data: { status: "CLAIMED_PAID" },
+    data: { status: "CLAIMED_PAID", claimedAt: new Date(), claimNudgedAt: null },
   });
   if (count === 0) return NextResponse.json({ error: "Bu faktura üçün əməliyyat mümkün deyil" }, { status: 409 });
   const invoice = await db.invoice.findUnique({

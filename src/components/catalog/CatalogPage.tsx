@@ -190,12 +190,10 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(catalogJsonLd(locale, seo, services, total))} />
       <Header locale={locale} nav={dict.nav} common={dict.common} paths={CATALOG_PATH} onHome={false} />
 
-      <section className="relative overflow-hidden border-b border-gray-100 bg-gradient-to-b from-violet-50/70 to-white pb-10 pt-28 dark:border-white/5 dark:from-violet-500/10 dark:to-transparent">
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-pink-300/30 blur-3xl dark:bg-pink-600/20" />
+      <section className="relative overflow-hidden border-b border-gray-100 pb-10 pt-28 dark:border-white/5">
         <div className="relative mx-auto max-w-6xl px-4">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-600 dark:text-violet-300">{t.eyebrow}</p>
           {/* Sahə seçiləndə başlıq həmin sahəni göstərir: axtarışda bu səhifə o söz üzrə tanınır */}
-          <h1 className="mt-3 max-w-3xl text-balance text-4xl font-bold leading-tight sm:text-5xl">{seo.label ? seo.title : t.title}</h1>
+          <h1 className="max-w-3xl text-balance text-4xl font-bold leading-tight sm:text-5xl">{seo.label ? seo.title : t.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">{t.text}</p>
 
           {/* GET formu: filtrlər URL-də qalır, link paylaşmaq olur, JS olmadan da işləyir */}
@@ -317,8 +315,8 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
                     href={`/${s.profile.username}#xidmetler`}
                     // Kataloqda onlarla kart olur: hamısını öncədən yükləmək serverə lazımsız yük verir
                     prefetch={false}
-                    className={`group flex h-full flex-col rounded-3xl border bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-white/[0.03] ${
-                      limits.featured ? "border-amber-300/80 shadow-lg shadow-amber-500/10 dark:border-amber-400/30" : "border-gray-200 hover:border-violet-200 dark:border-white/10 dark:hover:border-violet-400/30"
+                    className={`group flex h-full flex-col rounded-2xl border bg-white p-5 transition-colors dark:bg-white/[0.03] ${
+                      limits.featured ? "border-amber-300 dark:border-amber-400/30" : "border-gray-200 hover:border-violet-200 dark:border-white/10 dark:hover:border-violet-400/30"
                     }`}
                     style={{ "--brand": brand } as React.CSSProperties}
                   >
@@ -443,7 +441,7 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
           )}
         </nav>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-violet-600 to-pink-600 p-8 text-white sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-violet-600 p-8 text-white sm:flex-row">
           <p className="text-lg font-semibold">{t.sellerCta}</p>
           <Link href="/signup" className="shrink-0 rounded-full bg-white px-6 py-3 font-semibold text-violet-700">
             {t.sellerButton}

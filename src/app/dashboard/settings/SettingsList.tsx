@@ -13,7 +13,7 @@ import { setCatalogVisibility } from "./actions";
 export function SettingsGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 ml-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">{label}</h2>
+      <h2 className="mb-2 ml-0.5 text-xs font-semibold text-gray-500">{label}</h2>
       <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">{children}</div>
     </section>
   );

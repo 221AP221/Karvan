@@ -15,13 +15,13 @@ export function FeatureCard({ icon, title, text, lead }: { icon: React.ReactNode
       onFocus={reveal}
       onClick={reveal}
       tabIndex={0}
-      className={`group flex h-full min-h-[200px] flex-col items-center justify-center rounded-3xl border p-7 text-center transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+      className={`group flex h-full min-h-[200px] flex-col items-center justify-center rounded-2xl border p-7 text-center transition-colors duration-300 ${
         lead
-          ? "border-pink-200/70 bg-gradient-to-br from-pink-50 to-white hover:border-pink-300 hover:shadow-pink-500/10 sm:col-span-2 dark:border-pink-400/20 dark:from-pink-500/[0.07] dark:to-transparent"
-          : "border-gray-200 bg-white hover:border-violet-200 hover:shadow-violet-500/10 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-violet-400/30"
+          ? "border-pink-200 bg-pink-50 hover:border-pink-400 sm:col-span-2 dark:border-pink-400/20 dark:bg-pink-500/[0.06]"
+          : "border-gray-200 bg-white hover:border-violet-300 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-violet-400/30"
       }`}
     >
-      <span className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">{icon}</span>
+      <span>{icon}</span>
       <h3
         className={`mt-5 font-semibold transition-all duration-300 ${revealed ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"} ${lead ? "text-xl" : "text-lg"}`}
       >

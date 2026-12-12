@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import { EyeOff, Star } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,6 +14,7 @@ import { ModerateReview } from "./ui";
 export const metadata: Metadata = { title: "Rəylər" };
 
 export default async function AdminReviews({ searchParams }: { searchParams: SearchParams }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const q = param(sp, "q");
@@ -44,27 +47,27 @@ export default async function AdminReviews({ searchParams }: { searchParams: Sea
 
   return (
     <div>
-      <PageTitle title="Rəylər" text="Qaydalara zidd rəyi gizlədin: gizlədilən rəy satıcının səhifəsindən çıxır və reytinqə təsir etmir" />
+      <PageTitle title={tr("Rəylər")} text={tr("Qaydalara zidd rəyi gizlədin: gizlədilən rəy satıcının səhifəsindən çıxır və reytinqə təsir etmir")} />
 
       <div className="mb-4 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-3">
-        <Kpi icon={Star} label="Ümumi rəy" value={String(total)} />
-        <Kpi icon={EyeOff} label="Gizlədilib" value={String(hiddenCount)} href="/admin/reviews?status=hidden" />
-        <Kpi icon={Star} label="Aşağı qiymət (≤2)" value={String(lowCount)} href="/admin/reviews?status=low" hint="Şikayət ehtimalı" />
+        <Kpi icon={Star} label={tr("Ümumi rəy")} value={String(total)} />
+        <Kpi icon={EyeOff} label={tr("Gizlədilib")} value={String(hiddenCount)} href="/admin/reviews?status=hidden" />
+        <Kpi icon={Star} label={tr("Aşağı qiymət (≤2)")} value={String(lowCount)} href="/admin/reviews?status=low" hint={tr("Şikayət ehtimalı")} />
       </div>
 
-      <FilterBar
+      <FilterBar labels={{ all: tr("hamısı"), results: tr("{n} nəticə"), clear: tr("Təmizlə") }}
         total={total}
         fields={[
-          { type: "search", name: "q", placeholder: "Mətn, müştəri adı və ya səhifə ünvanı..." },
+          { type: "search", name: "q", placeholder: tr("Mətn, müştəri adı və ya səhifə ünvanı...") },
           {
             type: "select",
             name: "status",
             label: "Status",
             options: [
-              { value: "", label: "Hamısı" },
-              { value: "visible", label: "Görünən" },
-              { value: "hidden", label: "Gizlədilmiş" },
-              { value: "low", label: "Aşağı qiymət" },
+              { value: "", label: tr("Hamısı") },
+              { value: "visible", label: tr("Görünən") },
+              { value: "hidden", label: tr("Gizlədilmiş") },
+              { value: "low", label: tr("Aşağı qiymət") },
             ],
           },
         ]}
@@ -87,14 +90,14 @@ export default async function AdminReviews({ searchParams }: { searchParams: Sea
               </span>
             </div>
             {review.comment && <p className="mt-2 whitespace-pre-line text-gray-700">{review.comment}</p>}
-            {review.reply && <p className="mt-2 rounded-lg bg-gray-50 p-3 text-sm text-gray-600">Satıcının cavabı: {review.reply}</p>}
-            {review.hidden && review.hiddenReason && <p className="mt-2 text-sm text-red-700">Gizlətmə səbəbi: {review.hiddenReason}</p>}
+            {review.reply && <p className="mt-2 rounded-lg bg-gray-50 p-3 text-sm text-gray-600"><T>Satıcının cavabı:</T>{" "}{review.reply}</p>}
+            {review.hidden && review.hiddenReason && <p className="mt-2 text-sm text-red-700"><T>Gizlətmə səbəbi:</T>{" "}{review.hiddenReason}</p>}
             <ModerateReview id={review.id} hidden={review.hidden} />
           </li>
         ))}
       </ul>
 
-      {reviews.length === 0 && <p className="mt-6 rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-gray-500">Rəy tapılmadı.</p>}
+      {reviews.length === 0 && <p className="mt-6 rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-gray-500"><T>Rəy tapılmadı.</T></p>}
     </div>
   );
 }

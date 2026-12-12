@@ -1,3 +1,4 @@
+import { T } from "@/i18n/admin/client";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { Plan } from "@/generated/prisma/client";
@@ -92,12 +93,12 @@ export function Badge({ tone = "neutral", children }: { tone?: keyof typeof BADG
 const PLAN_TONE: Record<Plan, keyof typeof BADGE_TONE> = { FREE: "neutral", PRO: "violet", PRO_MAX: "warning" };
 
 export function PlanBadge({ plan }: { plan: Plan }) {
-  return <Badge tone={PLAN_TONE[plan]}>{PLAN_NAMES[plan]}</Badge>;
+  return <Badge tone={PLAN_TONE[plan]}><T>{PLAN_NAMES[plan]}</T></Badge>;
 }
 
 export function StatusBadge({ blocked, admin }: { blocked: boolean; admin?: boolean }) {
-  if (admin) return <Badge tone="dark">Admin</Badge>;
-  return blocked ? <Badge tone="danger">Bloklanıb</Badge> : <Badge tone="success">Aktiv</Badge>;
+  if (admin) return <Badge tone="dark"><T>Admin</T></Badge>;
+  return blocked ? <Badge tone="danger"><T>Bloklanıb</T></Badge> : <Badge tone="success"><T>Aktiv</T></Badge>;
 }
 
 export const dateTime = (d: Date) =>
@@ -109,17 +110,13 @@ export function Pager({ page, pages, href }: { page: number; pages: number; href
   return (
     <nav className="mt-4 flex items-center justify-end gap-2 text-sm" aria-label="Səhifələr">
       {page > 1 && (
-        <Link href={href(page - 1)} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 hover:border-gray-500">
-          Əvvəlki
-        </Link>
+        <Link href={href(page - 1)} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 hover:border-gray-500"><T>Əvvəlki</T></Link>
       )}
       <span className="text-gray-500">
         {page} / {pages}
       </span>
       {page < pages && (
-        <Link href={href(page + 1)} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 hover:border-gray-500">
-          Növbəti
-        </Link>
+        <Link href={href(page + 1)} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 hover:border-gray-500"><T>Növbəti</T></Link>
       )}
     </nav>
   );

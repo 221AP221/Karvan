@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import { UserPlus, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,6 +17,7 @@ const STATUS_TONE = { INVITED: "warning", ACTIVE: "success", SUSPENDED: "neutral
 const PAGE_SIZE = 30;
 
 export default async function AdminTeam({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
@@ -66,25 +69,25 @@ export default async function AdminTeam({ searchParams }: { searchParams: Promis
 
   return (
     <div>
-      <PageTitle icon={UsersRound} title="Komanda üzvləri" text="Pro Max tarifində sahibin yanına əlavə olunan üzvlər" />
+      <PageTitle icon={UsersRound} title={tr("Komanda üzvləri")} text={tr("Pro Max tarifində sahibin yanına əlavə olunan üzvlər")} />
 
       <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
-        <Kpi icon={UsersRound} label="Komandalı satıcı" value={String(sellersWithTeam.length)} hint={`${proMaxCount} Pro Max abunəçidən`} tone="violet" />
-        <Kpi icon={UserPlus} label="Aktiv üzv" value={String(active)} tone="money" />
-        <Kpi icon={UsersRound} label="Dondurulmuş üzv" value={String(suspended)} hint="Tarif Pro Max-dan düşəndə avtomatik" tone="neutral" />
-        <Kpi icon={UsersRound} label="Cəmi dəvət/üzv" value={String(total)} tone="info" />
+        <Kpi icon={UsersRound} label={tr("Komandalı satıcı")} value={String(sellersWithTeam.length)} hint={tr("{0} Pro Max abunəçidən", proMaxCount)} tone="violet" />
+        <Kpi icon={UserPlus} label={tr("Aktiv üzv")} value={String(active)} tone="money" />
+        <Kpi icon={UsersRound} label={tr("Dondurulmuş üzv")} value={String(suspended)} hint={tr("Tarif Pro Max-dan düşəndə avtomatik")} tone="neutral" />
+        <Kpi icon={UsersRound} label={tr("Cəmi dəvət/üzv")} value={String(total)} tone="info" />
       </div>
 
       <div className="mt-4">
-        <FilterBar
+        <FilterBar labels={{ all: tr("hamısı"), results: tr("{n} nəticə"), clear: tr("Təmizlə") }}
           total={total}
           fields={[
-            { type: "search", name: "q", placeholder: "Üzv, e-poçt və ya satıcı axtar..." },
+            { type: "search", name: "q", placeholder: tr("Üzv, e-poçt və ya satıcı axtar...") },
             {
               type: "select",
               name: "status",
               label: "Status",
-              options: (["INVITED", "ACTIVE", "SUSPENDED"] as const).map((s) => ({ value: s, label: STATUS_LABELS[s] })),
+              options: (["INVITED", "ACTIVE", "SUSPENDED"] as const).map((s) => ({ value: s, label: tr(STATUS_LABELS[s]) })),
             },
           ]}
         />
@@ -94,11 +97,11 @@ export default async function AdminTeam({ searchParams }: { searchParams: Promis
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-100">
-              <th className={th}>Üzv</th>
-              <th className={th}>Satıcı (iş sahəsi)</th>
-              <th className={th}>Rol</th>
-              <th className={th}>Status</th>
-              <th className={`${th} text-right`}>Tarix</th>
+              <th className={th}><T>Üzv</T></th>
+              <th className={th}><T>Satıcı (iş sahəsi)</T></th>
+              <th className={th}><T>Rol</T></th>
+              <th className={th}><T>Status</T></th>
+              <th className={`${th} text-right`}><T>Tarix</T></th>
               <th className={th} />
             </tr>
           </thead>
@@ -122,11 +125,11 @@ export default async function AdminTeam({ searchParams }: { searchParams: Promis
                     {m.profile && <PlanBadge plan={m.profile.user.subscription?.plan ?? "FREE"} />}
                   </span>
                 </td>
-                <td className={td} title={ROLE_HINTS[m.role]}>
-                  {ROLE_LABELS[m.role]}
+                <td className={td} title={tr(ROLE_HINTS[m.role])}>
+                  {tr(ROLE_LABELS[m.role])}
                 </td>
                 <td className={td}>
-                  <Badge tone={STATUS_TONE[m.status]}>{STATUS_LABELS[m.status]}</Badge>
+                  <Badge tone={STATUS_TONE[m.status]}>{tr(STATUS_LABELS[m.status])}</Badge>
                 </td>
                 <td className={`${td} text-right text-xs text-gray-500`}>{date(m.acceptedAt ?? m.invitedAt)}</td>
                 <td className={`${td} text-right`}>
@@ -136,9 +139,7 @@ export default async function AdminTeam({ searchParams }: { searchParams: Promis
             ))}
             {!members.length && (
               <tr>
-                <td className={`${td} text-center text-gray-500`} colSpan={6}>
-                  Heç bir nəticə yoxdur.
-                </td>
+                <td className={`${td} text-center text-gray-500`} colSpan={6}><T>Heç bir nəticə yoxdur.</T></td>
               </tr>
             )}
           </tbody>

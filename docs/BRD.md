@@ -1789,6 +1789,8 @@ Bu bölmə yuxarıdakı mətnlə ziddiyyət yaradan yerlərdə üstündür.
 | Yeni funksiyalar | Müştəri siyahısı və kabineti, dövriyyə izləyicisi, rəy kartı, peşə şablonları, təkrarlanan faktura, dərs paketi, təklif/müqavilə, hədiyyə sertifikatı, mühasib rolu, Telegram kanalı, vizit kartı PDF |
 | Saxlama | Analitika, fəaliyyət və admin jurnalı 24 ay |
 | Push | Profil başına ən çox 10 cihaz |
+| Avtomatlaşdırma | Cavabsız sifariş və 24 saat təsdiqlənməyən "Ödədim" üçün satıcıya push; rezervasiyadan 1 gün əvvəl xatırlatma; ödəniş təsdiqində qəbz və rəy xahişi; açılıbsa bazar ertəsi xülasəsi; tarif bitməsinə 3 gün qalmış xəbərdarlıq; açılıbsa keçmiş rezervasiyanın paketdən çıxılması |
+| Admin dili | 4 dil |
 
 ---
 

@@ -86,7 +86,7 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
           </div>
 
           <p className="mt-7 max-w-xl text-pretty font-display text-2xl font-bold leading-snug sm:text-3xl">“{scenario.quote.text}”</p>
-          <p className="mt-3 text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">— {scenario.quote.author}</p>
+          <p className="mt-3 text-xs font-medium text-gray-400 dark:text-gray-500">— {scenario.quote.author}</p>
 
           <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
             {scenario.miniStats.map((s) => (

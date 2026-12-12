@@ -149,6 +149,7 @@ model Subscription {
   user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   plan             Plan      @default(FREE)
   currentPeriodEnd DateTime?
+  expiryNotifiedFor DateTime? // bitmə xəbərdarlığı göndərilmiş dövr
 }
 
 model Profile {
@@ -203,6 +204,8 @@ model Profile {
   notifyChannels NotificationChannel[] @default([EMAIL])
   notifyEvents   NotificationEvent[]   @default([ORDER_NEW, PAYMENT_CLAIMED, REVIEW_NEW])
   autoRemind     Boolean @default(false) // müştəriyə avtomatik ödəniş xatırlatması
+  weeklySummary   Boolean   @default(false)
+  weeklySummaryAt DateTime?
   notifyEmail    String? // boşdursa hesabın e-poçtu
   notifyPhone    String? // boşdursa profilin nömrəsi
   memberships    Membership[]
@@ -335,6 +338,9 @@ model Order {
   address        String? // yalnız məkan tipi CUSTOMER olanda (FR-REZ-08)
   // Satıcı başqa kanaldan (zəng, İnstagram və s.) gələn müştərini özü əlavə edib (FR-REZ-12)
   addedBySeller  Boolean     @default(false)
+  nudgedAt         DateTime? // cavabsız sifariş xatırlatması
+  reminderSentAt   DateTime? // rezervasiya xatırlatması
+  packageCountedAt DateTime? // paketdən çıxıldığı an
 
   invoice Invoice?
 
@@ -389,6 +395,9 @@ model Invoice {
   note          String?
   issuedAt      DateTime      @default(now())
   dueAt         DateTime?
+  claimedAt        DateTime? // müştəri "Ödədim" basdığı an
+  claimNudgedAt    DateTime?
+  receiptEmailedAt DateTime?
   reminderStage Int           @default(0) // göndərilmiş xatırlatma mərhələsi (src/lib/reminders.ts)
   paidAt        DateTime?
   createdAt     DateTime      @default(now())
@@ -737,6 +746,7 @@ model SessionPackage {
   title         String
   total         Int
   used          Int      @default(0)
+  autoCount     Boolean  @default(false) // rezervasiya vaxtı keçəndə avtomatik çıxılsın
   createdAt     DateTime @default(now())
 }
 

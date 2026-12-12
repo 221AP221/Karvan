@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import { AlertTriangle, Bell, CheckCircle2, Clock, MailWarning } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,6 +18,7 @@ const PAGE_SIZE = 40;
 const DAY = 86_400_000;
 
 export default async function AdminNotifications({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const status = typeof sp.status === "string" ? sp.status : "";
@@ -62,53 +65,51 @@ export default async function AdminNotifications({ searchParams }: { searchParam
 
   return (
     <div>
-      <PageTitle icon={Bell} title="Bildirişlər" text="Platformada göndərilən e-poçt/SMS/push bildirişlərinin sağlamlığı" />
+      <PageTitle icon={Bell} title={tr("Bildirişlər")} text={tr("Platformada göndərilən e-poçt/SMS/push bildirişlərinin sağlamlığı")} />
 
       {!channelReady("EMAIL") && (
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <MailWarning size={18} className="mt-0.5 shrink-0" aria-hidden />
           <div>
-            <p className="font-medium">E-poçt provayderi qoşulmayıb</p>
-            <p className="mt-0.5 text-amber-800">
-              RESEND_API_KEY / EMAIL_FROM yazılmayıb: bütün e-poçt bildirişləri “Kanal qoşulmayıb” statusu ilə növbədə qalır. SMS/push ümumiyyətlə hələ dəstəklənmir (IR-03).
-            </p>
+            <p className="font-medium"><T>E-poçt provayderi qoşulmayıb</T></p>
+            <p className="mt-0.5 text-amber-800"><T>RESEND_API_KEY / EMAIL_FROM yazılmayıb: bütün e-poçt bildirişləri “Kanal qoşulmayıb” statusu ilə növbədə qalır. SMS/push ümumiyyətlə hələ dəstəklənmir (IR-03).</T></p>
           </div>
         </div>
       )}
 
       <section className="border-t border-gray-200 pt-5 mb-4">
-        <h2 className="mb-3 font-semibold">Kanalı sına</h2>
+        <h2 className="mb-3 font-semibold"><T>Kanalı sına</T></h2>
         <div className="flex flex-wrap gap-3">
           {(["EMAIL", "SMS", "PUSH"] as const).map((channel) => (
             <ActionForm
               key={channel}
               action={sendTestNotification.bind(null, channel)}
-              submitLabel={`${CHANNEL_LABELS[channel]} test göndər`}
+              submitLabel={tr("{0} test göndər", tr(CHANNEL_LABELS[channel]))}
               buttonClassName="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-gray-900"
-              successMessage="Göndərildi — gələn qutunuzu yoxlayın"
+              successMessage={tr("Göndərildi — gələn qutunuzu yoxlayın")}
               className="min-w-[220px] flex-1"
             >
-              <span className="sr-only">{CHANNEL_LABELS[channel]} test bildirişi</span>
+              <span className="sr-only">{tr(CHANNEL_LABELS[channel])}{" "}<T>test bildirişi</T></span>
             </ActionForm>
           ))}
         </div>
       </section>
 
       <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
-        <Kpi icon={CheckCircle2} label="Göndərilib (7 gün)" value={String(sent7d)} tone="money" hint={deliveryRate !== null ? `${deliveryRate}% çatdırılma faizi` : undefined} />
-        <Kpi icon={AlertTriangle} label="Alınmayıb (7 gün)" value={String(failed7d)} tone="danger" />
-        <Kpi icon={Clock} label="Kanal qoşulmayıb (7 gün)" value={String(skipped7d)} tone="warn" />
-        <Kpi icon={Bell} label="Cəmi (bu səhifədə)" value={String(total)} tone="info" />
+        <Kpi icon={CheckCircle2} label={tr("Göndərilib (7 gün)")} value={String(sent7d)} tone="money" hint={deliveryRate !== null ? tr("{0}% çatdırılma faizi", deliveryRate) : undefined} />
+        <Kpi icon={AlertTriangle} label={tr("Alınmayıb (7 gün)")} value={String(failed7d)} tone="danger" />
+        <Kpi icon={Clock} label={tr("Kanal qoşulmayıb (7 gün)")} value={String(skipped7d)} tone="warn" />
+        <Kpi icon={Bell} label={tr("Cəmi (bu səhifədə)")} value={String(total)} tone="info" />
       </div>
 
       {byChannel24h.length > 0 && (
         <section className="border-t border-gray-200 pt-5 mt-4">
-          <h2 className="mb-3 font-semibold">Son 24 saat, kanal üzrə</h2>
+          <h2 className="mb-3 font-semibold"><T>Son 24 saat, kanal üzrə</T></h2>
           <div className="flex flex-wrap gap-2">
             {byChannel24h.map((r) => (
               <span key={`${r.channel}-${r.status}`} className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 px-3 py-1 text-xs">
-                <span className="font-medium">{CHANNEL_LABELS[r.channel]}</span>
-                <Badge tone={STATUS_TONE[r.status]}>{STATUS_LABELS[r.status]}</Badge>
+                <span className="font-medium">{tr(CHANNEL_LABELS[r.channel])}</span>
+                <Badge tone={STATUS_TONE[r.status]}>{tr(STATUS_LABELS[r.status])}</Badge>
                 <span className="tabular-nums text-gray-500">{r._count}</span>
               </span>
             ))}
@@ -117,11 +118,11 @@ export default async function AdminNotifications({ searchParams }: { searchParam
       )}
 
       <div className="mt-4">
-        <FilterBar
+        <FilterBar labels={{ all: tr("hamısı"), results: tr("{n} nəticə"), clear: tr("Təmizlə") }}
           total={total}
           fields={[
-            { type: "select", name: "status", label: "Status", options: (["QUEUED", "SENT", "FAILED", "SKIPPED"] as const).map((s) => ({ value: s, label: STATUS_LABELS[s] })) },
-            { type: "select", name: "channel", label: "Kanal", options: (["EMAIL", "SMS", "PUSH"] as const).map((c) => ({ value: c, label: CHANNEL_LABELS[c] })) },
+            { type: "select", name: "status", label: "Status", options: (["QUEUED", "SENT", "FAILED", "SKIPPED"] as const).map((s) => ({ value: s, label: tr(STATUS_LABELS[s]) })) },
+            { type: "select", name: "channel", label: "Kanal", options: (["EMAIL", "SMS", "PUSH"] as const).map((c) => ({ value: c, label: tr(CHANNEL_LABELS[c]) })) },
           ]}
         />
       </div>
@@ -130,12 +131,12 @@ export default async function AdminNotifications({ searchParams }: { searchParam
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gray-100">
-              <th className={th}>Satıcı</th>
-              <th className={th}>Hadisə</th>
-              <th className={th}>Kanal</th>
-              <th className={th}>Status</th>
-              <th className={th}>Səbəb</th>
-              <th className={`${th} text-right`}>Tarix</th>
+              <th className={th}><T>Satıcı</T></th>
+              <th className={th}><T>Hadisə</T></th>
+              <th className={th}><T>Kanal</T></th>
+              <th className={th}><T>Status</T></th>
+              <th className={th}><T>Səbəb</T></th>
+              <th className={`${th} text-right`}><T>Tarix</T></th>
             </tr>
           </thead>
           <tbody>
@@ -147,12 +148,12 @@ export default async function AdminNotifications({ searchParams }: { searchParam
                   </Link>
                   <span className="block text-xs text-gray-500">@{n.profile.username}</span>
                 </td>
-                <td className={td}>{EVENT_LABELS[n.event]}</td>
+                <td className={td}>{tr(EVENT_LABELS[n.event])}</td>
                 <td className={td}>
-                  {CHANNEL_LABELS[n.channel]} <span className="text-xs text-gray-400">· {n.mode === "AUTO" ? "avtomatik" : "manual"}</span>
+                  {tr(CHANNEL_LABELS[n.channel])} <span className="text-xs text-gray-400">· {tr(n.mode === "AUTO" ? "avtomatik" : "manual")}</span>
                 </td>
                 <td className={td}>
-                  <Badge tone={STATUS_TONE[n.status]}>{STATUS_LABELS[n.status]}</Badge>
+                  <Badge tone={STATUS_TONE[n.status]}>{tr(STATUS_LABELS[n.status])}</Badge>
                 </td>
                 <td className={`${td} max-w-xs truncate text-xs text-gray-500`} title={n.error ?? n.target ?? undefined}>
                   {n.error ?? n.target ?? "—"}
@@ -162,9 +163,7 @@ export default async function AdminNotifications({ searchParams }: { searchParam
             ))}
             {!rows.length && (
               <tr>
-                <td className={`${td} text-center text-gray-500`} colSpan={6}>
-                  Heç bir nəticə yoxdur.
-                </td>
+                <td className={`${td} text-center text-gray-500`} colSpan={6}><T>Heç bir nəticə yoxdur.</T></td>
               </tr>
             )}
           </tbody>

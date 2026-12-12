@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import { FilterBar } from "@/components/FilterBar";
@@ -13,6 +15,7 @@ export const metadata: Metadata = { title: "İstifadəçilər" };
 const PAGE = 30;
 
 export default async function AdminUsers({ searchParams }: { searchParams: SearchParams }) {
+  const tr = await getTr();
   await requireAdmin();
   const sp = await searchParams;
   const page = Math.max(1, Number(param(sp, "page")) || 1);
@@ -44,18 +47,17 @@ export default async function AdminUsers({ searchParams }: { searchParams: Searc
 
   return (
     <div>
-      <PageTitle title="İstifadəçilər" text="Sətirdəki düymələrlə tarifi qaldırın/salın, bloklayın və ya dəyişin; bir neçəsini seçib toplu əməliyyat edin">
+      <PageTitle title={tr("İstifadəçilər")} text={tr("Sətirdəki düymələrlə tarifi qaldırın/salın, bloklayın və ya dəyişin; bir neçəsini seçib toplu əməliyyat edin")}>
         <a href={hrefWith("/api/admin/export", { ...sp, type: "users" }, { page: null })} className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
-          <Download size={15} aria-hidden /> Excel-ə ixrac
-        </a>
+          <Download size={15} aria-hidden />{" "}<T>Excel-ə ixrac</T></a>
       </PageTitle>
-      {param(sp, "deleted") === "1" && <p className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Hesab silindi.</p>}
-      <FilterBar
+      {param(sp, "deleted") === "1" && <p className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800"><T>Hesab silindi.</T></p>}
+      <FilterBar labels={{ all: tr("hamısı"), results: tr("{n} nəticə"), clear: tr("Təmizlə") }}
         total={total}
         fields={[
-          { type: "search", name: "q", placeholder: "Ad, e-poçt, telefon və ya səhifə ünvanı..." },
-          { type: "select", name: "plan", label: "Plan", options: [{ value: "", label: "Plan: hamısı" }, { value: "FREE", label: "Pulsuz" }, { value: "PRO", label: "Pro" }, { value: "PRO_MAX", label: "Pro Max" }] },
-          { type: "select", name: "status", label: "Status", options: [{ value: "", label: "Status: hamısı" }, { value: "active", label: "Aktiv" }, { value: "blocked", label: "Bloklanıb" }, { value: "admin", label: "Admin" }] },
+          { type: "search", name: "q", placeholder: tr("Ad, e-poçt, telefon və ya səhifə ünvanı...") },
+          { type: "select", name: "plan", label: "Plan", options: [{ value: "", label: tr("Plan: hamısı") }, { value: "FREE", label: "Pulsuz" }, { value: "PRO", label: "Pro" }, { value: "PRO_MAX", label: "Pro Max" }] },
+          { type: "select", name: "status", label: "Status", options: [{ value: "", label: tr("Status: hamısı") }, { value: "active", label: "Aktiv" }, { value: "blocked", label: tr("Bloklanıb") }, { value: "admin", label: "Admin" }] },
         ]}
       />
       <UsersTable

@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import Link from "next/link";
 import { BarChart } from "@/app/dashboard/analytics/charts";
 import { niceTop } from "@/lib/analytics-report";
@@ -16,9 +18,8 @@ function totals(rows: { currency: string; _sum: { totalQepik: number | null } }[
   return parts.length ? parts.join(" + ") : formatMoney(0, "AZN");
 }
 
-const pct = (cur: number, prev: number) => (prev ? `${cur >= prev ? "+" : ""}${Math.round(((cur - prev) / prev) * 100)}% əvvəlki 30 günə görə` : "əvvəlki dövrdə məlumat yoxdur");
-
 export default async function AdminOverview() {
+  const tr = await getTr();
   await requireAdmin();
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -81,39 +82,39 @@ export default async function AdminOverview() {
   return (
     <div className="flex flex-col gap-10">
       <div>
-        <PageTitle title="İcmal" text="Platformanın son 30 günü" />
+        <PageTitle title={tr("İcmal")} text={tr("Platformanın son 30 günü")} />
         <div className={stats}>
-          <Kpi label="İstifadəçilər" value={String(users)} hint={`${activeSellers} aktiv satıcı`} href="/admin/users" />
-          <Kpi label="Yeni qeydiyyat" value={String(newUsers)} trend={prevUsers ? ((newUsers - prevUsers) / prevUsers) * 100 : undefined} />
-          <Kpi label="Təxmini MRR" value={formatMoney(mrr, "AZN")} hint={`${paid} ödənişli abunə`} />
-          <Kpi label="Ödənilmiş dövriyyə" value={totals(gmv)} hint="Satıcıların müştərilərdən aldığı" />
-          <Kpi label="Sifarişlər" value={String(orders30)} />
-          <Kpi label="Fakturalar" value={String(invoices30)} hint={claimed ? `${claimed} təsdiq gözləyir` : undefined} href="/admin/invoices" />
-          <Kpi label="Səhifə baxışları" value={String(views30)} />
-          <Kpi label="AI sorğuları (bu ay)" value={String(aiRequests30)} href="/admin/ai" />
-          <Kpi label="Komandalı satıcı" value={String(teamSellers.length)} href="/admin/team" />
-          <Kpi label="Bildiriş xətası (7 gün)" value={String(notifFailed7d)} href="/admin/notifications" tone={notifFailed7d ? "danger" : "neutral"} />
-          <Kpi label="Bloklanmış" value={`${blocked} / ${blockedServices}`} hint="hesab / xidmət" href="/admin/users?status=blocked" />
+          <Kpi label={tr("İstifadəçilər")} value={String(users)} hint={tr("{0} aktiv satıcı", activeSellers)} href="/admin/users" />
+          <Kpi label={tr("Yeni qeydiyyat")} value={String(newUsers)} trend={prevUsers ? ((newUsers - prevUsers) / prevUsers) * 100 : undefined} />
+          <Kpi label={tr("Təxmini MRR")} value={formatMoney(mrr, "AZN")} hint={tr("{0} ödənişli abunə", paid)} />
+          <Kpi label={tr("Ödənilmiş dövriyyə")} value={totals(gmv)} hint={tr("Satıcıların müştərilərdən aldığı")} />
+          <Kpi label={tr("Sifarişlər")} value={String(orders30)} />
+          <Kpi label={tr("Fakturalar")} value={String(invoices30)} hint={claimed ? tr("{0} təsdiq gözləyir", claimed) : undefined} href="/admin/invoices" />
+          <Kpi label={tr("Səhifə baxışları")} value={String(views30)} />
+          <Kpi label={tr("AI sorğuları (bu ay)")} value={String(aiRequests30)} href="/admin/ai" />
+          <Kpi label={tr("Komandalı satıcı")} value={String(teamSellers.length)} href="/admin/team" />
+          <Kpi label={tr("Bildiriş xətası (7 gün)")} value={String(notifFailed7d)} href="/admin/notifications" tone={notifFailed7d ? "danger" : "neutral"} />
+          <Kpi label={tr("Bloklanmış")} value={`${blocked} / ${blockedServices}`} hint={tr("hesab / xidmət")} href="/admin/users?status=blocked" />
         </div>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] [&>*]:min-w-0">
-        <Section title="Günlük qeydiyyatlar">
+        <Section title={tr("Günlük qeydiyyatlar")}>
           <BarChart
-            ariaLabel="Günlük qeydiyyatlar"
-            data={buckets.map((b) => ({ label: b.label, value: b.value, display: `${b.value} qeydiyyat` }))}
+            ariaLabel={tr("Günlük qeydiyyatlar")}
+            data={buckets.map((b) => ({ label: b.label, value: b.value, display: tr("{0} qeydiyyat", b.value) }))}
             top={signupTop}
             ticks={[String(signupTop), signupTop >= 2 ? String(signupTop / 2) : "", "0"]}
           />
         </Section>
 
-        <Section title="Planlar">
+        <Section title={tr("Planlar")}>
           <table className="w-full text-sm">
             <tbody>
               {PLANS.map((p) => (
                 <tr key={p} className="border-b border-gray-100">
                   <td className="py-2">
-                    {PLAN_NAMES[p]} <span className="text-gray-500">{PLAN_PRICES[p]} AZN</span>
+                    {tr(PLAN_NAMES[p])} <span className="text-gray-500">{PLAN_PRICES[p]} AZN</span>
                   </td>
                   <td className="py-2 text-right font-medium tabular-nums">{planCount[p]}</td>
                   <td className="w-16 py-2 text-right tabular-nums text-gray-500">{users ? Math.round((planCount[p] / users) * 100) : 0}%</td>
@@ -125,7 +126,7 @@ export default async function AdminOverview() {
       </div>
 
       <div className="grid gap-10 lg:grid-cols-2 [&>*]:min-w-0">
-        <Section title="Son qeydiyyatlar" action={<Link href="/admin/users" className={more}>Hamısı</Link>}>
+        <Section title={tr("Son qeydiyyatlar")} action={<Link href="/admin/users" className={more}><T>Hamısı</T></Link>}>
           <table className="w-full text-sm">
             <tbody>
               {recent.map((u) => (
@@ -146,7 +147,7 @@ export default async function AdminOverview() {
           </table>
         </Section>
 
-        <Section title="Ən çox satan (30 gün, AZN)">
+        <Section title={tr("Ən çox satan (30 gün, AZN)")}>
           {topRows.length ? (
             <table className="w-full text-sm">
               <tbody>
@@ -164,21 +165,19 @@ export default async function AdminOverview() {
               </tbody>
             </table>
           ) : (
-            <p className="text-sm text-gray-500">Bu dövrdə ödəniş yoxdur.</p>
+            <p className="text-sm text-gray-500"><T>Bu dövrdə ödəniş yoxdur.</T></p>
           )}
         </Section>
       </div>
 
       <Section
-        title="Son fəaliyyət"
+        title={tr("Son fəaliyyət")}
         action={
           <span className="flex gap-4">
             {failed24 > 0 && (
-              <Link href="/admin/logs?action=login_failed" className="text-sm font-medium text-red-700 underline-offset-4 hover:underline">
-                24 saatda {failed24} uğursuz giriş
-              </Link>
+              <Link href="/admin/logs?action=login_failed" className="text-sm font-medium text-red-700 underline-offset-4 hover:underline"><T>24 saatda</T>{" "}{failed24}{" "}<T>uğursuz giriş</T></Link>
             )}
-            <Link href="/admin/logs" className={more}>Jurnal</Link>
+            <Link href="/admin/logs" className={more}><T>Jurnal</T></Link>
           </span>
         }
       >
@@ -187,13 +186,13 @@ export default async function AdminOverview() {
             {feed.map((a) => (
               <tr key={a.id} className="border-b border-gray-100 align-top">
                 <td className="w-36 py-2 text-xs tabular-nums text-gray-500">{dateTime(a.createdAt)}</td>
-                <td className="py-2 font-medium">{ACTIVITY_LABELS[a.action] ?? a.action}</td>
+                <td className="py-2 font-medium">{tr(ACTIVITY_LABELS[a.action] ?? a.action)}</td>
                 <td className="break-all py-2 pl-3 text-gray-500">{a.email ?? "—"}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        {!feed.length && <p className="text-sm text-gray-500">Hələ fəaliyyət yoxdur.</p>}
+        {!feed.length && <p className="text-sm text-gray-500"><T>Hələ fəaliyyət yoxdur.</T></p>}
       </Section>
     </div>
   );

@@ -30,9 +30,8 @@ export function SubmitButton({ pending, children, disabled }: { pending: boolean
   return (
     <button
       disabled={pending || disabled}
-      className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 text-[15px] font-semibold text-white shadow-lg shadow-violet-500/25 transition hover:shadow-xl hover:shadow-violet-500/35 disabled:opacity-70"
+      className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-violet-600 text-[15px] font-semibold text-white transition-colors hover:bg-violet-700 disabled:opacity-70"
     >
-      <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" aria-hidden />
       {pending ? <LoaderCircle size={18} className="animate-spin" aria-hidden /> : null}
       {children}
       {!pending && <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" aria-hidden />}

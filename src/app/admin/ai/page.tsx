@@ -1,3 +1,5 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
 import { AlertTriangle, CheckCircle2, Sparkles, Users, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,6 +20,7 @@ const TASK_LABELS: Record<string, string> = {
 };
 
 export default async function AdminAiUsage() {
+  const tr = await getTr();
   await requireAdmin();
   const monthStart = startOfMonth();
 
@@ -44,31 +47,31 @@ export default async function AdminAiUsage() {
 
   return (
     <div>
-      <PageTitle icon={Sparkles} title="AI istifadəsi" text="Satıcıların faktura, təsvir, tema və analitika köməkçisindən istifadəsi" />
+      <PageTitle icon={Sparkles} title={tr("AI istifadəsi")} text={tr("Satıcıların faktura, təsvir, tema və analitika köməkçisindən istifadəsi")} />
 
       <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         <Kpi
           icon={config ? CheckCircle2 : AlertTriangle}
-          label="Təminatçı"
+          label={tr("Təminatçı")}
           value={configLabel ?? "Qoşulmayıb"}
           tone={config ? "money" : "danger"}
           href="/admin/settings"
-          hint={config ? undefined : "Parametrlər → AI bölməsində açar yazın"}
+          hint={config ? undefined : tr("Parametrlər → AI bölməsində açar yazın")}
         />
-        <Kpi icon={Zap} label="Bu ay (cəmi sorğu)" value={String(totalThisMonth)} tone="brand" />
-        <Kpi icon={Users} label="Aktiv istifadəçi (bu ay)" value={String(rows.length)} tone="violet" />
-        <Kpi icon={Zap} label="Son 24 saat" value={String(last24h)} tone="info" />
+        <Kpi icon={Zap} label={tr("Bu ay (cəmi sorğu)")} value={String(totalThisMonth)} tone="brand" />
+        <Kpi icon={Users} label={tr("Aktiv istifadəçi (bu ay)")} value={String(rows.length)} tone="violet" />
+        <Kpi icon={Zap} label={tr("Son 24 saat")} value={String(last24h)} tone="info" />
       </div>
 
       {byTask.length > 0 && (
         <section className="border-t border-gray-200 pt-5 mt-4">
-          <h2 className="mb-3 font-semibold">Əməliyyat növü üzrə (bu ay)</h2>
+          <h2 className="mb-3 font-semibold"><T>Əməliyyat növü üzrə (bu ay)</T></h2>
           <div className="flex flex-wrap gap-2">
             {byTask
               .sort((a, b) => b._count - a._count)
               .map((t) => (
                 <span key={t.details} className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 px-3 py-1 text-xs">
-                  <span className="font-medium">{TASK_LABELS[t.details ?? ""] ?? t.details ?? "naməlum"}</span>
+                  <span className="font-medium">{tr(TASK_LABELS[t.details ?? ""] ?? t.details ?? "naməlum")}</span>
                   <span className="tabular-nums text-gray-500">{t._count}</span>
                 </span>
               ))}
@@ -78,14 +81,14 @@ export default async function AdminAiUsage() {
 
       <section className={`${card} mt-4 overflow-x-auto`}>
         <div className="flex items-center justify-between px-5 pt-5">
-          <h2 className="font-semibold">Ən çox istifadə edənlər (bu ay)</h2>
+          <h2 className="font-semibold"><T>Ən çox istifadə edənlər (bu ay)</T></h2>
         </div>
         <table className="mt-3 w-full text-sm">
           <thead>
             <tr className="border-t border-gray-100">
-              <th className={th}>Satıcı</th>
-              <th className={th}>Plan</th>
-              <th className={th}>İstifadə</th>
+              <th className={th}><T>Satıcı</T></th>
+              <th className={th}><T>Plan</T></th>
+              <th className={th}><T>İstifadə</T></th>
               <th className={th} />
             </tr>
           </thead>
@@ -103,7 +106,7 @@ export default async function AdminAiUsage() {
                     </Link>
                     <span className="block text-xs text-gray-500">{user!.email}</span>
                   </td>
-                  <td className={td}>{PLAN_NAMES[plan]}</td>
+                  <td className={td}>{tr(PLAN_NAMES[plan])}</td>
                   <td className={td}>
                     <div className="flex items-center gap-2">
                       <span className="tabular-nums">
@@ -116,15 +119,13 @@ export default async function AdminAiUsage() {
                       )}
                     </div>
                   </td>
-                  <td className={`${td} text-right`}>{near && <Badge tone="warning">limitə yaxın</Badge>}</td>
+                  <td className={`${td} text-right`}>{near && <Badge tone="warning"><T>limitə yaxın</T></Badge>}</td>
                 </tr>
               );
             })}
             {!rows.length && (
               <tr>
-                <td className={`${td} text-center text-gray-500`} colSpan={4}>
-                  Bu ay heç bir sorğu olmayıb.
-                </td>
+                <td className={`${td} text-center text-gray-500`} colSpan={4}><T>Bu ay heç bir sorğu olmayıb.</T></td>
               </tr>
             )}
           </tbody>

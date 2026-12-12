@@ -31,7 +31,7 @@ const Recurring = z.object({
   amountQepik: amount,
   firstDate: z.string().transform((v) => new Date(`${v}T09:00:00`)).refine((d) => !Number.isNaN(d.getTime()), "Tarix seçin"),
 });
-const Package = z.object({ customerName: name, customerPhone: phone, title, total: z.coerce.number().int().min(1, "Say yazın").max(200) });
+const Package = z.object({ customerName: name, customerPhone: phone, title, total: z.coerce.number().int().min(1, "Say yazın").max(200), autoCount: z.string().optional().transform((v) => v === "on") });
 const Offer = z.object({ customerName: name, customerPhone: phone, title, terms: z.string().trim().min(5, "Şərtləri yazın").max(3000), amountQepik: amount });
 const Gift = z.object({ buyerName: name, amountQepik: amount });
 

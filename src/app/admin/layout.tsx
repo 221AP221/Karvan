@@ -1,3 +1,8 @@
+import { T } from "@/i18n/admin/client";
+import { getTr } from "@/i18n/admin/server";
+import { AdminI18n } from "@/i18n/admin/client";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
+import { getLocale } from "@/i18n/server";
 import "@fontsource-variable/ibm-plex-sans";
 import {
   Bell,
@@ -24,7 +29,9 @@ import { type NavGroup, AdminNav } from "./nav";
 export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin | Karvan" }, robots: { index: false, follow: false } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const tr = await getTr();
   const admin = await requireAdmin();
+  const locale = await getLocale();
   const name = [admin.firstName, admin.lastName].filter(Boolean).join(" ") || "Admin";
 
   // Yan paneldəki diqqət nişanları: nəzarət tələb edən şeylər bir baxışda görünsün
@@ -34,41 +41,42 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ]);
 
   const groups: NavGroup[] = [
-    { items: [{ href: "/admin", label: "İcmal", icon: <LayoutDashboard size={17} strokeWidth={1.8} aria-hidden /> }] },
+    { items: [{ href: "/admin", label: tr("İcmal"), icon: <LayoutDashboard size={17} strokeWidth={1.8} aria-hidden /> }] },
     {
-      label: "Satıcılar",
+      label: tr("Satıcılar"),
       items: [
-        { href: "/admin/users", label: "İstifadəçilər", icon: <Users size={17} strokeWidth={1.8} aria-hidden /> },
-        { href: "/admin/team", label: "Komanda üzvləri", icon: <UsersRound size={17} strokeWidth={1.8} aria-hidden /> },
-        { href: "/admin/services", label: "Xidmətlər", icon: <LayoutGrid size={17} strokeWidth={1.8} aria-hidden /> },
-        { href: "/admin/reviews", label: "Rəylər", icon: <Star size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/users", label: tr("İstifadəçilər"), icon: <Users size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/team", label: tr("Komanda üzvləri"), icon: <UsersRound size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/services", label: tr("Xidmətlər"), icon: <LayoutGrid size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/reviews", label: tr("Rəylər"), icon: <Star size={17} strokeWidth={1.8} aria-hidden /> },
       ],
     },
     {
-      label: "Maliyyə",
+      label: tr("Maliyyə"),
       items: [
-        { href: "/admin/payments", label: "Ödənişlər", icon: <CreditCard size={17} strokeWidth={1.8} aria-hidden /> },
-        { href: "/admin/campaigns", label: "Kampaniyalar", icon: <Ticket size={17} strokeWidth={1.8} aria-hidden /> },
-        { href: "/admin/invoices", label: "Fakturalar", icon: <FileText size={17} strokeWidth={1.8} aria-hidden />, badge: claimedInvoices },
+        { href: "/admin/payments", label: tr("Ödənişlər"), icon: <CreditCard size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/campaigns", label: tr("Kampaniyalar"), icon: <Ticket size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/invoices", label: tr("Fakturalar"), icon: <FileText size={17} strokeWidth={1.8} aria-hidden />, badge: claimedInvoices },
       ],
     },
     {
-      label: "Sistem",
+      label: tr("Sistem"),
       items: [
-        { href: "/admin/notifications", label: "Bildirişlər", icon: <Bell size={17} strokeWidth={1.8} aria-hidden />, badge: failedNotifications },
-        { href: "/admin/ai", label: "AI istifadəsi", icon: <Sparkles size={17} strokeWidth={1.8} aria-hidden /> },
-        { href: "/admin/logs", label: "Jurnal", icon: <ScrollText size={17} strokeWidth={1.8} aria-hidden /> },
-        { href: "/admin/settings", label: "Parametrlər", icon: <Settings size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/notifications", label: tr("Bildirişlər"), icon: <Bell size={17} strokeWidth={1.8} aria-hidden />, badge: failedNotifications },
+        { href: "/admin/ai", label: tr("AI istifadəsi"), icon: <Sparkles size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/logs", label: tr("Jurnal"), icon: <ScrollText size={17} strokeWidth={1.8} aria-hidden /> },
+        { href: "/admin/settings", label: tr("Parametrlər"), icon: <Settings size={17} strokeWidth={1.8} aria-hidden /> },
       ],
     },
   ];
 
   return (
+    <AdminI18n locale={locale}>
     <div className="panel min-h-screen bg-white text-gray-900 lg:grid lg:grid-cols-[220px_1fr]">
       <aside className="flex min-w-0 flex-col border-b border-gray-200 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="flex items-center gap-2 px-5 py-4">
           <Logo size="sm" />
-          <span className="text-sm text-gray-500">admin</span>
+          <span className="text-sm text-gray-500"><T>admin</T></span>
         </div>
         <AdminNav groups={groups} />
         <div className="mt-auto hidden border-t border-gray-200 px-5 py-4 text-sm lg:block">
@@ -77,26 +85,26 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             {admin.role === "SUPER_ADMIN" ? "Super admin" : "Admin"}, {admin.email}
           </p>
           <div className="mt-3 flex items-center justify-between">
-            <Link href="/" target="_blank" className="text-gray-600 underline-offset-4 hover:underline">
-              Sayta keç
-            </Link>
+            <Link href="/" prefetch={false} target="_blank" className="text-gray-600 underline-offset-4 hover:underline"><T>Sayta keç</T></Link>
             <form action={logout}>
-              <button className="text-gray-600 underline-offset-4 hover:text-red-700 hover:underline">Çıxış</button>
+              <button className="text-gray-600 underline-offset-4 hover:text-red-700 hover:underline"><T>Çıxış</T></button>
             </form>
           </div>
         </div>
       </aside>
       <div className="min-w-0">
         <div className="flex justify-end gap-4 px-4 pt-3 text-sm lg:hidden">
-          <Link href="/" target="_blank" className="text-gray-600 underline">
-            Sayta keç
-          </Link>
+          <Link href="/" prefetch={false} target="_blank" className="text-gray-600 underline"><T>Sayta keç</T></Link>
           <form action={logout}>
-            <button className="text-gray-600 underline">Çıxış</button>
+            <button className="text-gray-600 underline"><T>Çıxış</T></button>
           </form>
+        </div>
+        <div className="flex justify-end px-4 pt-3 sm:px-10">
+          <LanguageSwitcher locale={locale} label={tr("Dil")} />
         </div>
         <main className="max-w-6xl px-4 py-6 sm:px-10 sm:py-8">{children}</main>
       </div>
     </div>
+    </AdminI18n>
   );
 }

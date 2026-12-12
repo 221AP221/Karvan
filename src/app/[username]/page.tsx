@@ -157,7 +157,7 @@ function CallButton({ phone, label, className = "" }: { phone: string; label: st
         <Phone size={17} strokeWidth={2} className="transition group-hover:rotate-12" aria-hidden />
       </span>
       <span className="leading-tight">
-        <span className="block text-[11px] font-medium uppercase tracking-wide text-white/75">{label}</span>
+        <span className="block text-xs font-medium text-white/75">{label}</span>
         <span className="block whitespace-nowrap font-semibold tabular-nums">{formatPhone(phone)}</span>
       </span>
     </a>
