@@ -39,7 +39,7 @@ jobs:
           /usr/lib/postgresql/18/bin/pg_dump --no-owner --no-privileges -Fc "$DATABASE_URL" \
             | gpg --batch --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 -o karvan.dump.gpg 3<<<"$BACKUP_PASSPHRASE"
           test -s karvan.dump.gpg
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: env.SKIP != '1'
         with:
           name: karvan-db-${{ github.run_id }}
