@@ -9,7 +9,8 @@ import { db } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { type SearchParams, param } from "@/lib/search-params";
 import { SERVICE_CATEGORIES, formatDuration, localizedCategory } from "@/lib/services";
-import { deleteService, toggleService } from "../actions";
+import { SERVICE_TEMPLATES } from "@/lib/service-templates";
+import { createFromTemplate, deleteService, toggleService } from "../actions";
 
 export default async function Services({ searchParams }: { searchParams: SearchParams }) {
   const profile = await requirePageAccess("services");
@@ -45,6 +46,15 @@ export default async function Services({ searchParams }: { searchParams: SearchP
         <Link href="/dashboard/services/new" className={`${buttonClass} gap-1.5`}>
           <Plus size={16} aria-hidden /> {t.new}
         </Link>
+      </div>
+
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-gray-500">Peşə şablonu:</span>
+        {SERVICE_TEMPLATES.map((template) => (
+          <form key={template.key} action={createFromTemplate.bind(null, template.key)}>
+            <button className="rounded-full border border-gray-300 bg-white px-3 py-1 font-medium text-gray-700 transition hover:border-[var(--brand)]">{template.label}</button>
+          </form>
+        ))}
       </div>
 
       {total === 0 ? (

@@ -46,7 +46,7 @@ export default async function AdminReviews({ searchParams }: { searchParams: Sea
     <div>
       <PageTitle title="Rəylər" text="Qaydalara zidd rəyi gizlədin: gizlədilən rəy satıcının səhifəsindən çıxır və reytinqə təsir etmir" />
 
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="mb-4 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-3">
         <Kpi icon={Star} label="Ümumi rəy" value={String(total)} />
         <Kpi icon={EyeOff} label="Gizlədilib" value={String(hiddenCount)} href="/admin/reviews?status=hidden" />
         <Kpi icon={Star} label="Aşağı qiymət (≤2)" value={String(lowCount)} href="/admin/reviews?status=low" hint="Şikayət ehtimalı" />
@@ -72,7 +72,7 @@ export default async function AdminReviews({ searchParams }: { searchParams: Sea
 
       <ul className="mt-4 flex flex-col gap-3">
         {reviews.map((review) => (
-          <li key={review.id} className={`rounded-2xl border bg-white p-5 ${review.hidden ? "border-red-200" : "border-gray-200"}`}>
+          <li key={review.id} className={`rounded-lg border bg-white p-5 ${review.hidden ? "border-red-200" : "border-gray-200"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="flex flex-wrap items-center gap-2">
                 <Stars value={review.rating} />
@@ -94,7 +94,7 @@ export default async function AdminReviews({ searchParams }: { searchParams: Sea
         ))}
       </ul>
 
-      {reviews.length === 0 && <p className="mt-6 rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center text-gray-500">Rəy tapılmadı.</p>}
+      {reviews.length === 0 && <p className="mt-6 rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center text-gray-500">Rəy tapılmadı.</p>}
     </div>
   );
 }

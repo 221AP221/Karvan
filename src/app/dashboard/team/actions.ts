@@ -13,7 +13,7 @@ import { ROLE_LABELS, teamLimit } from "@/lib/team";
 
 const sha256 = (v: string) => createHash("sha256").update(v).digest("hex");
 const INVITE_DAYS = 7;
-const ROLES: TeamRole[] = ["MANAGER", "STAFF"];
+const ROLES: TeamRole[] = ["MANAGER", "STAFF", "ACCOUNTANT"];
 
 const inviteUrl = (token: string) => `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/dashboard/team/join?token=${token}`;
 

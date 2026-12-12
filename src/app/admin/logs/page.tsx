@@ -37,7 +37,7 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
     <Link
       href={hrefWith("/admin/logs", sp, { tab: t === "activity" ? null : t, page: null, action: null })}
       aria-current={tab === t ? "page" : undefined}
-      className={`rounded-full px-4 py-2 text-sm font-medium transition ${tab === t ? "bg-gray-900 text-white" : "text-gray-600 hover:bg-gray-100"}`}
+      className={`rounded-md px-4 py-2 text-sm font-medium transition ${tab === t ? "bg-gray-900 text-white" : "text-gray-600 hover:bg-gray-100"}`}
     >
       {label} <span className={`ml-1 tabular-nums ${tab === t ? "text-white/60" : "text-gray-400"}`}>{count}</span>
     </Link>
@@ -51,7 +51,7 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
   return (
     <div>
       <PageTitle title="Jurnal" text="İstifadəçilərin fəaliyyəti və adminlərin etdiyi dəyişikliklər">
-        <a href={hrefWith("/api/admin/export", { ...sp, type: tab === "admin" ? "admin" : "activity" }, { page: null, tab: null })} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
+        <a href={hrefWith("/api/admin/export", { ...sp, type: tab === "admin" ? "admin" : "activity" }, { page: null, tab: null })} className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
           <Download size={15} aria-hidden /> Excel-ə ixrac
         </a>
       </PageTitle>
@@ -60,7 +60,7 @@ export default async function AdminLogs({ searchParams }: { searchParams: Search
         {tabLink("activity", "İstifadəçi fəaliyyəti", activityTotal)}
         {tabLink("admin", "Admin əməliyyatları", adminTotal)}
         {forUser && (
-          <span className="ml-2 inline-flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1.5 text-sm text-violet-800">
+          <span className="ml-2 inline-flex items-center gap-2 rounded-md bg-gray-100 px-3 py-1.5 text-sm text-gray-900">
             {[forUser.firstName, forUser.lastName].filter(Boolean).join(" ") || forUser.email}
             <Link href={hrefWith("/admin/logs", sp, { user: null, page: null })} className="font-semibold" aria-label="Filtri götür">
               ×

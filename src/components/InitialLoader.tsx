@@ -42,7 +42,8 @@ export function InitialLoader() {
       <noscript>
         <style>{"#karvan-boot{display:none}"}</style>
       </noscript>
-      <div id="karvan-boot" aria-hidden="true">
+      {/* Skript hidratasiyadan əvvəl sinif əlavə edə bilər */}
+      <div id="karvan-boot" aria-hidden="true" suppressHydrationWarning>
         <div className="flex flex-col items-center">
           <Logo tone="light" size="lg" />
           <div className="karvan-boot-dots">

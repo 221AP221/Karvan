@@ -67,6 +67,7 @@ const CHANNELS: { value: NotificationChannel; icon: typeof Mail }[] = [
   { value: "EMAIL", icon: Mail },
   { value: "SMS", icon: MessageSquare },
   { value: "PUSH", icon: Smartphone },
+  { value: "TELEGRAM", icon: Send },
 ];
 const EVENTS: NotificationEvent[] = ["ORDER_NEW", "PAYMENT_CLAIMED", "PAYMENT_CONFIRMED", "REVIEW_NEW"];
 const field = "h-9 w-full rounded-lg border border-gray-300 px-3 text-sm outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20";

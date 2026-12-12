@@ -40,6 +40,7 @@ export const tr: typeof az = {
   },
 
   hero: {
+    sample: "Örnek: adlar, rakamlar ve yorumlar kurgudur",
     lead: ["Profil", "linkiniz"],
     words: ["satış yapar", "fatura keser", "ödemeyi takip eder"],
     text: "Sosyal medya biyografinize tek bir link koyun. Müşteri fiyatı görür, tek tıkla sipariş verir, fatura kendiliğinden gider, ödeme panelinizde görünür.",
@@ -151,6 +152,7 @@ export const tr: typeof az = {
   },
 
   orderStory: {
+    sample: "Örnek: adlar, rakamlar ve yorumlar kurgudur",
     eyebrow: "Nasıl oluyor",
     title: "Bir mesajdan — bir siparişe",
     text: "Bir siparişin kaç dakikada bittiğine bakın — sonra bunun gün içinde kaç kez tekrarlandığına.",
@@ -251,7 +253,7 @@ export const tr: typeof az = {
       },
       {
         title: "Ödeme takibi",
-        text: "Kazanılan, beklenen ve geciken tutarlar. Gecikenlere kibar hatırlatma.",
+        text: "Kazanılan, beklenen ve geciken tutarlar. Gecikenlere hazır hatırlatma metni, tek tıkla gönderin.",
       },
     ],
   },
@@ -312,7 +314,6 @@ export const tr: typeof az = {
         cta: "Pro ile başla",
         features: [
           "Ücretsiz plandaki her şey",
-          "Onaylı hesap rozeti",
           "Ayda 300 fatura",
           "30 hizmet",
           "Karvan yazısı olmadan",
@@ -396,6 +397,8 @@ export const tr: typeof az = {
   // Satıcı paneli (dashboard)
   panel: {
     nav: {
+      tools: "Araçlar",
+      customers: "Müşteriler",
       dashboard: "Panel",
       orders: "Siparişler",
       invoices: "Faturalar",
@@ -440,6 +443,9 @@ export const tr: typeof az = {
       replyCityLabel: "Konum",
       replyCity: "Merhaba! Hizmet verdiğim şehir: {city}. Ayrıntılar: {url}",
       qrCard: "Kartvizit (PDF)",
+      inviteTitle: "Davet et, kazan",
+      inviteText: "Davet ettiğiniz satıcı ilk ücretli aboneliğini aldığında ikinize de 1 ay Pro verilir.",
+      inviteStats: "Davet edilen: {total} · ödül: {rewarded}",
       newInvoice: "+ Yeni fatura",
       stepAvatar: "Fotoğraf veya logo yükleyin",
       stepSocial: "Sosyal hesaplarınızı ekleyin",
@@ -663,6 +669,7 @@ export const tr: typeof az = {
       pushDenied: "Tarayıcı izin vermedi",
       chEMAIL: "E-posta",
       chSMS: "SMS",
+      chTELEGRAM: "Telegram",
       chPUSH: "Push bildirim",
       evORDER_NEW: "Yeni sipariş",
       evPAYMENT_CLAIMED: "Müşteri “Ödedim” dedi",
@@ -676,11 +683,15 @@ export const tr: typeof az = {
   },
 
   seller: {
+    privacyNote: "Bilgileriniz yalnızca bu satıcıya gönderilir.",
+    privacyLink: "Gizlilik politikası",
     services: "Hizmetler",
     portfolio: "Yaptığım işler",
     about: "Hakkımda",
     negotiable: "Anlaşmaya göre",
-    verified: "Doğrulanmış hesap",
+    verified: "Pro hesap",
+    identityVerified: "Kimliği doğrulandı",
+    paidOrders: "{n} ödenmiş sipariş",
     call: "Ara",
     nav: "Gezinme",
     catalog: "Hizmetler",
@@ -791,7 +802,7 @@ export const tr: typeof az = {
     currency: "Para birimi",
     min: "Min",
     max: "Maks",
-    verified: "Sadece onaylı hesaplar",
+    verified: "Kimliği doğrulandı",
     sort: "Sıralama",
     sorts: {
       recommended: "Önerilen",
@@ -806,7 +817,7 @@ export const tr: typeof az = {
     empty: "Bu filtrelere uygun hizmet bulunamadı.",
     emptyHint: "Filtreleri azaltın veya başka bir kelime deneyin.",
     featured: "Öne çıkan",
-    verifiedBadge: "Onaylı hesap",
+    verifiedBadge: "Kimliği doğrulandı",
     order: "Sipariş ver",
     view: "Sayfaya git",
     prev: "Önceki",
@@ -974,6 +985,7 @@ export const tr: typeof az = {
     iPaidYes: "Evet, bildir",
     iPaidCancel: "Vazgeç",
     claimError: "Gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+    receiptLabel: "Dekont görseli (isteğe bağlı)",
     downloadPdf: "PDF indir",
     disclaimer: "Bu bir ödeme talebidir, resmi vergi belgesi değildir.",
     rateService: "Hizmeti değerlendirin",

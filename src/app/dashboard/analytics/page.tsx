@@ -206,6 +206,9 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Se
           <p className="text-sm text-gray-500">{t.text.replace("{n}", String(period))}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+        <Link href="/dashboard/analytics/turnover" className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-400">
+          Dövriyyə həddi
+        </Link>
         {reports ? (
           <a href={`/api/analytics/export?p=${period}`} className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-gray-400">
             <Download size={15} aria-hidden /> {t.exportReport}

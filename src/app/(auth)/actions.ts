@@ -80,6 +80,9 @@ export async function signup(_: AuthState, form: FormData): Promise<AuthState> {
   if (phoneTaken) return fail(e.phoneTaken, "phone");
   if (finTaken) return fail(e.finTaken, "document");
 
+  const ref = String(form.get("ref") ?? "").trim().toLowerCase();
+  const inviter = USERNAME_RE.test(ref) ? await db.profile.findUnique({ where: { username: ref }, select: { userId: true } }) : null;
+
   const user = await db.user.create({
     data: {
       firstName,
@@ -87,6 +90,7 @@ export async function signup(_: AuthState, form: FormData): Promise<AuthState> {
       email,
       phone,
       citizenship,
+      referredById: inviter?.userId,
       finCode: citizenship === "AZ" && document ? document : null,
       passportNumber: citizenship === "FOREIGN" && document ? document : null,
       passwordHash: await hashPassword(password),

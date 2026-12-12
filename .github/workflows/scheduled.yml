@@ -1,0 +1,28 @@
+# Hər 30 dəqiqədə: sayt yoxlaması + planlı işlər (xatırlatma, təkrarlanan faktura, gecikmə, təmizləmə).
+# Uğursuz olanda GitHub repo sahibinə e-poçt göndərir. Tək iş olması private repoda pulsuz dəqiqə
+# limitinə (ayda 2000) sığmaq üçündür.
+# GitHub → Settings → Secrets and variables → Actions: CRON_SECRET (Render-dəki dəyərlə eyni).
+name: Scheduled jobs
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Health check
+        run: |
+          # Pulsuz servis yatmış ola bilər, ona görə bir neçə cəhd
+          curl -fsS --max-time 90 --retry 3 --retry-delay 20 --retry-all-errors https://karvan-jbzk.onrender.com/api/health
+      - name: Scheduled jobs
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::warning::CRON_SECRET təyin edilməyib, planlı işlər ötürüldü"; exit 0; fi
+          curl -fsS -X POST --max-time 180 -H "Authorization: Bearer $CRON_SECRET" https://karvan-jbzk.onrender.com/api/cron/cleanup

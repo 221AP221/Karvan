@@ -13,7 +13,7 @@ export function ModerateReview({ id, hidden }: { id: string; hidden: boolean }) 
       <div className="mt-3">
         <ActionForm action={toggleReviewVisibility} submitLabel="" className="contents" buttonClassName="hidden">
           <input type="hidden" name="id" value={id} />
-          <button type="submit" className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-3.5 py-1.5 text-sm font-medium transition hover:border-gray-500">
+          <button type="submit" className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-3.5 py-1.5 text-sm font-medium transition hover:border-gray-500">
             <Eye size={15} aria-hidden /> Bərpa et
           </button>
         </ActionForm>
@@ -23,7 +23,7 @@ export function ModerateReview({ id, hidden }: { id: string; hidden: boolean }) 
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="mt-3 inline-flex items-center gap-2 rounded-full border border-gray-300 px-3.5 py-1.5 text-sm font-medium text-gray-600 transition hover:border-red-400 hover:text-red-600">
+      <button type="button" onClick={() => setOpen(true)} className="mt-3 inline-flex items-center gap-2 rounded-md border border-gray-300 px-3.5 py-1.5 text-sm font-medium text-gray-600 transition hover:border-red-400 hover:text-red-600">
         <EyeOff size={15} aria-hidden /> Gizlət
       </button>
     );

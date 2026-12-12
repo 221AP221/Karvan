@@ -85,6 +85,7 @@ export default function Terms() {
         <Bullets
           items={[
             "Tariflər və limitlər platformanın qiymət səhifəsində göstərilir.",
+            "Dəvət proqramı: dəvət linki ilə qeydiyyatdan keçən satıcı ilk dəfə pullu abunə ödəyəndə hər iki tərəfə 1 ay Pro verilir (Pro Max sahibinə 10 gün). Mükafat pula çevrilmir; sui-istifadə halında ləğv edilə bilər.",
             "Abunəlik aylıq və ya illik seçilir; illik seçimdə 10 ayın qiyməti tətbiq olunur.",
             "Ödəniş bank kartı (lisenziyalı ödəniş təşkilatı vasitəsilə) və ya bank köçürməsi ilə aparılır. Kart məlumatları Karvan serverlərində saxlanılmır.",
             "Abunəlik avtomatik yenilənmir: müddət bitdikdə tarif Pulsuza qayıdır, məlumatlar silinmir.",

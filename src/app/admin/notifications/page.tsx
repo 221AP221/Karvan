@@ -65,7 +65,7 @@ export default async function AdminNotifications({ searchParams }: { searchParam
       <PageTitle icon={Bell} title="Bildirişlər" text="Platformada göndərilən e-poçt/SMS/push bildirişlərinin sağlamlığı" />
 
       {!channelReady("EMAIL") && (
-        <div className="mb-4 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <MailWarning size={18} className="mt-0.5 shrink-0" aria-hidden />
           <div>
             <p className="font-medium">E-poçt provayderi qoşulmayıb</p>
@@ -76,7 +76,7 @@ export default async function AdminNotifications({ searchParams }: { searchParam
         </div>
       )}
 
-      <section className={`${card} mb-4 p-5`}>
+      <section className="border-t border-gray-200 pt-5 mb-4">
         <h2 className="mb-3 font-semibold">Kanalı sına</h2>
         <div className="flex flex-wrap gap-3">
           {(["EMAIL", "SMS", "PUSH"] as const).map((channel) => (
@@ -84,6 +84,7 @@ export default async function AdminNotifications({ searchParams }: { searchParam
               key={channel}
               action={sendTestNotification.bind(null, channel)}
               submitLabel={`${CHANNEL_LABELS[channel]} test göndər`}
+              buttonClassName="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-gray-900"
               successMessage="Göndərildi — gələn qutunuzu yoxlayın"
               className="min-w-[220px] flex-1"
             >
@@ -93,7 +94,7 @@ export default async function AdminNotifications({ searchParams }: { searchParam
         </div>
       </section>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         <Kpi icon={CheckCircle2} label="Göndərilib (7 gün)" value={String(sent7d)} tone="money" hint={deliveryRate !== null ? `${deliveryRate}% çatdırılma faizi` : undefined} />
         <Kpi icon={AlertTriangle} label="Alınmayıb (7 gün)" value={String(failed7d)} tone="danger" />
         <Kpi icon={Clock} label="Kanal qoşulmayıb (7 gün)" value={String(skipped7d)} tone="warn" />
@@ -101,11 +102,11 @@ export default async function AdminNotifications({ searchParams }: { searchParam
       </div>
 
       {byChannel24h.length > 0 && (
-        <section className={`${card} mt-4 p-5`}>
+        <section className="border-t border-gray-200 pt-5 mt-4">
           <h2 className="mb-3 font-semibold">Son 24 saat, kanal üzrə</h2>
           <div className="flex flex-wrap gap-2">
             {byChannel24h.map((r) => (
-              <span key={`${r.channel}-${r.status}`} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1 text-xs">
+              <span key={`${r.channel}-${r.status}`} className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 px-3 py-1 text-xs">
                 <span className="font-medium">{CHANNEL_LABELS[r.channel]}</span>
                 <Badge tone={STATUS_TONE[r.status]}>{STATUS_LABELS[r.status]}</Badge>
                 <span className="tabular-nums text-gray-500">{r._count}</span>

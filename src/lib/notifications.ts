@@ -2,6 +2,7 @@ import type { NotificationChannel, NotificationEvent, NotifyMode } from "@/gener
 import { db } from "@/lib/db";
 import { sendEmail } from "@/lib/notify";
 import { pushReady, sendPush } from "@/lib/push";
+import { sendTelegram, telegramReady } from "@/lib/telegram";
 
 /**
  * Bildiriş mühərriki (FR-BLD-03).
@@ -24,6 +25,7 @@ export const CHANNEL_LABELS: Record<NotificationChannel, string> = {
   EMAIL: "E-poçt",
   SMS: "SMS",
   PUSH: "Push bildiriş",
+  TELEGRAM: "Telegram",
 };
 
 export const STATUS_LABELS: Record<string, string> = {
@@ -37,6 +39,7 @@ export const STATUS_LABELS: Record<string, string> = {
 export function channelReady(channel: NotificationChannel) {
   if (channel === "EMAIL") return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
   if (channel === "PUSH") return pushReady();
+  if (channel === "TELEGRAM") return telegramReady();
   return false; // SMS üçün provayder hələ qoşulmayıb (IR-03)
 }
 
@@ -63,6 +66,7 @@ export async function notify(input: NotifyInput) {
         notifyEvents: true,
         notifyEmail: true,
         notifyPhone: true,
+        telegramChatId: true,
         phone: true,
         user: { select: { email: true } },
       },
@@ -73,7 +77,9 @@ export async function notify(input: NotifyInput) {
       const target =
         channel === "EMAIL"
           ? (profile.notifyEmail ?? profile.user.email)
-          : (profile.notifyPhone ?? profile.phone);
+          : channel === "TELEGRAM"
+            ? profile.telegramChatId
+            : (profile.notifyPhone ?? profile.phone);
 
       const notification = await db.notification.create({
         data: {
@@ -119,7 +125,9 @@ export async function deliver(notificationId: string) {
     const sent =
       n.channel === "PUSH"
         ? await sendPush(n.profileId, { title: n.title, body: n.body, linkPath: n.linkPath ?? undefined })
-        : await sendEmail({ to: n.target!, subject: n.title, text: n.body });
+        : n.channel === "TELEGRAM"
+          ? await sendTelegram(n.target!, `${n.title}\n${n.body}`)
+          : await sendEmail({ to: n.target!, subject: n.title, text: n.body });
     await db.notification.update({
       where: { id: n.id },
       data: sent ? { status: "SENT", sentAt: new Date(), error: null } : { status: "FAILED", error: "Provayder cavab vermədi" },

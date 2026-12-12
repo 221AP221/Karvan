@@ -40,6 +40,7 @@ export const en: typeof az = {
   },
 
   hero: {
+    sample: "Sample: names, figures and quotes are made up",
     lead: ["Your profile", "link"],
     words: ["sells for you", "sends invoices", "tracks payments"],
     text: "Put one link in your social media bio. Customers see your prices, order in one click, the invoice goes out automatically and the payment shows up in your dashboard.",
@@ -151,6 +152,7 @@ export const en: typeof az = {
   },
 
   orderStory: {
+    sample: "Sample: names, figures and quotes are made up",
     eyebrow: "How it happens",
     title: "From one message — to one order",
     text: "See how fast one order wraps up — then how many times that repeats in a day.",
@@ -251,7 +253,7 @@ export const en: typeof az = {
       },
       {
         title: "Payment tracking",
-        text: "Earned, pending and overdue amounts, plus polite reminders for late payers.",
+        text: "Earned, pending and overdue amounts, plus a ready reminder you send to late payers in one click.",
       },
     ],
   },
@@ -315,7 +317,6 @@ export const en: typeof az = {
         cta: "Start with Pro",
         features: [
           "Everything in Free",
-          "Verified account badge",
           "300 invoices per month",
           "30 services",
           "No Karvan branding",
@@ -399,6 +400,8 @@ export const en: typeof az = {
   // Satıcı paneli (dashboard)
   panel: {
     nav: {
+      tools: "Tools",
+      customers: "Customers",
       dashboard: "Dashboard",
       orders: "Orders",
       invoices: "Invoices",
@@ -443,6 +446,9 @@ export const en: typeof az = {
       replyCityLabel: "Location",
       replyCity: "Hi! I work in {city}. Details: {url}",
       qrCard: "Business cards (PDF)",
+      inviteTitle: "Invite and earn",
+      inviteText: "When a seller you invited buys their first paid plan, you both get 1 month of Pro.",
+      inviteStats: "Invited: {total} · rewarded: {rewarded}",
       newInvoice: "+ New invoice",
       stepAvatar: "Upload a photo or logo",
       stepSocial: "Add your social accounts",
@@ -666,6 +672,7 @@ export const en: typeof az = {
       pushDenied: "Browser denied permission",
       chEMAIL: "Email",
       chSMS: "SMS",
+      chTELEGRAM: "Telegram",
       chPUSH: "Push notification",
       evORDER_NEW: "New order",
       evPAYMENT_CLAIMED: "Customer reported payment",
@@ -679,11 +686,15 @@ export const en: typeof az = {
   },
 
   seller: {
+    privacyNote: "Your details are sent only to this seller.",
+    privacyLink: "Privacy policy",
     services: "Services",
     portfolio: "My work",
     about: "About me",
     negotiable: "By agreement",
-    verified: "Verified account",
+    verified: "Pro account",
+    identityVerified: "Identity checked",
+    paidOrders: "{n} paid orders",
     call: "Call",
     nav: "Breadcrumb",
     catalog: "Services",
@@ -793,7 +804,7 @@ export const en: typeof az = {
     currency: "Currency",
     min: "Min",
     max: "Max",
-    verified: "Verified only",
+    verified: "Identity checked",
     sort: "Sort by",
     sorts: {
       recommended: "Recommended",
@@ -808,7 +819,7 @@ export const en: typeof az = {
     empty: "No services match these filters.",
     emptyHint: "Try removing a filter or searching for another word.",
     featured: "Featured",
-    verifiedBadge: "Verified account",
+    verifiedBadge: "Identity checked",
     order: "Order now",
     view: "Open page",
     prev: "Previous",
@@ -976,6 +987,7 @@ export const en: typeof az = {
     iPaidYes: "Yes, notify them",
     iPaidCancel: "Cancel",
     claimError: "Couldn't send. Check your connection and try again.",
+    receiptLabel: "Receipt photo (optional)",
     downloadPdf: "Download PDF",
     disclaimer: "This is a payment request, not an official tax document.",
     rateService: "Rate the service",

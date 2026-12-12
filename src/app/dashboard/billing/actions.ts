@@ -6,7 +6,7 @@ import { logActivity } from "@/lib/activity";
 import { requirePermission, requireProfile } from "@/lib/auth";
 import { PLAN_NAMES } from "@/lib/plans";
 import { callbackUrl, getBillingGateway, returnUrl } from "@/lib/billing-gateway";
-import { isPaidPlan, newReference, priceFor } from "@/lib/billing";
+import { billingOpen, isPaidPlan, newReference, priceFor } from "@/lib/billing";
 import { db } from "@/lib/db";
 import { checkCoupon, couponLabel } from "@/lib/coupons";
 import type { FormState } from "@/lib/forms";
@@ -60,6 +60,7 @@ export async function saveDocument(_: FormState, form: FormData): Promise<FormSt
 
 export async function startCardPayment(_: FormState, form: FormData): Promise<FormState> {
   const profile = await requirePermission("billing");
+  if (!billingOpen()) return { error: "Abunə satışı tezliklə açılacaq" };
   if (!(await hasDocument(profile.userId))) return { error: "Ödənişli tarif üçün əvvəlcə FİN və ya pasport nömrənizi əlavə edin (səhifəni yeniləyin)" };
   const o = order(form);
   if (!o) return { error: "Tarif seçilməyib" };
@@ -107,6 +108,7 @@ export async function startCardPayment(_: FormState, form: FormData): Promise<Fo
 
 export async function payByTransfer(_: FormState, form: FormData): Promise<FormState> {
   const profile = await requirePermission("billing");
+  if (!billingOpen()) return { error: "Abunə satışı tezliklə açılacaq" };
   if (!(await hasDocument(profile.userId))) return { error: "Ödənişli tarif üçün əvvəlcə FİN və ya pasport nömrənizi əlavə edin (səhifəni yeniləyin)" };
   const o = order(form);
   if (!o) return { error: "Tarif seçilməyib" };

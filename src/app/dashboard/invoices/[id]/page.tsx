@@ -18,7 +18,7 @@ export default async function InvoiceDetail({ params }: { params: Promise<{ id: 
   const profile = await requireProfile();
   const invoice = await db.invoice.findFirst({
     where: { id: (await params).id, profileId: profile.id },
-    include: { items: { orderBy: { position: "asc" } }, payments: { orderBy: { createdAt: "desc" } }, order: { select: { createdAt: true, scheduledAt: true } } },
+    include: { items: { orderBy: { position: "asc" } }, payments: { orderBy: { createdAt: "desc" } }, receipt: { select: { createdAt: true } }, order: { select: { createdAt: true, scheduledAt: true } } },
   });
   if (!invoice) notFound();
 
@@ -102,6 +102,12 @@ export default async function InvoiceDetail({ params }: { params: Promise<{ id: 
             </form>
           </div>
         </div>
+      )}
+
+      {invoice.receipt && (
+        <a href={`/api/receipts/${invoice.id}`} target="_blank" className="text-sm text-[var(--brand)] hover:underline">
+          Müştərinin qəbz şəklinə bax ({date(invoice.receipt.createdAt)}) ↗
+        </a>
       )}
 
       <div className="grid gap-6 md:grid-cols-[1fr_320px]">

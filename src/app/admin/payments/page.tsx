@@ -43,11 +43,11 @@ export default async function AdminPayments({ searchParams }: { searchParams: Se
   return (
     <div>
       <PageTitle title="Ödənişlər" text="Karvan abunəlikləri: kart ödənişləri gateway təsdiqi ilə avtomatik aktivləşir, bank köçürmələrini burada təsdiqləyin">
-        <a href={hrefWith("/api/admin/export", { ...sp, type: "payments" }, { page: null })} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
+        <a href={hrefWith("/api/admin/export", { ...sp, type: "payments" }, { page: null })} className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
           <Download size={15} aria-hidden /> Excel-ə ixrac
         </a>
       </PageTitle>
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         <Kpi icon={Clock} label="Təsdiq gözləyir" value={String(pending)} href="/admin/payments?status=PENDING" />
         <Kpi icon={CircleDollarSign} label="Gəlir (30 gün)" value={formatMoney(revenue30._sum.amountQepik ?? 0, "AZN")} />
         <Kpi icon={TrendingUp} label="Ümumi gəlir" value={formatMoney(revenueAll._sum.amountQepik ?? 0, "AZN")} />

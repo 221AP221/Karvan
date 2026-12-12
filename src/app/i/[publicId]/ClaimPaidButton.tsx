@@ -3,13 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-type Words = { iPaid: string; iPaidConfirm: string; iPaidYes: string; iPaidCancel: string; claimError: string; copy: string; copied: string };
+type Words = { iPaid: string; iPaidConfirm: string; iPaidYes: string; iPaidCancel: string; claimError: string; receiptLabel: string; copy: string; copied: string };
 
 export function ClaimPaidButton({ publicId, words }: { publicId: string; words: Words }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [receipt, setReceipt] = useState<File | null>(null);
 
   // Faktura linki ictimaidir: başqasının yanlışlıqla/zərərlə basması ehtimalını azaltmaq üçün
   // bir addım təsdiq lazımdır — satıcı real ödənişi hər halda bankda yoxlayıb özü təsdiqləyir.
@@ -17,7 +18,9 @@ export function ClaimPaidButton({ publicId, words }: { publicId: string; words: 
     setBusy(true);
     setError(false);
     try {
-      const res = await fetch(`/api/invoices/${publicId}/claim-paid`, { method: "POST" });
+      const body = new FormData();
+      if (receipt) body.set("receipt", receipt);
+      const res = await fetch(`/api/invoices/${publicId}/claim-paid`, { method: "POST", body });
       if (!res.ok) throw new Error("not ok");
       router.refresh();
     } catch {
@@ -33,6 +36,15 @@ export function ClaimPaidButton({ publicId, words }: { publicId: string; words: 
     return (
       <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-3">
         <p className="text-sm text-gray-700">{words.iPaidConfirm}</p>
+        <label className="mt-2 block text-xs text-gray-600">
+          {words.receiptLabel}
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(e) => setReceipt(e.target.files?.[0] ?? null)}
+            className="mt-1 block w-full text-xs"
+          />
+        </label>
         <div className="mt-2 flex gap-2">
           <button
             onClick={claim}

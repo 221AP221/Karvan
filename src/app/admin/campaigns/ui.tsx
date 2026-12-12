@@ -34,7 +34,7 @@ export function CouponForm({ editing }: { editing: Coupon | null }) {
   const [type, setType] = useState<DiscountType>(editing?.type ?? "PERCENT");
 
   return (
-    <section className="h-fit rounded-2xl border border-gray-200 bg-white p-5">
+    <section className="h-fit border-t border-gray-200 pt-5">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="font-semibold">{editing ? "Kodu dəyiş" : "Yeni endirim kodu"}</h2>
         {editing && (

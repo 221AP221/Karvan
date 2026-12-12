@@ -11,9 +11,7 @@ export type FilterField =
   | { type: "select"; name: string; label: string; options: { value: string; label: string }[] }
   | { type: "date"; name: string; label: string };
 
-// "Maye şüşə": sərhəd yox, yarımşəffaf fon və blur; fokusda yalnız incə parıltı
-const control =
-  "h-10 rounded-xl border-0 bg-white/55 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] outline-none backdrop-blur-xl transition hover:bg-white/75 focus:bg-white/85 focus:ring-2 focus:ring-[var(--brand)]/20";
+const control = "h-10 rounded-md border border-gray-300 bg-white text-sm outline-none transition hover:border-gray-400 focus:border-gray-900 focus:ring-2 focus:ring-[var(--brand)]/20";
 
 // Filtrlər URL-də saxlanılır: səhifə yenilənəndə və ya link paylaşılanda itmir.
 // `labels` verilməyəndə Azərbaycan dili işlədilir (admin panel hələ AZ-dir)
@@ -46,7 +44,7 @@ export function FilterBar({
   const active = fields.some((f) => params.get(f.name));
 
   return (
-    <div className="mb-5 flex flex-col gap-3 rounded-2xl bg-gradient-to-b from-white/70 to-white/40 p-3 shadow-[0_1px_0_0_rgba(255,255,255,0.7)_inset,0_10px_30px_-18px_rgba(17,24,39,0.35)] backdrop-blur-xl">
+    <div className="mb-5 flex flex-col gap-3">
       {search && (
         <label className="relative block">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden />
@@ -89,7 +87,7 @@ export function FilterBar({
               setQuery("");
               startTransition(() => router.replace(pathname, { scroll: false }));
             }}
-            className="inline-flex h-10 items-center gap-1 rounded-xl px-3 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+            className="inline-flex h-10 items-center gap-1 rounded-md px-3 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900"
           >
             <X size={15} aria-hidden /> Təmizlə
           </button>

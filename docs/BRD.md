@@ -1771,3 +1771,24 @@ v1.0-dakı §3 metrikləri (M1…M7) v2.0-da BG-01…BG-07 kimi, §16 riskləri 
 
 ---
 
+## 33. v2.3 dəyişiklikləri (12 dekabr 2026)
+
+Bu bölmə yuxarıdakı mətnlə ziddiyyət yaradan yerlərdə üstündür.
+
+| Mövzu | Yeni qayda |
+|---|---|
+| FİN / pasport (FR-HES-01, 04) | Qeydiyyatda könüllüdür; ilk ödənişli tarifdən əvvəl tələb olunur |
+| Plan limitləri | Faktura: Pulsuz 25, Pro 300 / ay; xidmət 5 / 30 / limitsiz; AI 10 / 200 / 1000 |
+| Ödəniş linki və QR | Satıcı öz Payriff, m10 və ya bank linkini yazır; fakturada və PDF-də görünür. Pul platformadan keçmir (BRU-16) |
+| "Ödədim" | Müştəri istəyə görə qəbz şəkli əlavə edir; şəkli yalnız satıcı görür |
+| Xatırlatma | AI-siz hazır mətn; açılıbsa, e-poçtu olan müştəriyə son tarixdən 1 gün əvvəl, 1 və 7 gün sonra |
+| Rezervasiya (X-07) | Əhatəyə daxildir: iş saatı, boş vaxt, beh, ləğv pəncərəsi |
+| Nişan (FR-SEH-09) | Pulla verilmir: yalnız admin şəxsiyyəti yoxladıqdan sonra |
+| Abunə satışı | Ödəniş açarı və ya real rekvizit yoxdursa "Tezliklə" göstərilir |
+| Dəvət proqramı | Dəvət olunanın ilk ödənişli abunəsində hər iki tərəfə 1 ay Pro (Pro Max sahibinə 10 gün) |
+| Yeni funksiyalar | Müştəri siyahısı və kabineti, dövriyyə izləyicisi, rəy kartı, peşə şablonları, təkrarlanan faktura, dərs paketi, təklif/müqavilə, hədiyyə sertifikatı, mühasib rolu, Telegram kanalı, vizit kartı PDF |
+| Saxlama | Analitika, fəaliyyət və admin jurnalı 24 ay |
+| Push | Profil başına ən çox 10 cihaz |
+
+---
+

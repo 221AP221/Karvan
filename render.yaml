@@ -69,5 +69,12 @@ services:
         sync: false
       - key: NEXT_PUBLIC_VAPID_PUBLIC_KEY
         sync: false
+      # Telegram bildirişləri (könüllü): @BotFather-dən token; webhook setWebhook ilə secret_token=TELEGRAM_WEBHOOK_SECRET
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
       - key: VAPID_SUBJECT
         value: "mailto:hello@karvan.az"

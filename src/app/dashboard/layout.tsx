@@ -16,6 +16,8 @@ const NAV = [
   { href: "/dashboard", key: "dashboard" },
   { href: "/dashboard/orders", key: "orders" },
   { href: "/dashboard/invoices", key: "invoices" },
+  { href: "/dashboard/customers", key: "customers" },
+  { href: "/dashboard/tools", key: "tools" },
   { href: "/dashboard/services", key: "services" },
   { href: "/dashboard/booking", key: "booking" },
   { href: "/dashboard/analytics", key: "analytics" },

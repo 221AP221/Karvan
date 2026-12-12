@@ -109,6 +109,9 @@ model User {
   lastSeenAt          DateTime? // son aktivlik: passiv hesabların təmizlənməsi üçün
   autoDeleteAfterDays Int?      @default(90) // null = söndürülüb; passivlik müddəti
   inactiveNoticeAt    DateTime? // silinmədən əvvəl xəbərdarlığın göndərildiyi an
+  identityVerifiedAt  DateTime? // admin şəxsiyyəti yoxlayıb (abunə nişanından ayrıdır)
+  referredById        String? //   dəvət edən istifadəçi (FK yoxdur: hesab silinə bilər)
+  referralRewardedAt  DateTime? // dəvət mükafatının verildiyi an (bir dəfə)
 
   profile        Profile?
   memberships    Membership[]
@@ -118,6 +121,7 @@ model User {
   billing        SubscriptionPayment[]
 
   @@index([createdAt])
+  @@index([referredById])
 }
 
 model PasswordReset {
@@ -198,10 +202,19 @@ model Profile {
   notifyMode     NotifyMode            @default(AUTO)
   notifyChannels NotificationChannel[] @default([EMAIL])
   notifyEvents   NotificationEvent[]   @default([ORDER_NEW, PAYMENT_CLAIMED, REVIEW_NEW])
+  autoRemind     Boolean @default(false) // müştəriyə avtomatik ödəniş xatırlatması
   notifyEmail    String? // boşdursa hesabın e-poçtu
   notifyPhone    String? // boşdursa profilin nömrəsi
   memberships    Membership[]
   pushSubscriptions PushSubscription[]
+  customerNotes     CustomerNote[]
+  recurringInvoices RecurringInvoice[]
+  sessionPackages   SessionPackage[]
+  offers            Offer[]
+  giftCards         GiftCard[]
+  customerPortals   CustomerPortal[]
+  telegramChatId    String?
+  telegramLinkCode  String?            @unique
 }
 
 // Veb push abunəliyi (FR-BLD-09): brauzerin Push API-dən aldığı abunəlik profilə bağlanır
@@ -376,6 +389,7 @@ model Invoice {
   note          String?
   issuedAt      DateTime      @default(now())
   dueAt         DateTime?
+  reminderStage Int           @default(0) // göndərilmiş xatırlatma mərhələsi (src/lib/reminders.ts)
   paidAt        DateTime?
   createdAt     DateTime      @default(now())
 
@@ -383,6 +397,7 @@ model Invoice {
   payments  Payment[]
   reminders Reminder[]
   review    Review?
+  receipt   PaymentReceipt?
 
   @@unique([profileId, number])
   @@index([profileId, status])
@@ -527,6 +542,7 @@ enum TeamRole {
   OWNER //   səhifənin sahibi: hər şey, o cümlədən abunəlik, rekvizitlər və komanda
   MANAGER // gündəlik iş: xidmət, sifariş, faktura, analitika, rəy cavabı
   STAFF //   yalnız sifariş və faktura
+  ACCOUNTANT // yalnız hesabatlar (oxumaq və ixrac)
 }
 
 enum MemberStatus {
@@ -587,6 +603,7 @@ enum NotificationChannel {
   EMAIL
   SMS
   PUSH
+  TELEGRAM
 }
 
 enum NotificationEvent {
@@ -671,4 +688,92 @@ model AppSetting {
   key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+// "Ödədim" ilə yüklənən qəbz şəkli: yalnız satıcıya göstərilir, ictimai URL-i yoxdur
+model PaymentReceipt {
+  id        String   @id @default(cuid())
+  invoiceId String   @unique
+  invoice   Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+// Satıcının müştəri haqqında qeydi; açar telefon, yoxdursa ad (src/lib/customers.ts)
+model CustomerNote {
+  id          String   @id @default(cuid())
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  customerKey String
+  note        String
+  updatedAt   DateTime @updatedAt
+
+  @@unique([profileId, customerKey])
+}
+
+model RecurringInvoice {
+  id            String   @id @default(cuid())
+  profileId     String
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  customerName  String
+  customerPhone String?
+  customerEmail String?
+  title         String
+  amountQepik   Int
+  nextRunAt     DateTime
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  @@index([active, nextRunAt])
+}
+
+model SessionPackage {
+  id            String   @id @default(cuid())
+  profileId     String
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  customerName  String
+  customerPhone String?
+  title         String
+  total         Int
+  used          Int      @default(0)
+  createdAt     DateTime @default(now())
+}
+
+model Offer {
+  id            String    @id @default(cuid())
+  publicId      String    @unique
+  profileId     String
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  customerName  String
+  customerPhone String?
+  title         String
+  terms         String
+  amountQepik   Int
+  status        String    @default("SENT") // SENT | ACCEPTED | DECLINED
+  signedName    String?
+  respondedAt   DateTime?
+  invoiceId     String?
+  createdAt     DateTime  @default(now())
+}
+
+model GiftCard {
+  id            String   @id @default(cuid())
+  profileId     String
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  code          String   @unique
+  buyerName     String
+  amountQepik   Int
+  usedQepik     Int      @default(0)
+  createdAt     DateTime @default(now())
+}
+
+model CustomerPortal {
+  token         String   @id
+  profileId     String
+  profile       Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  customerKey   String
+  createdAt     DateTime @default(now())
+
+  @@unique([profileId, customerKey])
 }

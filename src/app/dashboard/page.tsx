@@ -84,6 +84,14 @@ export default async function Dashboard() {
 
   // seo.ts-dəki fill() sətir keçidlərini sıxır, mesaj mətnində isə onlar lazımdır
   const message = (template: string, vars: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? "");
+  // Mükafat hesab sahibinə aiddir, ona görə komanda üzvünə kart göstərilmir
+  const inviteUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/signup?ref=${profile.username}`;
+  const [invited, rewarded] = profile.isOwner
+    ? await Promise.all([
+        db.user.count({ where: { referredById: profile.userId } }),
+        db.user.count({ where: { referredById: profile.userId, referralRewardedAt: { not: null } } }),
+      ])
+    : [0, 0];
   const priceList = services
     .map((s) => `• ${s.title}: ${s.priceType === "FIXED" && s.amountQepik != null ? formatMoney(s.amountQepik, s.currency) : t.replyNegotiable}`)
     .join("\n");
@@ -166,6 +174,17 @@ export default async function Dashboard() {
       </Card>
 
       <QuickReplies title={t.quickTitle} copy={t.quickCopy} copied={t.quickCopied} items={replies} />
+
+      {profile.isOwner && (
+        <Card title={t.inviteTitle}>
+          <p className="text-sm text-gray-600">{t.inviteText}</p>
+          <p className="mt-2 break-all text-sm font-medium">{inviteUrl}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <CopyLink url={inviteUrl} />
+            <span className="text-sm text-gray-500">{message(t.inviteStats, { total: String(invited), rewarded: String(rewarded) })}</span>
+          </div>
+        </Card>
+      )}
 
       <div>
         <div className="mb-3 flex items-center justify-between">

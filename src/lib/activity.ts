@@ -46,6 +46,7 @@ export const ACTIVITY_LABELS: Record<string, string> = {
   billing_card_failed: "Kart ödənişi alınmadı",
   billing_transfer: "Köçürmə ilə ödəniş bildirdi",
   plan_activated: "Tarif aktivləşdi",
+  referral_reward: "Dəvət mükafatı aldı",
   plan_expired: "Tarifin müddəti bitdi",
 };
 
@@ -54,7 +55,7 @@ export const ACTIVITY_GROUPS: Record<string, string[]> = {
   Profil: ["profile_update", "payment_settings", "catalog_visibility"],
   Xidmətlər: ["service_create", "service_update", "service_toggle", "service_delete"],
   "AI": ["ai_request"],
-  Abunəlik: ["billing_card", "billing_card_failed", "billing_transfer", "plan_activated", "plan_expired"],
+  Abunəlik: ["billing_card", "billing_card_failed", "billing_transfer", "plan_activated", "referral_reward", "plan_expired"],
   "Sifariş və faktura": ["order_received", "order_approve", "order_reject", "invoice_create", "invoice_paid", "invoice_claimed", "invoice_cancel", "invoice_reopen"],
 };
 

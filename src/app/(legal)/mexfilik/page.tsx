@@ -31,7 +31,7 @@ export default function Privacy() {
             ["Hesab məlumatı", "ad, soyad, brend adı, e-poçt, telefon, vətəndaşlıq, FİN/pasport nömrəsi (könüllü; ödənişli tarif üçün tələb olunur)", "satıcı qeydiyyatda verir"],
             ["Profil məzmunu", "səhifə ünvanı, peşə, şəhər, bio, şəkillər, sosial linklər, portfolio", "satıcı özü daxil edir"],
             ["Biznes məlumatı", "xidmətlər, qiymətlər, sifarişlər, fakturalar, ödəniş qeydləri, bank rekvizitləri", "satıcının fəaliyyəti"],
-            ["Müştəri məlumatı", "ad, telefon, e-poçt (könüllü), sifariş qeydi", "müştəri sifariş formasında verir"],
+            ["Müştəri məlumatı", "ad, telefon, e-poçt (könüllü), sifariş qeydi, ödəniş qəbzinin şəkli (könüllü)", "müştəri sifariş formasında verir"],
             ["Texniki məlumat", "IP ünvan, brauzer növü, cihaz tipi, fəaliyyət jurnalı qeydləri", "avtomatik toplanır"],
             ["Analitika", "anonim ziyarətçi identifikatoru, baxış və klik hadisələri, trafik mənbəyi", "cookie / lokal yaddaş"],
           ]}
@@ -70,6 +70,7 @@ export default function Privacy() {
           rows={[
             ["Ödəniş təşkilatı (Epoint / Payriff)", "abunəlik ödənişinin qəbulu", "ödəniş məbləği və kodu; kart məlumatı birbaşa onlara verilir"],
             ["AI təminatçısı", "mətn təklifləri (faktura, təsvir, xatırlatma)", "yalnız satıcının göndərdiyi mətn; hesab məlumatı ötürülmür"],
+            ["Telegram (yalnız satıcı qoşarsa)", "satıcıya bildirişlər", "bildirişin başlığı və mətni (müştəri adı daxil ola bilər)"],
             ["E-poçt provayderi", "şifrə bərpası və bildiriş məktubları", "e-poçt ünvanı və məktubun məzmunu"],
             ["Hostinq provayderi", "platformanın işləməsi", "texniki jurnal qeydləri"],
           ]}

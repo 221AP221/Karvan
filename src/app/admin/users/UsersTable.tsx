@@ -75,7 +75,7 @@ export function UsersTable({ rows }: { rows: UserRow[] }) {
     <>
       {/* Toplu əməliyyatlar: seçim olanda görünür */}
       {selected.size > 0 && (
-        <div className="sticky top-2 z-20 mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-gray-900 p-2 pl-4 text-sm text-white shadow-xl">
+        <div className="sticky top-2 z-20 mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-gray-900 p-2 pl-4 text-sm text-white">
           <span className="font-medium">{selected.size} seçildi</span>
           <span className="mx-1 h-5 w-px bg-white/20" />
           <select value={plan} onChange={(e) => setPlan(e.target.value)} className="h-9 rounded-lg bg-white/10 px-2 text-white outline-none" aria-label="Tarif">
@@ -103,14 +103,14 @@ export function UsersTable({ rows }: { rows: UserRow[] }) {
       )}
 
       {toast && (
-        <div role="status" className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium shadow-xl ${toast.ok ? "bg-emerald-600 text-white" : "bg-red-600 text-white"}`}>
+        <div role="status" className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium ${toast.ok ? "bg-emerald-600 text-white" : "bg-red-600 text-white"}`}>
           {toast.ok ? <CheckCircle2 size={16} aria-hidden /> : <Ban size={16} aria-hidden />} {toast.text}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+      <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
         <table className="w-full min-w-[900px] text-sm">
-          <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+          <thead className="bg-gray-50 text-xs text-gray-500">
             <tr>
               <th className="w-10 px-4 py-2.5">
                 <input
@@ -135,7 +135,7 @@ export function UsersTable({ rows }: { rows: UserRow[] }) {
             {rows.map((u) => {
               const busy = pending && busyRow === u.id;
               return (
-                <tr key={u.id} className={`border-t border-gray-100 ${selected.has(u.id) ? "bg-violet-50/60" : "hover:bg-gray-50"}`}>
+                <tr key={u.id} className={`border-t border-gray-100 ${selected.has(u.id) ? "bg-gray-50" : "hover:bg-gray-50"}`}>
                   <td className="px-4 py-3">
                     <input type="checkbox" checked={selected.has(u.id)} onChange={() => toggle(u.id)} aria-label={`${u.name} seç`} className="h-4 w-4 accent-gray-900" />
                   </td>
@@ -198,7 +198,7 @@ export function UsersTable({ rows }: { rows: UserRow[] }) {
       </div>
 
       {/* Bloklama səbəbi */}
-      <dialog ref={dialog} className="m-auto w-full max-w-md rounded-2xl p-0 shadow-2xl backdrop:bg-black/40">
+      <dialog ref={dialog} className="m-auto w-full max-w-md rounded-lg p-0 backdrop:bg-black/40">
         <form
           method="dialog"
           onSubmit={(e) => {
@@ -214,7 +214,7 @@ export function UsersTable({ rows }: { rows: UserRow[] }) {
           <p className="mt-1 text-sm text-gray-500">Hesab dərhal çıxış edir, səhifəsi və xidmətləri gizlənir. Sonradan bərpa etmək olar.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {REASONS.map((r) => (
-              <button key={r} type="button" onClick={() => setReason(r)} className={`rounded-full border px-3 py-1 text-xs ${reason === r ? "border-gray-900 bg-gray-900 text-white" : "border-gray-300 text-gray-700 hover:border-gray-500"}`}>
+              <button key={r} type="button" onClick={() => setReason(r)} className={`rounded-md border px-3 py-1 text-xs ${reason === r ? "border-gray-900 bg-gray-900 text-white" : "border-gray-300 text-gray-700 hover:border-gray-500"}`}>
                 {r}
               </button>
             ))}
@@ -229,10 +229,10 @@ export function UsersTable({ rows }: { rows: UserRow[] }) {
             className="mt-3 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-gray-900"
           />
           <div className="mt-4 flex justify-end gap-2">
-            <button type="button" onClick={() => dialog.current?.close()} className="rounded-full border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50">
+            <button type="button" onClick={() => dialog.current?.close()} className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50">
               Ləğv et
             </button>
-            <button disabled={reason.trim().length < 3} className="rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50">
+            <button disabled={reason.trim().length < 3} className="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50">
               Blokla
             </button>
           </div>

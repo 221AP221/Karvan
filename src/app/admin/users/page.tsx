@@ -45,11 +45,11 @@ export default async function AdminUsers({ searchParams }: { searchParams: Searc
   return (
     <div>
       <PageTitle title="İstifadəçilər" text="Sətirdəki düymələrlə tarifi qaldırın/salın, bloklayın və ya dəyişin; bir neçəsini seçib toplu əməliyyat edin">
-        <a href={hrefWith("/api/admin/export", { ...sp, type: "users" }, { page: null })} className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
+        <a href={hrefWith("/api/admin/export", { ...sp, type: "users" }, { page: null })} className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:border-gray-500">
           <Download size={15} aria-hidden /> Excel-ə ixrac
         </a>
       </PageTitle>
-      {param(sp, "deleted") === "1" && <p className="mb-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">Hesab silindi.</p>}
+      {param(sp, "deleted") === "1" && <p className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Hesab silindi.</p>}
       <FilterBar
         total={total}
         fields={[

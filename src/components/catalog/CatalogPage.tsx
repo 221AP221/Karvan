@@ -116,7 +116,7 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
       showInCatalog: true,
       user: { blockedAt: null },
       ...(city && { city: { equals: city, mode: "insensitive" } }),
-      ...(verified && { user: { blockedAt: null, subscription: { plan: { in: ["PRO", "PRO_MAX"] } } } }),
+      ...(verified && { user: { blockedAt: null, identityVerifiedAt: { not: null } } }),
     },
     ...(q && {
       OR: [
@@ -161,7 +161,7 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
       take: PAGE_SIZE,
       include: {
         profile: {
-          select: { username: true, displayName: true, profession: true, city: true, avatarUrl: true, theme: true, ratingAvg: true, ratingCount: true, user: { select: { subscription: { select: { plan: true } } } } },
+          select: { username: true, displayName: true, profession: true, city: true, avatarUrl: true, theme: true, ratingAvg: true, ratingCount: true, user: { select: { identityVerifiedAt: true, subscription: { select: { plan: true } } } } },
         },
       },
     }),
@@ -332,7 +332,7 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
                       <div className="min-w-0 flex-1">
                         <p className="flex items-center gap-1 truncate text-sm font-semibold">
                           <span className="truncate">{s.profile.displayName}</span>
-                          {limits.verified && <BadgeCheck size={15} className="shrink-0 fill-sky-500 text-white" aria-label={t.verifiedBadge} />}
+                          {s.profile.user.identityVerifiedAt && <BadgeCheck size={15} className="shrink-0 fill-sky-500 text-white" aria-label={t.verifiedBadge} />}
                         </p>
                         {s.profile.ratingAvg !== null && s.profile.ratingCount > 0 && (
                           <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-600 dark:text-gray-300">

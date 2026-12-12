@@ -3,11 +3,14 @@ import { getCurrentProfile } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { MAX_UPLOAD_BYTES, mediaUrl, sniffImageType } from "@/lib/media";
 import { PLAN_LIMITS } from "@/lib/plans";
+import { can } from "@/lib/team";
 import { LIMITS, limitByIp, tooMany } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   const profile = await getCurrentProfile();
   if (!profile) return NextResponse.json({ error: "Daxil olun" }, { status: 401 });
+
+  if (!can(profile.role, "invoices")) return NextResponse.json({ error: "İcazəniz yoxdur" }, { status: 403 });
 
   const limit = await limitByIp("media", LIMITS.media.max, LIMITS.media.windowMs);
   if (!limit.ok) return tooMany(limit, "Çox sayda şəkil yükləndi. Bir az sonra davam edin.");

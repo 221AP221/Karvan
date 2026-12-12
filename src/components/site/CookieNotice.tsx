@@ -40,9 +40,9 @@ export function CookieNotice({ text, accept, more, href }: { text: string; accep
 
   return (
     <div role="region" aria-label="Cookie bildirişi" className="fixed inset-x-0 bottom-0 z-50 px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-gray-200 bg-white/95 p-4 shadow-xl shadow-black/10 backdrop-blur sm:flex-row sm:items-center dark:border-white/10 dark:bg-[#15161a]/95">
-        <Cookie size={20} className="shrink-0 text-[var(--brand)]" aria-hidden />
-        <p className="flex-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+      <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-2xl border border-gray-200 bg-white/95 p-3 sm:p-4 shadow-xl shadow-black/10 backdrop-blur dark:border-white/10 dark:bg-[#15161a]/95">
+        <Cookie size={20} className="hidden shrink-0 text-[var(--brand)] sm:block" aria-hidden />
+        <p className="flex-1 text-xs leading-relaxed sm:text-sm text-gray-700 dark:text-gray-300">
           {text}{" "}
           <Link href={href} className="font-medium text-gray-900 underline dark:text-white">
             {more}
@@ -51,7 +51,7 @@ export function CookieNotice({ text, accept, more, href }: { text: string; accep
         <button
           type="button"
           onClick={close}
-          className="shrink-0 rounded-full bg-[var(--brand)] px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+          className="shrink-0 rounded-full bg-[var(--brand)] px-4 py-2 text-xs sm:px-5 sm:text-sm font-semibold text-white transition hover:opacity-90"
         >
           {accept}
         </button>

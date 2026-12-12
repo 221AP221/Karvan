@@ -15,7 +15,7 @@ export default async function AdminSettings() {
       <PageTitle title="Parametrlər" text="Sistem ayarları: bir dəfə yazılır, sayt hər dəfə özü işləyir" />
       <section className={`${card} max-w-2xl p-6`}>
         <div className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gray-100">
+          <span className="grid h-6 w-6 place-items-center">
             <Bot size={20} aria-hidden />
           </span>
           <div>

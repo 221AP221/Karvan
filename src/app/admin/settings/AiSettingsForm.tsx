@@ -56,8 +56,8 @@ export function AiSettingsForm({ provider: initial, model: initialModel, hasKey 
       {state?.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{state.error}</p>}
       {state?.ok && <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">Saxlanıldı. Sayt bundan sonra AI-ı özü işlədəcək, yenidən başlatmaq lazım deyil.</p>}
       <div className="flex flex-wrap items-center gap-2">
-        <button disabled={pending} className="rounded-full bg-gray-900 px-5 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60">{pending ? "Saxlanılır..." : "Saxla"}</button>
-        <button type="button" disabled={testing} onClick={() => startTest(async () => setTest(await testAi()))} className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-5 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-60">
+        <button disabled={pending} className="rounded-md bg-gray-900 px-5 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60">{pending ? "Saxlanılır..." : "Saxla"}</button>
+        <button type="button" disabled={testing} onClick={() => startTest(async () => setTest(await testAi()))} className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-5 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-60">
           {testing && <LoaderCircle size={14} className="animate-spin" aria-hidden />} AI-ı yoxla
         </button>
       </div>

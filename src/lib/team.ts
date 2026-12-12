@@ -14,12 +14,14 @@ export const ROLE_LABELS: Record<TeamRole, string> = {
   OWNER: "Sahib",
   MANAGER: "Menecer",
   STAFF: "İşçi",
+  ACCOUNTANT: "Mühasib",
 };
 
 export const ROLE_HINTS: Record<TeamRole, string> = {
   OWNER: "Hər şey: abunəlik, rekvizitlər, komanda, hesabın silinməsi",
   MANAGER: "Xidmətlər, sifarişlər, fakturalar, analitika və rəy cavabları",
   STAFF: "Yalnız sifarişlər və fakturalar",
+  ACCOUNTANT: "Yalnız hesabatlar: analitika, dövriyyə və ixrac (dəyişiklik edə bilməz)",
 };
 
 export const STATUS_LABELS: Record<MemberStatus, string> = {
@@ -34,7 +36,7 @@ export const PERMISSIONS = {
   invoices: ["OWNER", "MANAGER", "STAFF"],
   services: ["OWNER", "MANAGER"],
   profile: ["OWNER", "MANAGER"],
-  analytics: ["OWNER", "MANAGER"],
+  analytics: ["OWNER", "MANAGER", "ACCOUNTANT"],
   reviews: ["OWNER", "MANAGER"],
   ai: ["OWNER", "MANAGER"],
   notifications: ["OWNER", "MANAGER"],
@@ -51,6 +53,8 @@ export const can = (role: TeamRole, permission: Permission) =>
 
 /** Paneldəki bölmələr: üzvün rolu görə bilmədiyi bölməni gizlədirik. */
 export const NAV_PERMISSION: Record<string, Permission> = {
+  "/dashboard/customers": "invoices",
+  "/dashboard/tools": "invoices",
   "/dashboard/services": "services",
   "/dashboard/booking": "services",
   "/dashboard/analytics": "analytics",

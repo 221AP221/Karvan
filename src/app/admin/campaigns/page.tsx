@@ -47,7 +47,7 @@ export default async function Campaigns({ searchParams }: { searchParams: Search
         text="Endirim kodları yaradın: müddət, istifadə sayı və tarif məhdudiyyəti ilə. Ödəniş səhifəsində qiymət avtomatik yenidən hesablanır."
       />
 
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="mb-5 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-3">
         <Kpi icon={Ticket} label="Aktiv kod" value={String(active)} hint={`Ümumi: ${coupons.length}`} />
         <Kpi icon={Users2} label="İstifadə" value={String(redemptions)} hint="Aktivləşmiş ödənişlər" />
         <Kpi icon={TrendingDown} label="Verilmiş endirim" value={formatMoney(discountSum._sum.discountQepik ?? 0, "AZN")} />
@@ -56,7 +56,7 @@ export default async function Campaigns({ searchParams }: { searchParams: Search
       <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
         <CouponForm key={editing?.id ?? "new"} editing={editing} />
 
-        <section className="rounded-2xl border border-gray-200 bg-white">
+        <section className="rounded-lg border border-gray-200 bg-white">
           <h2 className="border-b border-gray-100 px-5 py-4 font-semibold">Kodlar</h2>
           {coupons.length ? (
             <ul className="divide-y divide-gray-100">

@@ -489,3 +489,15 @@ export async function removeMembership(id: string) {
   revalidatePath("/admin/team");
   revalidatePath("/dashboard/team");
 }
+
+export async function setIdentityVerified(userId: string, verified: boolean) {
+  const admin = await requireAdmin();
+  const user = await target(userId);
+  // Sənəd nömrəsi olmayan hesab "yoxlanıb" sayıla bilməz
+  await db.user.updateMany({
+    where: { id: userId, ...(verified && { OR: [{ finCode: { not: null } }, { passportNumber: { not: null } }] }) },
+    data: { identityVerifiedAt: verified ? new Date() : null },
+  });
+  await logAdmin(admin, verified ? "identity_verify" : "identity_unverify", "user", userId);
+  refresh(userId, user.profile?.username);
+}

@@ -1,48 +1,39 @@
 import type { LucideIcon } from "lucide-react";
-import { TrendingDown, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import type { Plan } from "@/generated/prisma/client";
 import { PLAN_NAMES } from "@/lib/plans";
 
-// Brend rəngi (bax: src/components/Logo.tsx — BRAND.pink). Admin bölməsində vurğu rəngi kimi.
-export const ACCENT = "#EC1C8C";
+export const card = "rounded-lg border border-gray-200 bg-white";
+export const th = "border-b border-gray-200 px-3 py-2 text-left text-xs font-medium text-gray-500";
+export const td = "px-3 py-2.5 align-middle";
 
-export const card = "rounded-2xl border border-gray-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]";
-export const th = "px-4 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-gray-500";
-export const td = "px-4 py-3 align-middle";
-
-export function PageTitle({ icon: Icon, title, text, children }: { icon?: LucideIcon; title: string; text?: string; children?: React.ReactNode }) {
+export function PageTitle({ title, text, children }: { icon?: LucideIcon; title: string; text?: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div className="flex items-center gap-3">
-        {Icon && (
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gray-900 text-white">
-            <Icon size={18} strokeWidth={1.9} aria-hidden />
-          </span>
-        )}
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{title}</h1>
-          {text && <p className="mt-0.5 text-sm text-gray-500">{text}</p>}
-        </div>
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
+        {text && <p className="mt-1 text-sm text-gray-500">{text}</p>}
       </div>
       {children}
     </div>
   );
 }
 
-// KPI kartları: hər kateqoriya öz rənginə bağlıdır ki, siyahı gözlə tez oxuna bilsin
-const KPI_TONE = {
-  neutral: "bg-gray-100 text-gray-700",
-  brand: "bg-pink-50 text-[#EC1C8C]",
-  money: "bg-emerald-50 text-emerald-700",
-  warn: "bg-amber-50 text-amber-700",
-  info: "bg-sky-50 text-sky-700",
-  danger: "bg-red-50 text-red-700",
-  violet: "bg-violet-50 text-violet-700",
-} as const;
+/** Səhifə bölməsi: başlıq və nazik xətt, əlavə çərçivə yoxdur. */
+export function Section({ title, action, children, id, className = "" }: { title: string; action?: React.ReactNode; children: React.ReactNode; id?: string; className?: string }) {
+  return (
+    <section id={id} className={`scroll-mt-20 border-t border-gray-200 pt-5 ${className}`}>
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-sm font-semibold text-gray-900">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
 
+/** Tək rəqəm. Rəng yalnız diqqət tələb edəndə (xəbərdarlıq, təhlükə) işlənir. */
 export function Kpi({
-  icon: Icon,
   label,
   value,
   hint,
@@ -50,27 +41,23 @@ export function Kpi({
   tone = "neutral",
   trend,
 }: {
-  icon: LucideIcon;
+  icon?: LucideIcon;
   label: string;
   value: string;
   hint?: string;
   href?: string;
-  tone?: keyof typeof KPI_TONE;
-  trend?: number; // müsbət/mənfi faiz: ox və rəng özü seçilir
+  tone?: "neutral" | "brand" | "money" | "warn" | "info" | "danger" | "violet";
+  trend?: number;
 }) {
+  const color = tone === "danger" ? "text-red-700" : tone === "warn" ? "text-amber-700" : "text-gray-900";
   const body = (
     <>
-      <span className="flex items-center gap-2.5 text-sm text-gray-500">
-        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${KPI_TONE[tone]}`}>
-          <Icon size={16} strokeWidth={1.9} aria-hidden />
-        </span>
-        {label}
-      </span>
-      <span className="mt-2.5 flex items-baseline gap-2">
-        <span className="block text-2xl font-semibold tabular-nums tracking-tight text-gray-900">{value}</span>
+      <span className="block text-sm text-gray-500">{label}</span>
+      <span className="mt-1 flex items-baseline gap-2">
+        <span className={`text-2xl font-semibold tabular-nums ${color}`}>{value}</span>
         {trend !== undefined && Number.isFinite(trend) && (
-          <span className={`inline-flex items-center gap-0.5 text-xs font-medium ${trend >= 0 ? "text-emerald-600" : "text-red-600"}`}>
-            {trend >= 0 ? <TrendingUp size={12} aria-hidden /> : <TrendingDown size={12} aria-hidden />}
+          <span className={`text-xs font-medium ${trend >= 0 ? "text-emerald-700" : "text-red-700"}`}>
+            {trend >= 0 ? "+" : "−"}
             {Math.abs(Math.round(trend))}%
           </span>
         )}
@@ -79,11 +66,11 @@ export function Kpi({
     </>
   );
   return href ? (
-    <Link href={href} className={`${card} block p-4 transition hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md`}>
+    <Link href={href} className="block border-t border-gray-200 pt-3 hover:border-gray-900">
       {body}
     </Link>
   ) : (
-    <div className={`${card} p-4`}>{body}</div>
+    <div className="border-t border-gray-200 pt-3">{body}</div>
   );
 }
 
@@ -94,12 +81,12 @@ const BADGE_TONE = {
   warning: "bg-amber-100 text-amber-900",
   danger: "bg-red-100 text-red-800",
   info: "bg-sky-100 text-sky-800",
-  violet: "bg-violet-100 text-violet-800",
+  violet: "bg-gray-100 text-gray-900",
   dark: "bg-gray-900 text-white",
 } as const;
 
 export function Badge({ tone = "neutral", children }: { tone?: keyof typeof BADGE_TONE; children: React.ReactNode }) {
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${BADGE_TONE[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded px-1.5 py-0.5 text-xs font-medium ${BADGE_TONE[tone]}`}>{children}</span>;
 }
 
 const PLAN_TONE: Record<Plan, keyof typeof BADGE_TONE> = { FREE: "neutral", PRO: "violet", PRO_MAX: "warning" };
@@ -162,6 +149,8 @@ export const ACTION_LABELS: Record<string, string> = {
   service_unblock: "Xidmət bərpa edildi",
   logout_sessions: "Sessiyalar bağlandı",
   user_edit: "Məlumatlar dəyişdi",
+  identity_verify: "Şəxsiyyət təsdiqləndi",
+  identity_unverify: "Şəxsiyyət təsdiqi götürüldü",
   health_check_failed: "Sağlamlıq yoxlaması uğursuz oldu",
   password_set: "Şifrə dəyişdirildi",
   role_change: "Rol dəyişdi",

@@ -32,7 +32,7 @@ function suggestUsername(text: string) {
     .slice(0, 30);
 }
 
-export function SignupForm({ t, password: pw, plan }: { t: Dict["auth"]["signup"]; password: Dict["auth"]["password"]; plan?: string }) {
+export function SignupForm({ t, password: pw, plan, referrer }: { t: Dict["auth"]["signup"]; password: Dict["auth"]["password"]; plan?: string; referrer?: string }) {
   const { state, pending, onSubmit } = useAuthForm(signup);
   const form = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState<1 | 2>(1);
@@ -124,6 +124,7 @@ export function SignupForm({ t, password: pw, plan }: { t: Dict["auth"]["signup"
 
       <form ref={form} onSubmit={submit} noValidate className="mt-6">
         {plan && <input type="hidden" name="plan" value={plan} />}
+        {referrer && <input type="hidden" name="ref" value={referrer} />}
         {/* 1-ci addım */}
         <div className={step === 1 ? "flex flex-col gap-4" : "hidden"}>
           <div className="grid gap-4 sm:grid-cols-2">

@@ -1,5 +1,7 @@
 import { runInactivityCleanup } from "@/lib/inactivity";
 import { runOverdueCheck } from "@/lib/overdue";
+import { runRecurring } from "@/lib/recurring";
+import { runReminders } from "@/lib/reminders";
 import { runRetentionCleanup } from "@/lib/retention";
 import { safeEqual } from "@/lib/safe-equal";
 
@@ -27,8 +29,10 @@ async function handle(request: Request) {
   const retention = dryRun ? null : await runRetentionCleanup();
   // FR-BLD-04/FR-FAK-15: son tarixi keçmiş fakturaları OVERDUE edir — dryRun-da işə düşmür.
   const overdue = dryRun ? null : await runOverdueCheck();
+  const recurring = dryRun ? null : await runRecurring();
+  const reminders = dryRun ? null : await runReminders();
   return Response.json(
-    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length, retention, overdue },
+    { dryRun, checked: result.checked, warned: result.warned.length, deleted: result.deleted.length, retention, overdue, recurring, reminders },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

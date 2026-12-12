@@ -5,8 +5,8 @@ import { useActionState, useState } from "react";
 import { ActionForm } from "@/components/ActionForm";
 import { inputClass } from "@/components/ui";
 
-const danger = "inline-flex items-center justify-center rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-60";
-const dark = "inline-flex items-center justify-center rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60";
+const danger = "inline-flex items-center justify-center rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-60";
+const dark = "inline-flex items-center justify-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60";
 import { blockUser, deleteUser, setPlan, setUserPassword, updateUser } from "../../actions";
 import { SelectInput } from "@/components/Select";
 
@@ -87,7 +87,7 @@ export function PasswordAdminForm({ userId }: { userId: string }) {
       <input name="password" type="text" minLength={8} autoComplete="off" placeholder="Yeni şifrə (ən azı 8 simvol)" className={inputClass} aria-label="Yeni şifrə" />
       <div className="flex flex-wrap gap-2">
         <button disabled={pending} className={dark}>Şifrəni təyin et</button>
-        <button disabled={pending} name="generate" value="1" formNoValidate className="inline-flex items-center justify-center rounded-full border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50">
+        <button disabled={pending} name="generate" value="1" formNoValidate className="inline-flex items-center justify-center rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50">
           Müvəqqəti şifrə yarat
         </button>
       </div>

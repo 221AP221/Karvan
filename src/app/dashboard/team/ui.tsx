@@ -37,6 +37,7 @@ export function InviteForm() {
             options={[
               { value: "MANAGER", label: "Menecer" },
               { value: "STAFF", label: "İşçi" },
+              { value: "ACCOUNTANT", label: "Mühasib" },
             ]}
           />
         </label>
@@ -139,6 +140,7 @@ export function MemberRow({
               options={[
                 { value: "MANAGER", label: roleLabels.MANAGER },
                 { value: "STAFF", label: roleLabels.STAFF },
+                { value: "ACCOUNTANT", label: roleLabels.ACCOUNTANT },
               ]}
             />
           </ActionForm>

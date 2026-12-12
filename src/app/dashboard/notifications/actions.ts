@@ -1,6 +1,13 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { sendTelegram, telegramLink, telegramReady } from "@/lib/telegram";
+import { sendEmail } from "@/lib/notify";
+import { channelReady } from "@/lib/notifications";
+import { sendPush } from "@/lib/push";
+import { limitByIp } from "@/lib/rate-limit";
 import type { NotificationChannel, NotificationEvent, NotifyMode } from "@/generated/prisma/client";
 import { logActivity } from "@/lib/activity";
 import { requirePermission, requireProfile } from "@/lib/auth";
@@ -9,7 +16,7 @@ import type { FormState } from "@/lib/forms";
 import { deliver } from "@/lib/notifications";
 import { normalizePhone } from "@/lib/phone";
 
-const CHANNELS: NotificationChannel[] = ["EMAIL", "SMS", "PUSH"];
+const CHANNELS: NotificationChannel[] = ["EMAIL", "SMS", "PUSH", "TELEGRAM"];
 const EVENTS: NotificationEvent[] = ["ORDER_NEW", "PAYMENT_CLAIMED", "PAYMENT_CONFIRMED", "REVIEW_NEW"];
 
 export async function saveNotifySettings(_: FormState, form: FormData): Promise<FormState> {
@@ -84,4 +91,35 @@ export async function dismissNotification(_: FormState, form: FormData): Promise
   await db.notification.deleteMany({ where: { id, profileId: profile.id } });
   revalidatePath("/dashboard/notifications");
   return { ok: true };
+}
+
+export async function setAutoRemind(enabled: boolean) {
+  const profile = await requirePermission("notifications");
+  await db.profile.update({ where: { id: profile.id }, data: { autoRemind: enabled } });
+  revalidatePath("/dashboard/notifications");
+}
+
+export async function connectTelegram() {
+  const profile = await requirePermission("notifications");
+  if (!telegramReady()) return;
+  const code = randomBytes(18).toString("base64url");
+  await db.profile.update({ where: { id: profile.id }, data: { telegramLinkCode: code } });
+  redirect(telegramLink(code));
+}
+
+export async function disconnectTelegram() {
+  const profile = await requirePermission("notifications");
+  await db.profile.update({ where: { id: profile.id }, data: { telegramChatId: null, telegramLinkCode: null } });
+  revalidatePath("/dashboard/notifications");
+}
+
+/** Seçilmiş kanala satıcının öz ünvanına sınaq bildirişi (FR-BLD-10). */
+export async function sendChannelTest(channel: "EMAIL" | "PUSH" | "TELEGRAM"): Promise<{ ok: boolean }> {
+  const profile = await requirePermission("notifications");
+  if (!channelReady(channel) || !(await limitByIp("notify-test", 5, 10 * 60_000)).ok) return { ok: false };
+  const text = "Karvan: bu, sınaq bildirişidir.";
+  if (channel === "PUSH") return { ok: await sendPush(profile.id, { title: "Karvan", body: text, linkPath: "/dashboard/notifications" }) };
+  if (channel === "TELEGRAM") return { ok: profile.telegramChatId ? await sendTelegram(profile.telegramChatId, text) : false };
+  const to = profile.notifyEmail ?? profile.user.email;
+  return { ok: to ? await sendEmail({ to, subject: "Karvan: sınaq", text }) : false };
 }

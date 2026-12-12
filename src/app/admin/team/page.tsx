@@ -68,7 +68,7 @@ export default async function AdminTeam({ searchParams }: { searchParams: Promis
     <div>
       <PageTitle icon={UsersRound} title="Komanda üzvləri" text="Pro Max tarifində sahibin yanına əlavə olunan üzvlər" />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         <Kpi icon={UsersRound} label="Komandalı satıcı" value={String(sellersWithTeam.length)} hint={`${proMaxCount} Pro Max abunəçidən`} tone="violet" />
         <Kpi icon={UserPlus} label="Aktiv üzv" value={String(active)} tone="money" />
         <Kpi icon={UsersRound} label="Dondurulmuş üzv" value={String(suspended)} hint="Tarif Pro Max-dan düşəndə avtomatik" tone="neutral" />

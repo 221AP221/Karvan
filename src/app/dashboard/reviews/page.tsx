@@ -103,6 +103,12 @@ export default async function ReviewsPage() {
                 )}
                 {review.comment && <p className="mt-2 whitespace-pre-line text-gray-700">{review.comment}</p>}
 
+                {!review.hidden && (
+                  <a href={`/api/review-card/${review.id}`} target="_blank" className="mt-2 inline-block text-sm text-[var(--brand)] hover:underline">
+                    Story üçün şəkil ↗
+                  </a>
+                )}
+
                 <ReplyForm id={review.id} reply={review.reply} t={t} />
               </li>
             ))}

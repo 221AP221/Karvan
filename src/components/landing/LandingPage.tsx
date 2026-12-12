@@ -174,6 +174,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
 
             <div className="px-8 sm:px-0 lg:self-start lg:pt-2">
               <HeroPhone t={t.hero.phone} />
+            <p className="mt-2 text-center text-xs text-gray-500 dark:text-pink-100/60">{t.hero.sample}</p>
             </div>
           </div>
         </section>
@@ -188,6 +189,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         {/* Bir mesajdan — bir günə */}
         <section className="mx-auto max-w-6xl px-4 py-28">
           <OrderStory t={t.orderStory} />
+        <p className="pb-4 text-center text-xs text-gray-500 dark:text-pink-100/60">{t.orderStory.sample}</p>
         </section>
 
         {/* AI */}

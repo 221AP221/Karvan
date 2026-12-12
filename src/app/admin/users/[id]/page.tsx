@@ -10,9 +10,9 @@ import { STATUS_LABEL, STATUS_STYLE } from "@/lib/invoice-status";
 import { formatMoney } from "@/lib/money";
 import { formatPhone } from "@/lib/phone";
 import { categoryLabel } from "@/lib/services";
-import { impersonate, setRole, setServiceBlocked, unblockUser } from "../../actions";
+import { impersonate, setRole, setIdentityVerified, setServiceBlocked, unblockUser } from "../../actions";
 import { ROLE_LABELS, STATUS_LABELS as MEMBER_STATUS_LABELS } from "@/lib/team";
-import { ACTION_LABELS, Badge, PageTitle, PlanBadge, StatusBadge, card, date, dateTime, td, th } from "../../ui";
+import { ACTION_LABELS, Badge, PageTitle, PlanBadge, StatusBadge, date, dateTime, td, th } from "../../ui";
 import { BlockForm, DeleteForm, EditForm, PasswordAdminForm, PlanForm } from "./forms";
 import { QuickActions } from "./QuickActions";
 
@@ -88,28 +88,39 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
       </PageTitle>
 
       {user.blockedAt && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           <span>
             <strong>{dateTime(user.blockedAt)}</strong> bloklanıb. Səbəb: {user.blockReason ?? "—"}
           </span>
           <form action={unblockUser.bind(null, user.id)}>
-            <button className="rounded-full bg-white px-4 py-2 font-medium text-red-800 ring-1 ring-red-200 hover:bg-red-100">Bloku götür</button>
+            <button className="rounded-md bg-white px-4 py-2 font-medium text-red-800 ring-1 ring-red-200 hover:bg-red-100">Bloku götür</button>
           </form>
         </div>
       )}
 
       <QuickActions userId={user.id} plan={user.subscription?.plan ?? "FREE"} blocked={Boolean(user.blockedAt)} protectedUser={isAdmin || isSelf} sessions={user._count.sessions} />
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_360px] [&>*]:min-w-0">
-        <div className="flex flex-col gap-4">
-          <section className={`${card} p-5`}>
-            <h2 className="mb-2 font-semibold">Məlumat</h2>
+      <div className="flex max-w-3xl flex-col gap-8">
+          <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+            <h2 className="mb-2 text-sm font-semibold">Məlumat</h2>
             <dl>
               <Row label="Ad, soyad">{[user.firstName, user.lastName].filter(Boolean).join(" ") || "—"}</Row>
               <Row label="Telefon">{user.phone ? formatPhone(user.phone) : "—"}</Row>
               <Row label="Vətəndaşlıq">{user.citizenship === "AZ" ? "Azərbaycan" : user.citizenship === "FOREIGN" ? "Xarici" : "—"}</Row>
               <Row label={user.citizenship === "FOREIGN" ? "Pasport" : "FİN kod"}>
                 <span className="tabular-nums">{maskDocument(user.finCode ?? user.passportNumber)}</span>
+              </Row>
+              <Row label="Şəxsiyyət">
+                {user.finCode || user.passportNumber ? (
+                  <form action={setIdentityVerified.bind(null, user.id, !user.identityVerifiedAt)} className="inline-flex items-center gap-2">
+                    <span>{user.identityVerifiedAt ? "Yoxlanıb" : "Yoxlanmayıb"}</span>
+                    <button className="rounded-md border border-gray-300 px-3 py-0.5 text-xs font-medium hover:border-gray-500">
+                      {user.identityVerifiedAt ? "Təsdiqi götür" : "Təsdiqlə"}
+                    </button>
+                  </form>
+                ) : (
+                  "Sənəd nömrəsi yoxdur"
+                )}
               </Row>
               <Row label="Səhifə">{p ? `@${p.username} · ${p.displayName}` : "Profil yoxdur"}</Row>
               <Row label="Kataloqda">{p ? (p.showInCatalog ? "Görünür" : "Gizlədib") : "—"}</Row>
@@ -118,8 +129,8 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
             </dl>
           </section>
 
-          <section id="duzelis" className={`${card} scroll-mt-6 p-5`}>
-            <h2 className="mb-3 font-semibold">Məlumatları dəyiş</h2>
+          <section id="duzelis" className="scroll-mt-20 border-t border-gray-200 pt-5">
+            <h2 className="mb-2 text-sm font-semibold">Məlumatları dəyiş</h2>
             <EditForm
               userId={user.id}
               hasProfile={Boolean(p)}
@@ -137,8 +148,8 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
           </section>
 
           {p && (
-            <section className={`${card} p-5`}>
-              <h2 className="mb-2 font-semibold">Statistika</h2>
+            <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+              <h2 className="mb-2 text-sm font-semibold">Statistika</h2>
               <dl>
                 <Row label="Sifarişlər">{p._count.orders}</Row>
                 <Row label="Fakturalar">{p._count.invoices}</Row>
@@ -149,10 +160,10 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
           )}
 
           {p && (
-            <section className={card}>
-              <h2 className="px-5 pt-5 font-semibold">Xidmətlər ({p.services.length})</h2>
+            <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+              <h2 className="mb-2 text-sm font-semibold">Xidmətlər ({p.services.length})</h2>
               <div className="overflow-x-auto">
-                <table className="mt-3 w-full min-w-[520px] text-sm">
+                <table className="w-full min-w-[520px] text-sm">
                   <tbody>
                     {p.services.map((s) => (
                       <tr key={s.id} className="border-t border-gray-100">
@@ -180,15 +191,15 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
                   </tbody>
                 </table>
               </div>
-              {!p.services.length && <p className="p-5 text-sm text-gray-500">Xidmət yoxdur.</p>}
+              {!p.services.length && <p className="text-sm text-gray-500">Xidmət yoxdur.</p>}
             </section>
           )}
 
           {p && (
-            <section className={card}>
-              <h2 className="px-5 pt-5 font-semibold">Son fakturalar</h2>
+            <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+              <h2 className="mb-2 text-sm font-semibold">Son fakturalar</h2>
               <div className="overflow-x-auto">
-                <table className="mt-3 w-full min-w-[520px] text-sm">
+                <table className="w-full min-w-[520px] text-sm">
                   <thead>
                     <tr className="border-t border-gray-100">
                       <th className={th}>Nömrə</th>
@@ -213,19 +224,19 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
                   </tbody>
                 </table>
               </div>
-              {!p.invoices.length && <p className="p-5 text-sm text-gray-500">Faktura yoxdur.</p>}
+              {!p.invoices.length && <p className="text-sm text-gray-500">Faktura yoxdur.</p>}
             </section>
           )}
 
           {p && members.length > 0 && (
-            <section className={card}>
-              <div className="flex items-center justify-between px-5 pt-5">
+            <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+              <div className="mb-2 flex items-center justify-between">
                 <h2 className="font-semibold">Komanda ({members.length})</h2>
                 <Link href={`/admin/team?q=${encodeURIComponent(p.username)}`} className="text-sm text-gray-500 hover:text-gray-900">
                   Komanda bölməsində →
                 </Link>
               </div>
-              <table className="mt-3 w-full text-sm">
+              <table className="w-full text-sm">
                 <thead>
                   <tr className="border-t border-gray-100">
                     <th className={th}>Üzv</th>
@@ -253,8 +264,8 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
             </section>
           )}
 
-          <section id="fealiyyet" className={`${card} scroll-mt-6`}>
-            <div className="flex items-center justify-between px-5 pt-5">
+          <section id="fealiyyet" className="scroll-mt-20 border-t border-gray-200 pt-5">
+            <div className="mb-2 flex items-center justify-between">
               <h2 className="font-semibold">Fəaliyyət və jurnal</h2>
               <Link href={`/admin/logs?tab=activity&user=${user.id}`} className="text-sm text-gray-500 hover:text-gray-900">
                 Hamısı →
@@ -263,12 +274,12 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
             {timeline.length ? (
               <ol className="mt-3">
                 {timeline.map((e) => (
-                  <li key={e.id} className="flex gap-3 border-t border-gray-100 px-5 py-2.5 text-sm">
-                    <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${e.admin ? "bg-gray-900" : e.warn ? "bg-red-500" : "bg-violet-500"}`} aria-hidden />
+                  <li key={e.id} className="flex gap-3 border-b border-gray-100 py-2 text-sm">
+                    <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${e.admin ? "bg-gray-900" : e.warn ? "bg-red-500" : "bg-gray-300"}`} aria-hidden />
                     <div className="min-w-0 flex-1">
                       <p>
                         <span className="font-medium">{e.label}</span>
-                        {e.admin && <span className="ml-1.5 rounded bg-gray-900 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">admin</span>}
+                        {e.admin && <span className="ml-1.5 text-xs font-medium text-gray-500">admin</span>}
                         {e.details && <span className="text-gray-600"> · {e.details}</span>}
                       </p>
                       <p className="text-xs text-gray-400">
@@ -280,33 +291,30 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
                 ))}
               </ol>
             ) : (
-              <p className="p-5 text-sm text-gray-500">Hələ qeyd yoxdur.</p>
+              <p className="text-sm text-gray-500">Hələ qeyd yoxdur.</p>
             )}
           </section>
-        </div>
-
-        <div className="flex flex-col gap-4">
-          <section className={`${card} p-5`}>
-            <h2 className="mb-1 font-semibold">Tarifi seç</h2>
+          <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+            <h2 className="mb-2 text-sm font-semibold">Tarifi seç</h2>
             <p className="mb-3 text-xs text-gray-500">İstənilən tarifə birbaşa keçirmək üçün</p>
             <PlanForm userId={user.id} plan={user.subscription?.plan ?? "FREE"} />
           </section>
 
           {(!isAdmin || admin.role === "SUPER_ADMIN") && !isSelf && (
-            <section className={`${card} p-5`}>
-              <h2 className="mb-3 font-semibold">Şifrə</h2>
+            <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+              <h2 className="mb-2 text-sm font-semibold">Şifrə</h2>
               <PasswordAdminForm userId={user.id} />
             </section>
           )}
 
           {admin.role === "SUPER_ADMIN" && !isSelf && (
-            <section className={`${card} border-gray-900/20 p-5`}>
-              <h2 className="mb-1 font-semibold">Super admin</h2>
+            <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+              <h2 className="mb-2 text-sm font-semibold">Super admin</h2>
               <p className="mb-3 text-xs text-gray-500">Rol dəyişəndə istifadəçi bütün cihazlardan çıxarılır.</p>
               <div className="flex flex-wrap gap-2">
                 {(["USER", "ADMIN", "SUPER_ADMIN"] as const).map((r) => (
                   <form key={r} action={setRole.bind(null, user.id, r)}>
-                    <button disabled={user.role === r} className={`rounded-full px-3 py-1.5 text-xs font-medium ${user.role === r ? "bg-gray-900 text-white" : "border border-gray-300 hover:border-gray-600"}`}>
+                    <button disabled={user.role === r} className={`rounded-md px-3 py-1.5 text-xs font-medium ${user.role === r ? "bg-gray-900 text-white" : "border border-gray-300 hover:border-gray-600"}`}>
                       {r === "USER" ? "İstifadəçi" : r === "ADMIN" ? "Admin" : "Super admin"}
                     </button>
                   </form>
@@ -314,7 +322,7 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
               </div>
               {p && !isAdmin && !user.blockedAt && (
                 <form action={impersonate.bind(null, user.id)} className="mt-4 border-t border-gray-100 pt-4">
-                  <button className="w-full rounded-full bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-700">İstifadəçi kimi daxil ol</button>
+                  <button className="w-full rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700">İstifadəçi kimi daxil ol</button>
                   <p className="mt-2 text-xs text-gray-500">Onun panelini onun gözü ilə görürsünüz (dəstək üçün). 2 saat etibarlıdır, jurnala yazılır.</p>
                 </form>
               )}
@@ -324,19 +332,18 @@ export default async function AdminUser({ params }: { params: Promise<{ id: stri
           {!isAdmin && !isSelf && (
             <>
               {!user.blockedAt && (
-                <section id="bloklama" className={`${card} scroll-mt-6 p-5`}>
-                  <h2 className="mb-3 font-semibold">Bloklama</h2>
+                <section id="bloklama" className="scroll-mt-20 border-t border-gray-200 pt-5">
+                  <h2 className="mb-2 text-sm font-semibold">Bloklama</h2>
                   <BlockForm userId={user.id} />
                 </section>
               )}
-              <section className={`${card} border-red-200 p-5`}>
-                <h2 className="mb-3 font-semibold text-red-700">Hesabı sil</h2>
+              <section className="scroll-mt-20 border-t border-gray-200 pt-5">
+                <h2 className="mb-2 text-sm font-semibold text-red-700">Hesabı sil</h2>
                 <DeleteForm userId={user.id} email={user.email ?? ""} />
               </section>
             </>
           )}
 
-        </div>
       </div>
     </div>
   );

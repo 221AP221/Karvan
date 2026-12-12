@@ -100,7 +100,7 @@ export default async function TeamPage() {
           <Crown size={17} className="text-[var(--brand)]" aria-hidden /> Rollar nə edə bilir
         </h2>
         <ul className="mt-3 flex flex-col gap-2.5 text-sm">
-          {(["OWNER", "MANAGER", "STAFF"] as const).map((role) => (
+          {(["OWNER", "MANAGER", "STAFF", "ACCOUNTANT"] as const).map((role) => (
             <li key={role} className="flex flex-wrap gap-x-2 gap-y-0.5">
               <span className="font-medium text-gray-900">{ROLE_LABELS[role]}:</span>
               <span className="text-gray-600">{ROLE_HINTS[role]}</span>

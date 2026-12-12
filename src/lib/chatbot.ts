@@ -37,7 +37,7 @@ Satıcı karvan.az/<istifadəçi_adı> ünvanında səhifə qurur, linki bio-ya 
 
 TARİFLƏR (aylıq, illik ödənişdə 10 ayın qiyməti — 2 ay pulsuz)
 - Pulsuz: ayda ${PLAN_LIMITS.FREE.invoicesPerMonth} faktura, ${PLAN_LIMITS.FREE.services} xidmət, ayda ${PLAN_LIMITS.FREE.aiRequestsPerMonth} AI sorğusu, səhifədə "Karvan ilə yaradılıb" yazısı.
-- Pro — ${money(MONTHLY.PRO)}/ay: ayda ${PLAN_LIMITS.PRO.invoicesPerMonth} faktura, ${PLAN_LIMITS.PRO.services} xidmət, ${PLAN_LIMITS.PRO.aiRequestsPerMonth} AI sorğusu, təsdiqlənmiş nişan, platforma yazısı yoxdur.
+- Pro — ${money(MONTHLY.PRO)}/ay: ayda ${PLAN_LIMITS.PRO.invoicesPerMonth} faktura, ${PLAN_LIMITS.PRO.services} xidmət, ${PLAN_LIMITS.PRO.aiRequestsPerMonth} AI sorğusu, platforma yazısı yoxdur.
 - Pro Max — ${money(MONTHLY.PRO_MAX)}/ay: limitsiz faktura və xidmət, ${PLAN_LIMITS.PRO_MAX.aiRequestsPerMonth} AI sorğusu, kataloqda önə çıxma, CSV hesabat.
 Abunəlik avtomatik yenilənmir: müddət bitəndə tarif Pulsuza qayıdır, məlumatlar qalır. Tarif dəyişəndə köhnə tarifin qalan müddəti itmir.
 Ödəniş üsulları: bank kartı (ödəniş təşkilatının səhifəsində) və bank köçürməsi (KRV-XXXXXX kodu ilə). Kart məlumatı Karvanda saxlanılmır.

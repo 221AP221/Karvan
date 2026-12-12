@@ -104,6 +104,7 @@ export function InvoiceEditor({ services }: { services: PickableService[] }) {
               <span className="mb-1 block text-sm font-medium text-gray-700">Son ödəniş tarixi</span>
               <DateField name="dueDate" ariaLabel="Son ödəniş tarixi" value={customer.dueDate} onChange={(v) => setCustomerField("dueDate", v)} />
             </label>
+            <Field label="E-poçt (xatırlatma üçün, istəyə görə)" name="customerEmail" type="email" />
             <Field label="Qeyd" name="note" value={customer.note} onChange={(e) => setCustomerField("note", e.target.value)} />
           </div>
         </Card>

@@ -3,6 +3,7 @@
 import { normalizePhone } from "@/lib/phone";
 import { logActivity } from "@/lib/activity";
 import { revalidatePath } from "next/cache";
+import { SERVICE_TEMPLATES } from "@/lib/service-templates";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requirePermission, requireProfile } from "@/lib/auth";
@@ -176,6 +177,18 @@ export async function saveService(_: FormState, form: FormData): Promise<FormSta
   redirect("/dashboard/services");
 }
 
+/** Peşə şablonundan gizli xidmət yaradır və redaktəyə aparır. */
+export async function createFromTemplate(key: string) {
+  const profile = await requirePermission("services");
+  const template = SERVICE_TEMPLATES.find((t) => t.key === key);
+  if (!template) return;
+  const count = await db.service.count({ where: { profileId: profile.id } });
+  if (count >= PLAN_LIMITS[profile.user.subscription?.plan ?? "FREE"].services) redirect("/dashboard/billing");
+  const service = await db.service.create({ data: { ...template.data, profileId: profile.id, position: count, isActive: false } });
+  await logActivity({ userId: profile.userId, email: profile.user.email, profileId: profile.id, actor: profile.actor, action: "service_create", details: template.data.title });
+  redirect(`/dashboard/services/${service.id}`);
+}
+
 export async function toggleService(id: string) {
   const profile = await requirePermission("services");
   const service = await db.service.findFirst({ where: { id, profileId: profile.id } });
@@ -260,6 +273,10 @@ const InvoiceInput = z.object({
     .string()
     .transform((v) => (v.trim() ? normalizePhone(v) : ""))
     .refine((v) => v !== null, "Telefon nömrəsi düzgün deyil")
+    .transform((v) => v || null),
+  customerEmail: z
+    .union([z.literal(""), z.email("E-poçt düzgün deyil")])
+    .optional()
     .transform((v) => v || null),
   dueDate: z
     .string()

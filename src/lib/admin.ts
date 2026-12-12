@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 
@@ -6,8 +6,8 @@ import { db } from "@/lib/db";
 // Hər səhifə və hər server action bunu ayrıca çağırır.
 export async function requireAdmin() {
   const user = await getCurrentUser();
-  if (!user) redirect("/login");
-  if (!isAdminRole(user.role)) notFound();
+  // Anonimə də 404: panelin mövcudluğu açıqlanmır
+  if (!user || !isAdminRole(user.role)) notFound();
   return user;
 }
 

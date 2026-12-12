@@ -46,7 +46,7 @@ export default async function AdminAiUsage() {
     <div>
       <PageTitle icon={Sparkles} title="AI istifadəsi" text="Satıcıların faktura, təsvir, tema və analitika köməkçisindən istifadəsi" />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         <Kpi
           icon={config ? CheckCircle2 : AlertTriangle}
           label="Təminatçı"
@@ -61,13 +61,13 @@ export default async function AdminAiUsage() {
       </div>
 
       {byTask.length > 0 && (
-        <section className={`${card} mt-4 p-5`}>
+        <section className="border-t border-gray-200 pt-5 mt-4">
           <h2 className="mb-3 font-semibold">Əməliyyat növü üzrə (bu ay)</h2>
           <div className="flex flex-wrap gap-2">
             {byTask
               .sort((a, b) => b._count - a._count)
               .map((t) => (
-                <span key={t.details} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1 text-xs">
+                <span key={t.details} className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 px-3 py-1 text-xs">
                   <span className="font-medium">{TASK_LABELS[t.details ?? ""] ?? t.details ?? "naməlum"}</span>
                   <span className="tabular-nums text-gray-500">{t._count}</span>
                 </span>

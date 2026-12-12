@@ -41,6 +41,7 @@ export const az = {
   },
 
   hero: {
+    sample: "Nümunə: adlar, rəqəmlər və rəylər uydurmadır",
     lead: ["Profil", "linkiniz"],
     words: ["satış edir", "faktura yazır", "ödənişi izləyir"],
     text: "Sosial şəbəkə bio-nuza bir link qoyun. Müştəri qiyməti görür, bir kliklə sifariş verir, faktura özü gedir, ödəniş paneldə görünür.",
@@ -152,6 +153,7 @@ export const az = {
   },
 
   orderStory: {
+    sample: "Nümunə: adlar, rəqəmlər və rəylər uydurmadır",
     eyebrow: "Necə baş verir",
     title: "Bir mesajdan — bir sifarişə",
     text: "Bir sifarişin neçə dəqiqəyə bitdiyinə baxın — sonra bunu gün ərzində neçə dəfə təkrarlandığına.",
@@ -252,7 +254,7 @@ export const az = {
       },
       {
         title: "Ödəniş izləmə",
-        text: "Qazanılan, gözlənilən və gecikən məbləğlər. Gecikənə nəzakətli xatırlatma.",
+        text: "Qazanılan, gözlənilən və gecikən məbləğlər. Gecikənə hazır xatırlatma mətni, bir kliklə göndərin.",
       },
     ],
   },
@@ -316,7 +318,6 @@ export const az = {
         cta: "Pro ilə başla",
         features: [
           "Pulsuzdakı hər şey",
-          "Təsdiqlənmiş hesab nişanı",
           "Ayda 300 faktura",
           "30 xidmət",
           "Karvan yazısı olmadan",
@@ -400,6 +401,8 @@ export const az = {
   // Satıcı paneli (dashboard)
   panel: {
     nav: {
+      tools: "Alətlər",
+      customers: "Müştərilər",
       dashboard: "Panel",
       orders: "Sifarişlər",
       invoices: "Fakturalar",
@@ -444,6 +447,9 @@ export const az = {
       replyCityLabel: "Ünvan",
       replyCity: "Salam! Xidmət göstərdiyim şəhər: {city}. Ətraflı: {url}",
       qrCard: "Vizit kartı (PDF)",
+      inviteTitle: "Dəvət et, qazan",
+      inviteText: "Dəvət etdiyiniz satıcı ilk ödənişli abunəsini alanda hər ikinizə 1 ay Pro verilir.",
+      inviteStats: "Dəvət olunan: {total} · mükafat: {rewarded}",
       newInvoice: "+ Yeni faktura",
       stepAvatar: "Şəkil və ya loqo yükləyin",
       stepSocial: "Sosial hesablarınızı əlavə edin",
@@ -667,6 +673,7 @@ export const az = {
       pushDenied: "Brauzer icazə vermədi",
       chEMAIL: "E-poçt",
       chSMS: "SMS",
+      chTELEGRAM: "Telegram",
       chPUSH: "Push bildiriş",
       evORDER_NEW: "Yeni sifariş",
       evPAYMENT_CLAIMED: "Müştəri “Ödədim” bildirdi",
@@ -680,11 +687,15 @@ export const az = {
   },
 
   seller: {
+    privacyNote: "Məlumatınız yalnız bu satıcıya göndərilir.",
+    privacyLink: "Məxfilik siyasəti",
     services: "Xidmətlər",
     portfolio: "Gördüyüm işlər",
     about: "Haqqımda",
     negotiable: "Razılaşma ilə",
-    verified: "Təsdiqlənmiş hesab",
+    verified: "Pro hesab",
+    identityVerified: "Şəxsiyyəti yoxlanıb",
+    paidOrders: "{n} ödənilmiş sifariş",
     call: "Zəng et",
     nav: "Naviqasiya",
     catalog: "Xidmətlər",
@@ -795,7 +806,7 @@ export const az = {
     currency: "Valyuta",
     min: "Min",
     max: "Maks",
-    verified: "Yalnız təsdiqlənmiş",
+    verified: "Şəxsiyyəti yoxlanıb",
     sort: "Sıralama",
     sorts: {
       recommended: "Tövsiyə olunan",
@@ -810,7 +821,7 @@ export const az = {
     empty: "Bu filtrlərə uyğun xidmət tapılmadı.",
     emptyHint: "Filtrləri azaldın və ya başqa söz yazın.",
     featured: "Seçilmiş",
-    verifiedBadge: "Təsdiqlənmiş hesab",
+    verifiedBadge: "Şəxsiyyəti yoxlanıb",
     order: "Sifariş et",
     view: "Səhifəyə keç",
     prev: "Əvvəlki",
@@ -977,6 +988,7 @@ export const az = {
     iPaidYes: "Bəli, bildir",
     iPaidCancel: "Ləğv et",
     claimError: "Göndərmək alınmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.",
+    receiptLabel: "Qəbz şəkli (istəyə görə)",
     downloadPdf: "PDF yüklə",
     disclaimer: "Ödəniş sorğusudur, rəsmi vergi sənədi deyil.",
     rateService: "Xidməti qiymətləndirin",

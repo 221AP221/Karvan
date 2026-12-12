@@ -21,6 +21,10 @@ export async function POST(request: Request) {
     update: { profileId: profile.id, p256dh: body.keys.p256dh, auth: body.keys.auth },
   });
 
+  // Profil başına ən çox 10 cihaz: köhnələri silinir
+  const extra = await db.pushSubscription.findMany({ where: { profileId: profile.id }, orderBy: { createdAt: "desc" }, skip: 10, select: { id: true } });
+  if (extra.length) await db.pushSubscription.deleteMany({ where: { id: { in: extra.map((e) => e.id) } } });
+
   return Response.json({ ok: true });
 }
 

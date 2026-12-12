@@ -188,6 +188,10 @@ export default async function ProfilePage({ params }: Props) {
   const socials = profile.socialLinks.filter((l) => l.platform !== "CUSTOM");
   const links = profile.socialLinks.filter((l) => l.platform === "CUSTOM");
   const limits = PLAN_LIMITS[profile.user.subscription?.plan ?? "FREE"];
+  const [owner, paidOrders] = await Promise.all([
+    db.user.findUnique({ where: { id: profile.userId }, select: { identityVerifiedAt: true } }),
+    db.invoice.count({ where: { profileId: profile.id, status: "PAID", orderId: { not: null } } }),
+  ]);
   const branding = limits.branding;
 
   const sections = [
@@ -234,12 +238,13 @@ export default async function ProfilePage({ params }: Props) {
             )}
             <h1 className="mt-4 inline-flex items-center gap-1.5 text-2xl font-bold transition-all duration-300 lg:group-data-[compact=true]/profile:mt-2 lg:group-data-[compact=true]/profile:text-base">
               {profile.displayName}
-              {limits.verified && (
-                <BadgeCheck size={22} strokeWidth={2.25} className="shrink-0 fill-sky-500 text-white" aria-label={t.verified}>
-                  <title>{t.verified}</title>
+              {owner?.identityVerifiedAt && (
+                <BadgeCheck size={22} strokeWidth={2.25} className="shrink-0 fill-sky-500 text-white" aria-label={t.identityVerified}>
+                  <title>{t.identityVerified}</title>
                 </BadgeCheck>
               )}
             </h1>
+            {paidOrders > 0 && <p className="mt-1 text-xs text-gray-500">{fill(t.paidOrders, { n: paidOrders })}</p>}
             {/* Reytinq rəylər bölməsinə aparır */}
             {profile.ratingAvg !== null && profile.ratingCount > 0 && (
               <a

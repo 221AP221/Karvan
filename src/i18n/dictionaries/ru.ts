@@ -41,6 +41,7 @@ export const ru: typeof az = {
   },
 
   hero: {
+    sample: "Пример: имена, цифры и отзывы вымышлены",
     lead: ["Ссылка", "в профиле"],
     words: ["продаёт", "выставляет счета", "следит за оплатой"],
     text: "Добавьте одну ссылку в био соцсетей. Клиент видит цену, оформляет заказ в один клик, счёт уходит автоматически, оплата отображается в панели.",
@@ -152,6 +153,7 @@ export const ru: typeof az = {
   },
 
   orderStory: {
+    sample: "Пример: имена, цифры и отзывы вымышлены",
     eyebrow: "Как это происходит",
     title: "От одного сообщения — к заказу",
     text: "Посмотрите, как быстро закрывается один заказ — а затем, сколько раз это повторяется за день.",
@@ -252,7 +254,7 @@ export const ru: typeof az = {
       },
       {
         title: "Учёт оплат",
-        text: "Полученные, ожидаемые и просроченные суммы. Вежливое напоминание должникам.",
+        text: "Полученные, ожидаемые и просроченные суммы. Готовое напоминание должникам — отправка в один клик.",
       },
     ],
   },
@@ -313,7 +315,6 @@ export const ru: typeof az = {
         cta: "Начать с Pro",
         features: [
           "Всё из бесплатного",
-          "Значок подтверждённого аккаунта",
           "300 счетов в месяц",
           "30 услуг",
           "Без надписи Karvan",
@@ -397,6 +398,8 @@ export const ru: typeof az = {
   // Satıcı paneli (dashboard)
   panel: {
     nav: {
+      tools: "Инструменты",
+      customers: "Клиенты",
       dashboard: "Панель",
       orders: "Заказы",
       invoices: "Счета",
@@ -441,6 +444,9 @@ export const ru: typeof az = {
       replyCityLabel: "Город",
       replyCity: "Здравствуйте! Я работаю в городе {city}. Подробнее: {url}",
       qrCard: "Визитки (PDF)",
+      inviteTitle: "Пригласите и получите",
+      inviteText: "Когда приглашённый продавец впервые оплатит тариф, вы оба получите 1 месяц Pro.",
+      inviteStats: "Приглашено: {total} · наград: {rewarded}",
       newInvoice: "+ Новый счёт",
       stepAvatar: "Загрузите фото или логотип",
       stepSocial: "Добавьте социальные сети",
@@ -664,6 +670,7 @@ export const ru: typeof az = {
       pushDenied: "Браузер не дал разрешение",
       chEMAIL: "E-mail",
       chSMS: "SMS",
+      chTELEGRAM: "Telegram",
       chPUSH: "Push-уведомление",
       evORDER_NEW: "Новый заказ",
       evPAYMENT_CLAIMED: "Клиент сообщил об оплате",
@@ -677,11 +684,15 @@ export const ru: typeof az = {
   },
 
   seller: {
+    privacyNote: "Ваши данные получит только этот продавец.",
+    privacyLink: "Политика конфиденциальности",
     services: "Услуги",
     portfolio: "Мои работы",
     about: "Обо мне",
     negotiable: "По договорённости",
-    verified: "Подтверждённый аккаунт",
+    verified: "Аккаунт Pro",
+    identityVerified: "Личность проверена",
+    paidOrders: "Оплаченных заказов: {n}",
     call: "Позвонить",
     nav: "Навигация",
     catalog: "Услуги",
@@ -791,7 +802,7 @@ export const ru: typeof az = {
     currency: "Валюта",
     min: "От",
     max: "До",
-    verified: "Только подтверждённые",
+    verified: "Личность проверена",
     sort: "Сортировка",
     sorts: {
       recommended: "Рекомендуемые",
@@ -806,7 +817,7 @@ export const ru: typeof az = {
     empty: "По этим фильтрам ничего не найдено.",
     emptyHint: "Ослабьте фильтры или попробуйте другое слово.",
     featured: "Выбор",
-    verifiedBadge: "Подтверждённый аккаунт",
+    verifiedBadge: "Личность проверена",
     order: "Заказать",
     view: "Перейти на страницу",
     prev: "Назад",
@@ -974,6 +985,7 @@ export const ru: typeof az = {
     iPaidYes: "Да, сообщить",
     iPaidCancel: "Отмена",
     claimError: "Не удалось отправить. Проверьте интернет-соединение и попробуйте снова.",
+    receiptLabel: "Фото чека (по желанию)",
     downloadPdf: "Скачать PDF",
     disclaimer: "Это запрос на оплату, а не официальный налоговый документ.",
     rateService: "Оцените услугу",

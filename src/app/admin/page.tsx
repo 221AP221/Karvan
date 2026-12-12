@@ -1,4 +1,3 @@
-import { Ban, Bell, CircleDollarSign, Eye, Receipt, ScrollText, ShoppingBag, Sparkles, UserPlus, Users, UsersRound, Wallet } from "lucide-react";
 import Link from "next/link";
 import { BarChart } from "@/app/dashboard/analytics/charts";
 import { niceTop } from "@/lib/analytics-report";
@@ -7,7 +6,7 @@ import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { PLAN_NAMES, PLAN_PRICES, startOfMonth } from "@/lib/plans";
-import { Kpi, PageTitle, PlanBadge, card, date, dateTime, td, th } from "./ui";
+import { Kpi, PageTitle, PlanBadge, Section, date, dateTime } from "./ui";
 
 const DAY = 86_400_000;
 const PLANS = ["FREE", "PRO", "PRO_MAX"] as const;
@@ -76,159 +75,126 @@ export default async function AdminOverview() {
   const topProfiles = await db.profile.findMany({ where: { id: { in: top.map((t) => t.profileId) } }, select: { id: true, username: true, displayName: true, userId: true } });
   const topRows = top.map((t) => ({ ...t, profile: topProfiles.find((p) => p.id === t.profileId) }));
 
+  const stats = "grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4";
+  const more = "text-sm text-gray-500 underline-offset-4 hover:underline";
+
   return (
-    <div>
-      <PageTitle title="İcmal" text="Platformanın son 30 günü" />
-
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi icon={Users} label="İstifadəçilər" value={String(users)} hint={`${activeSellers} aktiv satıcı (xidməti var)`} href="/admin/users" tone="info" />
-        <Kpi icon={UserPlus} label="Yeni qeydiyyat" value={String(newUsers)} trend={prevUsers ? ((newUsers - prevUsers) / prevUsers) * 100 : undefined} hint={newUsers && !prevUsers ? "əvvəlki dövrdə məlumat yoxdur" : undefined} tone="violet" />
-        <Kpi icon={CircleDollarSign} label="Təxmini MRR" value={formatMoney(mrr, "AZN")} hint={`${paid} ödənişli abunə (ödəniş qəbulu qoşulandan sonra)`} tone="money" />
-        <Kpi icon={Wallet} label="Ödənilmiş dövriyyə" value={totals(gmv)} hint="Satıcıların müştərilərdən aldığı" tone="money" />
-        <Kpi icon={ShoppingBag} label="Sifarişlər" value={String(orders30)} tone="brand" />
-        <Kpi icon={Receipt} label="Fakturalar" value={String(invoices30)} hint={claimed ? `${claimed} “Ödədim” təsdiq gözləyir` : undefined} href="/admin/invoices" tone={claimed ? "warn" : "neutral"} />
-        <Kpi icon={Eye} label="Səhifə baxışları" value={String(views30)} tone="info" />
-        <Kpi icon={Ban} label="Moderasiya" value={`${blocked} hesab · ${blockedServices} xidmət`} hint="Bloklanmış" href="/admin/users?status=blocked" tone={blocked || blockedServices ? "danger" : "neutral"} />
+    <div className="flex flex-col gap-10">
+      <div>
+        <PageTitle title="İcmal" text="Platformanın son 30 günü" />
+        <div className={stats}>
+          <Kpi label="İstifadəçilər" value={String(users)} hint={`${activeSellers} aktiv satıcı`} href="/admin/users" />
+          <Kpi label="Yeni qeydiyyat" value={String(newUsers)} trend={prevUsers ? ((newUsers - prevUsers) / prevUsers) * 100 : undefined} />
+          <Kpi label="Təxmini MRR" value={formatMoney(mrr, "AZN")} hint={`${paid} ödənişli abunə`} />
+          <Kpi label="Ödənilmiş dövriyyə" value={totals(gmv)} hint="Satıcıların müştərilərdən aldığı" />
+          <Kpi label="Sifarişlər" value={String(orders30)} />
+          <Kpi label="Fakturalar" value={String(invoices30)} hint={claimed ? `${claimed} təsdiq gözləyir` : undefined} href="/admin/invoices" />
+          <Kpi label="Səhifə baxışları" value={String(views30)} />
+          <Kpi label="AI sorğuları (bu ay)" value={String(aiRequests30)} href="/admin/ai" />
+          <Kpi label="Komandalı satıcı" value={String(teamSellers.length)} href="/admin/team" />
+          <Kpi label="Bildiriş xətası (7 gün)" value={String(notifFailed7d)} href="/admin/notifications" tone={notifFailed7d ? "danger" : "neutral"} />
+          <Kpi label="Bloklanmış" value={`${blocked} / ${blockedServices}`} hint="hesab / xidmət" href="/admin/users?status=blocked" />
+        </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Kpi icon={UsersRound} label="Komandalı satıcı" value={String(teamSellers.length)} hint="Pro Max-da əlavə üzvlər" href="/admin/team" tone="violet" />
-        <Kpi
-          icon={Bell}
-          label="Bildiriş uğursuzluğu (7 gün)"
-          value={String(notifFailed7d)}
-          hint={notifFailed7d ? "Bildirişlər bölməsinə baxın" : "Problem yoxdur"}
-          href="/admin/notifications"
-          tone={notifFailed7d ? "danger" : "money"}
-        />
-        <Kpi icon={Sparkles} label="AI sorğuları (bu ay)" value={String(aiRequests30)} href="/admin/ai" tone="brand" />
-      </div>
-
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr] [&>*]:min-w-0">
-        <section className={`${card} p-5`}>
-          <h2 className="mb-4 font-semibold">Günlük qeydiyyatlar</h2>
+      <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr] [&>*]:min-w-0">
+        <Section title="Günlük qeydiyyatlar">
           <BarChart
             ariaLabel="Günlük qeydiyyatlar"
             data={buckets.map((b) => ({ label: b.label, value: b.value, display: `${b.value} qeydiyyat` }))}
             top={signupTop}
             ticks={[String(signupTop), signupTop >= 2 ? String(signupTop / 2) : "", "0"]}
           />
-        </section>
+        </Section>
 
-        <section className={`${card} p-5`}>
-          <h2 className="mb-4 font-semibold">Planlar</h2>
-          <ul className="flex flex-col gap-3">
-            {PLANS.map((p) => (
-              <li key={p}>
-                <div className="mb-1 flex items-baseline justify-between text-sm">
-                  <span className="font-medium">
-                    {PLAN_NAMES[p]} <span className="text-xs font-normal text-gray-400">{PLAN_PRICES[p]} AZN</span>
-                  </span>
-                  <span className="tabular-nums">
-                    {planCount[p]} <span className="text-xs text-gray-400">{users ? Math.round((planCount[p] / users) * 100) : 0}%</span>
-                  </span>
-                </div>
-                <div className="h-2 rounded-full bg-gray-100">
-                  <div className="h-2 rounded-full bg-gray-900" style={{ width: `${users ? (planCount[p] / users) * 100 : 0}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Section title="Planlar">
+          <table className="w-full text-sm">
+            <tbody>
+              {PLANS.map((p) => (
+                <tr key={p} className="border-b border-gray-100">
+                  <td className="py-2">
+                    {PLAN_NAMES[p]} <span className="text-gray-500">{PLAN_PRICES[p]} AZN</span>
+                  </td>
+                  <td className="py-2 text-right font-medium tabular-nums">{planCount[p]}</td>
+                  <td className="w-16 py-2 text-right tabular-nums text-gray-500">{users ? Math.round((planCount[p] / users) * 100) : 0}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-        <section className={card}>
-          <div className="flex items-center justify-between px-5 pt-5">
-            <h2 className="font-semibold">Son qeydiyyatlar</h2>
-            <Link href="/admin/users" className="text-sm text-gray-500 hover:text-gray-900">
-              Hamısı →
-            </Link>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="mt-3 w-full text-sm">
-              <tbody>
-                {recent.map((u) => (
-                  <tr key={u.id} className="border-t border-gray-100">
-                    <td className={td}>
-                      <Link href={`/admin/users/${u.id}`} prefetch={false} className="font-medium hover:underline">
-                        {u.profile?.displayName || [u.firstName, u.lastName].filter(Boolean).join(" ") || u.email}
-                      </Link>
-                      <span className="block text-xs text-gray-500">{u.email}</span>
-                    </td>
-                    <td className={td}>
-                      <PlanBadge plan={u.subscription?.plan ?? "FREE"} />
-                    </td>
-                    <td className={`${td} text-right text-xs text-gray-500`}>{date(u.createdAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className={card}>
-          <h2 className="px-5 pt-5 font-semibold">Ən çox satan (30 gün, AZN)</h2>
-          {topRows.length ? (
-            <table className="mt-3 w-full text-sm">
-              <thead>
-                <tr className="border-t border-gray-100">
-                  <th className={th}>Satıcı</th>
-                  <th className={`${th} text-right`}>Ödənilib</th>
+      <div className="grid gap-10 lg:grid-cols-2 [&>*]:min-w-0">
+        <Section title="Son qeydiyyatlar" action={<Link href="/admin/users" className={more}>Hamısı</Link>}>
+          <table className="w-full text-sm">
+            <tbody>
+              {recent.map((u) => (
+                <tr key={u.id} className="border-b border-gray-100">
+                  <td className="py-2">
+                    <Link href={`/admin/users/${u.id}`} prefetch={false} className="font-medium hover:underline">
+                      {u.profile?.displayName || [u.firstName, u.lastName].filter(Boolean).join(" ") || u.email}
+                    </Link>
+                    <span className="block text-xs text-gray-500">{u.email}</span>
+                  </td>
+                  <td className="py-2">
+                    <PlanBadge plan={u.subscription?.plan ?? "FREE"} />
+                  </td>
+                  <td className="py-2 text-right text-xs text-gray-500">{date(u.createdAt)}</td>
                 </tr>
-              </thead>
+              ))}
+            </tbody>
+          </table>
+        </Section>
+
+        <Section title="Ən çox satan (30 gün, AZN)">
+          {topRows.length ? (
+            <table className="w-full text-sm">
               <tbody>
                 {topRows.map((r) => (
-                  <tr key={r.profileId} className="border-t border-gray-100">
-                    <td className={td}>
+                  <tr key={r.profileId} className="border-b border-gray-100">
+                    <td className="py-2">
                       <Link href={`/admin/users/${r.profile?.userId}`} prefetch={false} className="font-medium hover:underline">
                         {r.profile?.displayName}
                       </Link>
                       <span className="block text-xs text-gray-500">@{r.profile?.username}</span>
                     </td>
-                    <td className={`${td} text-right font-semibold tabular-nums`}>{formatMoney(r._sum.totalQepik ?? 0, "AZN")}</td>
+                    <td className="py-2 text-right font-medium tabular-nums">{formatMoney(r._sum.totalQepik ?? 0, "AZN")}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           ) : (
-            <p className="p-5 text-sm text-gray-500">Bu dövrdə ödəniş yoxdur.</p>
+            <p className="text-sm text-gray-500">Bu dövrdə ödəniş yoxdur.</p>
           )}
-        </section>
+        </Section>
       </div>
 
-      <section className={`${card} mt-4`}>
-        <div className="flex items-center justify-between px-5 pt-5">
-          <h2 className="font-semibold">
-            Son fəaliyyət
+      <Section
+        title="Son fəaliyyət"
+        action={
+          <span className="flex gap-4">
             {failed24 > 0 && (
-              <Link href="/admin/logs?action=login_failed" className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
+              <Link href="/admin/logs?action=login_failed" className="text-sm font-medium text-red-700 underline-offset-4 hover:underline">
                 24 saatda {failed24} uğursuz giriş
               </Link>
             )}
-          </h2>
-          <Link href="/admin/logs" className="text-sm text-gray-500 hover:text-gray-900">
-            Jurnal →
-          </Link>
-        </div>
-        <ul className="mt-3">
-          {feed.map((a) => (
-            <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-gray-100 px-5 py-2.5 text-sm">
-              <span>
-                <span className="font-medium">{ACTIVITY_LABELS[a.action] ?? a.action}</span>
-                <span className="text-gray-500"> · {a.email ?? "—"}</span>
-                {a.details && <span className="text-gray-400"> · {a.details}</span>}
-              </span>
-              <span className="text-xs tabular-nums text-gray-400">{dateTime(a.createdAt)}</span>
-            </li>
-          ))}
-          {!feed.length && <li className="border-t border-gray-100 px-5 py-4 text-sm text-gray-500">Hələ fəaliyyət yoxdur.</li>}
-        </ul>
-      </section>
-
-      <p className="mt-6 flex items-center gap-2 text-xs text-gray-400">
-        <ScrollText size={13} aria-hidden /> Admin əməliyyatlarının hamısı Jurnal bölməsində qeyd olunur.
-      </p>
+            <Link href="/admin/logs" className={more}>Jurnal</Link>
+          </span>
+        }
+      >
+        <table className="w-full text-sm">
+          <tbody>
+            {feed.map((a) => (
+              <tr key={a.id} className="border-b border-gray-100 align-top">
+                <td className="w-36 py-2 text-xs tabular-nums text-gray-500">{dateTime(a.createdAt)}</td>
+                <td className="py-2 font-medium">{ACTIVITY_LABELS[a.action] ?? a.action}</td>
+                <td className="break-all py-2 pl-3 text-gray-500">{a.email ?? "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!feed.length && <p className="text-sm text-gray-500">Hələ fəaliyyət yoxdur.</p>}
+      </Section>
     </div>
   );
 }

@@ -1,8 +1,9 @@
 import { randomBytes } from "node:crypto";
 import type { Plan } from "@/generated/prisma/client";
 import { logActivity } from "@/lib/activity";
-import { gatewayByName } from "@/lib/billing-gateway";
+import { gatewayByName, getBillingGateway } from "@/lib/billing-gateway";
 import { redeemCoupon } from "@/lib/coupons";
+import { rewardReferral } from "@/lib/referral";
 import { syncTeamWithPlan } from "@/lib/team";
 import { db } from "@/lib/db";
 
@@ -26,6 +27,9 @@ export const KARVAN_BANK = {
   voen: process.env.BILLING_VOEN ?? "0000000000",
   sample: !process.env.BILLING_IBAN,
 };
+
+/** Kart şlüzü və ya real bank rekviziti varsa abunə satılır; nümunə IBAN-a köçürmə istənilməsin. */
+export const billingOpen = () => Boolean(getBillingGateway()) || !KARVAN_BANK.sample;
 
 export function newReference() {
   return `KRV-${randomBytes(4).toString("hex").toUpperCase().slice(0, 6)}`;
@@ -93,6 +97,9 @@ export async function activatePayment(paymentId: string) {
   // Tarif Pro Max olanda dondurulmuş komanda üzvləri geri qayıdır
   const profile = await db.profile.findUnique({ where: { userId: payment.userId }, select: { id: true } });
   if (profile) await syncTeamWithPlan(profile.id, payment.plan);
+
+  // Dəvət mükafatı yalnız real pul ödənəndə (100% kuponla yox); xətası aktivləşməni dayandırmır
+  if (payment.amountQepik > 0) await rewardReferral(payment.userId).catch((error) => console.error("dəvət mükafatı", error));
 
   // Kupon istifadəsi yalnız ödəniş aktivləşəndə sayılır
   if (payment.couponCode) {

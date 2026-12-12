@@ -180,6 +180,12 @@ export function OrderForm({
 
       <textarea name="note" placeholder={t.note} rows={2} className={input} />
       {result && "error" in result && <p className="text-sm text-red-600">{result.error}</p>}
+      <p className="text-xs text-gray-500">
+        {t.privacyNote}{" "}
+        <a href="/mexfilik" target="_blank" className="underline">
+          {t.privacyLink}
+        </a>
+      </p>
       <div className="flex gap-2">
         <button type="button" onClick={close} disabled={busy} className="rounded-full border border-gray-300 px-4 py-2 font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50">
           {t.cancel}

@@ -2,11 +2,9 @@ import "@fontsource-variable/ibm-plex-sans";
 import {
   Bell,
   CreditCard,
-  ExternalLink,
   FileText,
   LayoutDashboard,
   LayoutGrid,
-  LogOut,
   ScrollText,
   Settings,
   Sparkles,
@@ -28,7 +26,6 @@ export const metadata: Metadata = { title: { default: "Admin", template: "%s · 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
   const name = [admin.firstName, admin.lastName].filter(Boolean).join(" ") || "Admin";
-  const initials = (admin.firstName?.[0] ?? admin.email?.[0] ?? "A").toUpperCase() + (admin.lastName?.[0]?.toUpperCase() ?? "");
 
   // Yan paneldəki diqqət nişanları: nəzarət tələb edən şeylər bir baxışda görünsün
   const [failedNotifications, claimedInvoices] = await Promise.all([
@@ -67,48 +64,38 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ];
 
   return (
-    <div className="panel min-h-screen bg-gray-50 text-gray-900 lg:grid lg:grid-cols-[252px_1fr]">
-      <aside className="flex flex-col bg-[#15171C] text-gray-300 lg:sticky lg:top-0 lg:h-screen">
-        <div className="flex items-center gap-2.5 px-5 py-5">
-          <Logo tone="dark" size="sm" />
-          <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gray-300">Admin</span>
+    <div className="panel min-h-screen bg-white text-gray-900 lg:grid lg:grid-cols-[220px_1fr]">
+      <aside className="flex min-w-0 flex-col border-b border-gray-200 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r">
+        <div className="flex items-center gap-2 px-5 py-4">
+          <Logo size="sm" />
+          <span className="text-sm text-gray-500">admin</span>
         </div>
         <AdminNav groups={groups} />
-        <div className="mt-auto hidden px-5 py-4 lg:block">
-          <Link
-            href="/"
-            target="_blank"
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-400 transition hover:bg-white/5 hover:text-white"
-          >
-            <ExternalLink size={15} aria-hidden /> Sayta keç
-          </Link>
+        <div className="mt-auto hidden border-t border-gray-200 px-5 py-4 text-sm lg:block">
+          <p className="truncate font-medium">{name}</p>
+          <p className="truncate text-xs text-gray-500" title={admin.email ?? undefined}>
+            {admin.role === "SUPER_ADMIN" ? "Super admin" : "Admin"}, {admin.email}
+          </p>
+          <div className="mt-3 flex items-center justify-between">
+            <Link href="/" target="_blank" className="text-gray-600 underline-offset-4 hover:underline">
+              Sayta keç
+            </Link>
+            <form action={logout}>
+              <button className="text-gray-600 underline-offset-4 hover:text-red-700 hover:underline">Çıxış</button>
+            </form>
+          </div>
         </div>
       </aside>
       <div className="min-w-0">
-        {/* Yuxarı panel: hesab və çıxış hər səhifədə sağ yuxarıda */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-end gap-2 border-b border-gray-200 bg-white/90 px-4 backdrop-blur sm:px-8">
-          <Link href="/" target="_blank" className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm text-gray-600 transition hover:bg-gray-100 hover:text-gray-900 lg:hidden">
-            <ExternalLink size={15} aria-hidden /> <span className="hidden sm:inline">Sayta keç</span>
+        <div className="flex justify-end gap-4 px-4 pt-3 text-sm lg:hidden">
+          <Link href="/" target="_blank" className="text-gray-600 underline">
+            Sayta keç
           </Link>
-          <span className="mx-1 hidden h-6 w-px bg-gray-200 lg:block" aria-hidden />
-          <span className="flex items-center gap-2.5 pr-1">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-gray-900 text-xs font-semibold text-white" aria-hidden>
-              {initials}
-            </span>
-            <span className="hidden leading-tight sm:block">
-              <span className="block text-sm font-medium text-gray-900">{name}</span>
-              <span className="block text-xs text-gray-500">
-                {admin.role === "SUPER_ADMIN" ? "Super admin" : "Admin"} · {admin.email}
-              </span>
-            </span>
-          </span>
           <form action={logout}>
-            <button className="inline-flex h-9 items-center gap-2 rounded-lg border border-gray-200 px-3 text-sm font-medium text-gray-700 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700">
-              <LogOut size={15} aria-hidden /> Çıxış
-            </button>
+            <button className="text-gray-600 underline">Çıxış</button>
           </form>
-        </header>
-        <main className="px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+        </div>
+        <main className="max-w-6xl px-4 py-6 sm:px-10 sm:py-8">{children}</main>
       </div>
     </div>
   );

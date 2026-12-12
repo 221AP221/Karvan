@@ -3,6 +3,10 @@ import { requirePageAccess } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { db } from "@/lib/db";
 import { channelReady } from "@/lib/notifications";
+import { getExtra } from "@/i18n/extra";
+import { AutoRemind } from "./AutoRemind";
+import { Telegram } from "./Telegram";
+import { TestSend } from "./TestSend";
 import { NotificationsPanel } from "./ui";
 
 export const metadata: Metadata = { title: "Bildirişlər" };
@@ -18,9 +22,9 @@ export default async function NotificationsPage() {
     take: 80,
   });
 
-  const ready = { EMAIL: channelReady("EMAIL"), SMS: channelReady("SMS"), PUSH: channelReady("PUSH") };
+  const ready = { EMAIL: channelReady("EMAIL"), SMS: channelReady("SMS"), PUSH: channelReady("PUSH"), TELEGRAM: channelReady("TELEGRAM") };
   // Kanal və hadisə adları seçilmiş dildə
-  const channelLabel = { EMAIL: t.chEMAIL, SMS: t.chSMS, PUSH: t.chPUSH };
+  const channelLabel = { EMAIL: t.chEMAIL, SMS: t.chSMS, PUSH: t.chPUSH, TELEGRAM: t.chTELEGRAM };
   const eventLabel = { ORDER_NEW: t.evORDER_NEW, PAYMENT_CLAIMED: t.evPAYMENT_CLAIMED, PAYMENT_CONFIRMED: t.evPAYMENT_CONFIRMED, REVIEW_NEW: t.evREVIEW_NEW };
 
   return (
@@ -29,6 +33,12 @@ export default async function NotificationsPage() {
         <h1 className="text-2xl font-bold">{t.title}</h1>
         <p className="text-sm text-gray-500">{t.text}</p>
       </div>
+
+      <AutoRemind enabled={profile.autoRemind} emailReady={ready.EMAIL} />
+
+      {ready.TELEGRAM && <Telegram connected={Boolean(profile.telegramChatId)} />}
+
+      <TestSend t={await getExtra()} channels={(["EMAIL", "PUSH", "TELEGRAM"] as const).filter((c) => ready[c])} />
 
       <NotificationsPanel
         labels={t}
