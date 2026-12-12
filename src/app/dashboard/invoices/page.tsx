@@ -78,26 +78,26 @@ export default async function Invoices({ searchParams }: { searchParams: SearchP
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between gap-3">
+      <div className="mb-6 flex items-center justify-between gap-3 max-md:mb-3">
         <div>
           <h1 className="text-2xl font-bold">Fakturalar</h1>
-          <p className="text-sm text-gray-500">Göndərdiyiniz bütün fakturalar və ödəniş statusları</p>
+          <p className="text-sm text-gray-500 max-md:hidden">Göndərdiyiniz bütün fakturalar və ödəniş statusları</p>
         </div>
-        <Link href="/dashboard/invoices/new" className={`${buttonClass} gap-1.5`}>
+        <Link href="/dashboard/invoices/new" className={`${buttonClass} shrink-0 gap-1.5 whitespace-nowrap`}>
           <Plus size={16} aria-hidden /> Yeni faktura
         </Link>
       </div>
 
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="mb-5 grid grid-cols-2 gap-3 max-md:mb-3 max-md:flex max-md:gap-2 max-md:overflow-x-auto max-md:[scrollbar-width:none] md:grid-cols-5">
         {keys.map((k) => (
           <Link
             key={k}
             href={status === k ? "/dashboard/invoices" : `/dashboard/invoices?status=${k}`}
             scroll={false}
-            className={`flex h-full flex-col rounded-2xl border bg-white p-4 transition hover:border-[var(--brand)] ${status === k ? "border-[var(--brand)] ring-2 ring-[var(--brand)]/15" : "border-gray-200"}`}
+            className={`flex h-full flex-col rounded-2xl border bg-white p-4 transition max-md:min-w-28 max-md:shrink-0 max-md:rounded-xl max-md:p-2.5 hover:border-[var(--brand)] ${status === k ? "border-[var(--brand)] ring-2 ring-[var(--brand)]/15" : "border-gray-200"}`}
           >
-            <p className="min-h-[2rem] text-xs leading-4 text-gray-500">{STATUS_FILTERS[k].label}</p>
-            <p className={`mt-auto pt-1 text-2xl font-semibold ${k === "overdue" && counts[k] ? "text-red-600" : ""}`}>{counts[k]}</p>
+            <p className="min-h-[2rem] max-md:min-h-0 max-md:whitespace-nowrap text-xs leading-4 text-gray-500">{STATUS_FILTERS[k].label}</p>
+            <p className={`mt-auto pt-1 text-2xl font-semibold max-md:text-lg ${k === "overdue" && counts[k] ? "text-red-600" : ""}`}>{counts[k]}</p>
           </Link>
         ))}
       </div>

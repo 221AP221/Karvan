@@ -38,21 +38,21 @@ export default async function Services({ searchParams }: { searchParams: SearchP
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between gap-3">
+      <div className="mb-6 flex items-center justify-between gap-3 max-md:mb-3">
         <div>
           <h1 className="text-2xl font-bold">{t.title}</h1>
-          <p className="text-sm text-gray-500">{t.text}</p>
+          <p className="text-sm text-gray-500 max-md:hidden">{t.text}</p>
         </div>
-        <Link href="/dashboard/services/new" className={`${buttonClass} gap-1.5`}>
+        <Link href="/dashboard/services/new" className={`${buttonClass} shrink-0 gap-1.5 whitespace-nowrap`}>
           <Plus size={16} aria-hidden /> {t.new}
         </Link>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-gray-500">Peşə şablonu:</span>
+      <div className="mb-4 flex flex-wrap items-center gap-2 text-sm max-md:flex-nowrap max-md:overflow-x-auto max-md:[scrollbar-width:none]">
+        <span className="shrink-0 text-gray-500">Peşə şablonu:</span>
         {SERVICE_TEMPLATES.map((template) => (
-          <form key={template.key} action={createFromTemplate.bind(null, template.key)}>
-            <button className="rounded-full border border-gray-300 bg-white px-3 py-1 font-medium text-gray-700 transition hover:border-[var(--brand)]">{template.label}</button>
+          <form key={template.key} className="shrink-0" action={createFromTemplate.bind(null, template.key)}>
+            <button className="rounded-full border border-gray-300 bg-white px-3 py-1 font-medium text-gray-700 max-md:min-h-11 transition hover:border-[var(--brand)]">{template.label}</button>
           </form>
         ))}
       </div>

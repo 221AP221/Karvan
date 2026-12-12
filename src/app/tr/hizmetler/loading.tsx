@@ -6,7 +6,7 @@ export default function Loading() {
     <div className="mx-auto max-w-6xl px-4 py-10" aria-busy="true">
       <span className="sr-only">Yüklənir…</span>
       <SkeletonLine className="mb-3 h-8 w-72" />
-      <SkeletonLine className="mb-8 w-96" />
+      <SkeletonLine className="mb-8 w-96 max-w-full" />
       <div className="mb-6 flex flex-wrap gap-2">
         {Array.from({ length: 5 }, (_, i) => (
           <SkeletonLine key={i} className="h-9 w-28 rounded-full" />

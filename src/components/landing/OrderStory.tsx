@@ -67,7 +67,7 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         style={{ touchAction: "pan-y" }}
-        className="relative mt-12 cursor-grab overflow-hidden rounded-3xl border border-gray-200 bg-white px-6 py-10 active:cursor-grabbing sm:px-12 sm:py-14 dark:border-white/10 dark:bg-white/[0.02]"
+        className="relative mt-12 max-md:mt-6 max-md:px-4 max-md:py-5 cursor-grab overflow-hidden rounded-3xl border border-gray-200 bg-white px-6 py-10 active:cursor-grabbing sm:px-12 sm:py-14 dark:border-white/10 dark:bg-white/[0.02]"
       >
         <span
           aria-hidden
@@ -85,10 +85,10 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
             ))}
           </div>
 
-          <p className="mt-7 max-w-xl text-pretty font-display text-2xl font-bold leading-snug sm:text-3xl">“{scenario.quote.text}”</p>
+          <p className="mt-7 max-w-xl text-pretty font-display text-2xl max-md:mt-4 max-md:text-lg font-bold leading-snug sm:text-3xl">“{scenario.quote.text}”</p>
           <p className="mt-3 text-xs font-medium text-gray-400 dark:text-gray-500">— {scenario.quote.author}</p>
 
-          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 max-md:mt-5 max-md:gap-x-6">
             {scenario.miniStats.map((s) => (
               <div key={s.label}>
                 <p className="font-display text-xl font-bold text-[var(--brand)] sm:text-2xl">{s.value}</p>
@@ -99,7 +99,7 @@ export function OrderStory({ t }: { t: Dict["orderStory"] }) {
         </div>
 
         {scenarios.length > 1 && (
-          <div className="relative mt-8 flex items-center justify-center gap-1.5" aria-hidden>
+          <div className="relative mt-8 max-md:mt-4 flex items-center justify-center gap-1.5" aria-hidden>
             {scenarios.map((s, i) => (
               <span key={s.quote.author} className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-5 bg-[var(--brand)]" : "w-1.5 bg-gray-200 dark:bg-white/15"}`} />
             ))}

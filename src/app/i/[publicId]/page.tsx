@@ -32,11 +32,11 @@ export default async function InvoicePage({ params }: { params: Promise<{ public
 
   return (
     <main
-      className="mx-auto max-w-md px-4 py-10"
+      className="mx-auto max-w-md px-4 py-10 max-md:py-4"
       style={{ "--brand": (profile.theme as { primary?: string } | null)?.primary } as React.CSSProperties}
     >
-      <HomeButton className="mb-6" label={t.home} ariaLabel={t.homeAria} />
-      <div className="rounded-2xl border border-gray-200 bg-white p-6">
+      <HomeButton className="mb-6 max-md:mb-3" label={t.home} ariaLabel={t.homeAria} />
+      <div className="rounded-2xl border border-gray-200 bg-white p-6 max-md:p-4">
         <p className="text-sm text-gray-500">{profile.displayName}</p>
         <h1 className="text-xl font-bold">{fill(t.invoiceNo, { n: invoice.number })}</h1>
         <p className="mt-1 inline-block rounded-full bg-gray-100 px-3 py-1 text-sm">{t.status[invoice.status]}</p>
@@ -44,7 +44,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ public
           <p className="mt-2 text-sm text-gray-500">{fill(t.dueDate, { date: invoice.dueAt.toLocaleDateString(locale) })}</p>
         )}
 
-        <ul className="mt-6 divide-y divide-gray-100">
+        <ul className="mt-6 max-md:mt-3 divide-y divide-gray-100">
           {invoice.items.map((item) => (
             <li key={item.id} className="flex justify-between py-2">
               <span>
@@ -73,7 +73,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ public
         )}
 
         {payable && invoice.paymentMethod !== "ONLINE" && (
-          <div className="mt-6 rounded-xl bg-gray-50 p-4 text-sm">
+          <div className="mt-6 max-md:mt-4 rounded-xl bg-gray-50 p-4 text-sm">
             <p className="font-medium">{t.requisites}</p>
             {profile.accountName && <p>{fill(t.payee, { name: profile.accountName })}</p>}
             {profile.bankName && <p>{fill(t.bank, { name: profile.bankName })}</p>}
@@ -85,13 +85,19 @@ export default async function InvoicePage({ params }: { params: Promise<{ public
                   href={payLink}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="block rounded-full bg-[var(--brand)] py-2.5 font-semibold text-white transition hover:opacity-90"
+                  className="block rounded-full bg-[var(--brand)] py-2.5 max-md:py-3 font-semibold text-white transition hover:opacity-90"
                 >
                   {t.payByLink}
                 </a>
                 <p className="mt-1.5 break-all text-xs text-gray-500">{fill(t.payByLinkHost, { host: new URL(payLink).hostname })}</p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={payQr} alt={t.payQrAlt} width={160} height={160} className="mx-auto mt-2 rounded-lg" />
+                <img src={payQr} alt={t.payQrAlt} width={160} height={160} className="mx-auto mt-2 rounded-lg max-md:hidden" />
+                {/* Telefonda öz ekranını skan etmək olmur: QR başqa cihazla ödəyənlər üçün bağlı bölmədədir */}
+                <details className="mt-1 md:hidden">
+                  <summary className="min-h-11 cursor-pointer py-3 text-gray-600 underline">QR</summary>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={payQr} alt={t.payQrAlt} width={200} height={200} className="mx-auto rounded-lg" />
+                </details>
               </div>
             )}
             <ClaimPaidButton publicId={invoice.publicId} words={t} />
@@ -108,7 +114,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ public
 
         <a
           href={`/api/invoices/${invoice.publicId}/pdf`}
-          className="mt-6 block rounded-full border border-gray-300 py-2 text-center font-medium"
+          className="mt-6 block rounded-full border border-gray-300 py-2 max-md:py-3 text-center font-medium"
         >
           {t.downloadPdf}
         </a>

@@ -125,21 +125,21 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         <Header locale={locale} nav={t.nav} common={t.common} paths={HOME_PATH} />
 
         {/* Hero */}
-        <section className="relative pt-28 sm:pt-36">
+        <section className="relative pt-28 max-md:pt-20 sm:pt-36">
 
-          <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 lg:grid-cols-[1.1fr_1fr]">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 max-md:gap-6 max-md:pb-8 lg:grid-cols-[1.1fr_1fr]">
             <div className="text-center lg:text-left">
-              <HeroHeadline lead={t.hero.lead} words={t.hero.words} className="text-[2.5rem] leading-[1.08] sm:text-6xl lg:text-7xl" />
+              <HeroHeadline lead={t.hero.lead} words={t.hero.words} className="text-[2.5rem] leading-[1.08] max-md:text-[2rem] sm:text-6xl lg:text-7xl" />
 
               <Appear trigger="mount" delay={0.15}>
-                <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-600 lg:mx-0 dark:text-gray-400">{t.hero.text}</p>
+                <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed max-md:mt-3 max-md:text-base text-gray-600 lg:mx-0 dark:text-gray-400">{t.hero.text}</p>
               </Appear>
 
-              <Appear trigger="mount" delay={0.25} stagger={0.08} className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <Appear trigger="mount" delay={0.25} stagger={0.08} className="mt-9 max-md:mt-5 max-md:gap-2 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <Magnet padding={60} magnetStrength={3} wrapperClassName="w-full sm:w-auto">
                   <Link
                     href="/signup"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-8 py-4 font-semibold text-white transition-colors hover:bg-violet-700 sm:w-auto"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-8 py-4 max-md:py-3 font-semibold text-white transition-colors hover:bg-violet-700 sm:w-auto"
                   >
                     {t.hero.primary}
                     <ArrowRight size={18} strokeWidth={2} className="transition-transform group-hover:translate-x-1" aria-hidden />
@@ -148,7 +148,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                 <Magnet padding={40} magnetStrength={4} wrapperClassName="w-full sm:w-auto">
                   <Link
                     href="/demo"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white/80 px-8 py-4 font-semibold text-gray-800 backdrop-blur transition hover:border-gray-400 sm:w-auto dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:hover:border-white/40"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white/80 px-8 py-4 max-md:py-3 font-semibold text-gray-800 backdrop-blur transition hover:border-gray-400 sm:w-auto dark:border-white/20 dark:bg-white/5 dark:text-gray-100 dark:hover:border-white/40"
                   >
                     {t.hero.secondary}
                   </Link>
@@ -156,7 +156,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
               </Appear>
 
               <Appear trigger="mount" delay={0.35} distance={8}>
-                <p className="mt-5 text-sm text-gray-500">{t.hero.note}</p>
+                <p className="mt-5 max-md:mt-3 max-md:text-xs text-sm text-gray-500">{t.hero.note}</p>
               </Appear>
             </div>
 
@@ -175,25 +175,25 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         </section>
 
         {/* Bir mesajdan — bir günə */}
-        <section className="mx-auto max-w-6xl px-4 py-28">
+        <section className="mx-auto max-w-6xl px-4 py-28 max-md:py-10">
           <OrderStory t={t.orderStory} />
         <p className="pb-4 text-center text-xs text-gray-500 dark:text-pink-100/60">{t.orderStory.sample}</p>
         </section>
 
         {/* AI */}
-        <section id="ai" className="relative overflow-hidden bg-gray-50 py-28 text-gray-900 dark:bg-[#170d15] dark:text-white">
+        <section id="ai" className="relative overflow-hidden bg-gray-50 py-28 max-md:py-10 text-gray-900 dark:bg-[#170d15] dark:text-white">
           <div className="relative mx-auto max-w-6xl px-4">
             <SectionTitle eyebrow={<><Sparkles size={16} strokeWidth={1.75} aria-hidden /> {t.ai.eyebrow}</>} title={t.ai.title} text={t.ai.text} />
-            <Appear delay={0.1} className="mt-14">
+            <Appear delay={0.1} className="mt-14 max-md:mt-6">
               <AiDemo t={t.ai.demo} />
             </Appear>
           </div>
         </section>
 
         {/* İmkanlar: ilkin halda yalnız ikonlar görünür; üzərinə gələndə başlıq, sonra mətn bir-bir açılır. */}
-        <section id="imkanlar" className="mx-auto max-w-6xl px-4 py-28">
+        <section id="imkanlar" className="mx-auto max-w-6xl px-4 py-28 max-md:py-10">
           <SectionTitle eyebrow={t.features.eyebrow} title={t.features.title} text={t.features.text} />
-          <Appear stagger={0.08} className="mt-16 grid gap-5 sm:grid-cols-2">
+          <Appear stagger={0.08} className="mt-16 grid gap-5 max-md:mt-6 max-md:gap-2 sm:grid-cols-2">
             {t.features.items.map((f, i) => {
               const Icon = FEATURE_ICONS[i];
               return (
@@ -209,10 +209,10 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         </section>
 
         {/* Necə işləyir */}
-        <section id="nece-isleyir" className="bg-gray-50/80 py-28 dark:bg-white/[0.02]">
+        <section id="nece-isleyir" className="bg-gray-50/80 py-28 max-md:py-10 dark:bg-white/[0.02]">
           <div className="mx-auto max-w-6xl px-4">
             <SectionTitle eyebrow={t.steps.eyebrow} title={t.steps.title} />
-            <div className="mt-16">
+            <div className="mt-16 max-md:mt-8">
               {/* Çərçivəsiz ikon: addım nömrəsi onsuz da nişan daşıyır, ikinci qutu artıq idi */}
               <StepsTimeline
                 steps={t.steps.items.map((s, i) => {
@@ -225,16 +225,16 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         </section>
 
         {/* Qiymətlər: 3 paket, üzərinə gəldikdə fon dəyişir */}
-        <section id="qiymetler" className="mx-auto max-w-6xl px-4 py-28">
+        <section id="qiymetler" className="mx-auto max-w-6xl px-4 py-28 max-md:py-10">
           <SectionTitle eyebrow={t.pricing.eyebrow} title={t.pricing.title} />
-          <Appear stagger={0.12} className="mt-16 grid gap-6 lg:grid-cols-3">
+          <Appear stagger={0.12} className="mt-16 grid gap-6 max-md:-mx-4 max-md:mt-6 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:px-4 max-md:pb-2 lg:grid-cols-3">
             {t.pricing.plans.map((plan, i) => {
               const Icon = PLAN_ICONS[i];
               const popular = i === 1;
               return (
                 <div
                   key={plan.name}
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-8 transition duration-500 hover:border-transparent ${
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border p-8 max-md:w-[82%] max-md:shrink-0 max-md:snap-center max-md:p-5 transition duration-500 hover:border-transparent ${
                     popular
                       ? "border-violet-600 bg-white dark:border-violet-400/40 dark:bg-white/[0.04]"
                       : "border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"
@@ -255,12 +255,12 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                         </span>
                       )}
                     </div>
-                    <p className="mt-6 flex items-baseline gap-1.5">
-                      <span className="font-display text-5xl font-bold tracking-tight">{PLAN_PRICES[PLAN_KEYS[i]]}</span>
+                    <p className="mt-6 max-md:mt-3 flex items-baseline gap-1.5">
+                      <span className="font-display text-5xl font-bold tracking-tight max-md:text-4xl">{PLAN_PRICES[PLAN_KEYS[i]]}</span>
                       <span className="text-gray-500 transition-colors duration-500 group-hover:text-white/70 dark:text-gray-400">{t.common.perMonth}</span>
                     </p>
                     <p className="mt-2 select-none text-gray-600 transition-colors duration-500 group-hover:text-white/80 dark:text-gray-400">{plan.tagline}</p>
-                    <ul className="mt-8 flex-1 select-none space-y-3 text-gray-700 transition-colors duration-500 group-hover:text-white dark:text-gray-300">
+                    <ul className="mt-8 flex-1 select-none space-y-3 max-md:mt-4 max-md:space-y-1.5 max-md:text-sm text-gray-700 transition-colors duration-500 group-hover:text-white dark:text-gray-300">
                       {plan.features.map((f) => (
                         <li key={f} className="flex gap-3">
                           <Check size={18} strokeWidth={2.25} className="mt-0.5 shrink-0 text-violet-600 transition-colors duration-500 group-hover:text-white dark:text-violet-300" aria-hidden />
@@ -270,7 +270,7 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
                     </ul>
                     <Link
                       href={i === 0 ? "/signup" : `/signup?plan=${PLAN_KEYS[i]}`}
-                      className={`mt-8 rounded-full py-3 text-center font-semibold transition duration-500 ${
+                      className={`mt-8 max-md:mt-4 rounded-full py-3 text-center font-semibold transition duration-500 ${
                         popular
                           ? "bg-violet-600 text-white group-hover:bg-none group-hover:bg-white group-hover:text-violet-700"
                           : "border border-gray-300 group-hover:border-white group-hover:bg-white group-hover:text-gray-900 dark:border-white/20"
@@ -286,12 +286,12 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         </section>
 
         {/* Suallar */}
-        <section id="suallar" className="bg-gray-50/80 py-28 dark:bg-white/[0.02]">
+        <section id="suallar" className="bg-gray-50/80 py-28 max-md:py-10 dark:bg-white/[0.02]">
           <div className="mx-auto max-w-3xl px-4">
             <SectionTitle eyebrow={t.faq.eyebrow} title={t.faq.title} />
-            <Appear stagger={0.06} distance={30} className="mt-14 space-y-3">
+            <Appear stagger={0.06} distance={30} className="mt-14 space-y-3 max-md:mt-6 max-md:space-y-2">
               {t.faq.items.map((item) => (
-                <details key={item.q} className="group rounded-2xl border border-gray-200 bg-white px-6 py-5 transition open:shadow-lg open:shadow-violet-500/5 dark:border-white/10 dark:bg-white/[0.03]">
+                <details key={item.q} className="group rounded-2xl border border-gray-200 bg-white px-6 py-5 max-md:px-4 max-md:py-3 max-md:text-sm transition open:shadow-lg open:shadow-violet-500/5 dark:border-white/10 dark:bg-white/[0.03]">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
                     <h3>{item.q}</h3>
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-100 text-gray-600 ring-1 ring-gray-200 transition duration-300 group-open:rotate-45 group-open:bg-violet-600 group-open:text-white group-open:ring-violet-600 dark:bg-white/10 dark:text-gray-300 dark:ring-white/10">
@@ -306,17 +306,17 @@ export function LandingPage({ locale, t }: { locale: Locale; t: Dict }) {
         </section>
 
         {/* Son çağırış */}
-        <section className="px-4 py-24">
-          <Appear className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl bg-[var(--brand)] px-6 py-20 text-center text-white sm:px-16">
-            <h2 className="relative text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{t.cta.title}</h2>
-            <p className="relative mx-auto mt-5 max-w-xl text-lg text-violet-100">{t.cta.text}</p>
-            <div className="relative mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <section className="px-4 py-24 max-md:py-8">
+          <Appear className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl bg-[var(--brand)] px-6 py-20 text-center text-white max-md:px-4 max-md:py-8 sm:px-16">
+            <h2 className="relative text-balance text-3xl font-bold leading-tight tracking-tight max-md:text-2xl sm:text-5xl">{t.cta.title}</h2>
+            <p className="relative mx-auto mt-5 max-w-xl text-lg text-violet-100 max-md:mt-3 max-md:text-base">{t.cta.text}</p>
+            <div className="relative mt-10 max-md:mt-5 max-md:gap-2 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Magnet padding={70} magnetStrength={3} wrapperClassName="w-full sm:w-auto">
-                <Link href="/signup" className="inline-block w-full rounded-full bg-white px-9 py-4 font-semibold text-violet-700 shadow-xl sm:w-auto">
+                <Link href="/signup" className="inline-block w-full rounded-full bg-white px-9 py-4 max-md:py-3 font-semibold text-violet-700 shadow-xl sm:w-auto">
                   {t.cta.primary}
                 </Link>
               </Magnet>
-              <Link href="/demo" className="w-full rounded-full border border-white/40 px-9 py-4 font-semibold text-white transition hover:bg-white/10 sm:w-auto">
+              <Link href="/demo" className="w-full rounded-full border border-white/40 px-9 py-4 max-md:py-3 font-semibold text-white transition hover:bg-white/10 sm:w-auto">
                 {t.cta.secondary}
               </Link>
             </div>

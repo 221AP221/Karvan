@@ -49,7 +49,7 @@ export function StepsTimeline({ steps }: { steps: Step[] }) {
         className="absolute bottom-6 left-[27px] top-6 w-0.5 origin-top bg-gradient-to-b from-violet-600 via-pink-500 to-amber-400"
       />
       {steps.map((step, i) => (
-        <li key={step.title} data-step className="relative flex gap-6 pb-14 last:pb-0">
+        <li key={step.title} data-step className="relative flex gap-6 pb-14 last:pb-0 max-md:gap-4 max-md:pb-6">
           <span className="relative z-10 flex flex-col items-center">
             {/* Fon rəngi xətti ikonun altında kəsir: çərçivə görünmür, xətt ikonun üstündən keçmir */}
             <span data-icon className="grid h-14 w-14 place-items-center rounded-full bg-white dark:bg-[#1d1119]">
@@ -60,8 +60,8 @@ export function StepsTimeline({ steps }: { steps: Step[] }) {
             </span>
           </span>
           <div data-body className="pt-2">
-            <h3 className="text-xl font-semibold sm:text-2xl">{step.title}</h3>
-            <p className="mt-2 text-gray-600 sm:text-lg dark:text-gray-400">{step.text}</p>
+            <h3 className="text-xl font-semibold max-md:text-base sm:text-2xl">{step.title}</h3>
+            <p className="mt-2 text-gray-600 max-md:mt-1 max-md:text-sm sm:text-lg dark:text-gray-400">{step.text}</p>
           </div>
         </li>
       ))}

@@ -10,6 +10,7 @@ import { db } from "@/lib/db";
 import { BackButton } from "@/components/BackButton";
 import { Logo } from "@/components/Logo";
 import { logout } from "../(auth)/actions";
+import { BottomNav } from "./BottomNav";
 
 // Paneldəki bölmələr: adlar seçilmiş dildən gəlir (FR-DIL-06)
 const NAV = [
@@ -60,7 +61,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <div className="panel" style={{ "--brand": brand } as React.CSSProperties}>
       {impersonating && (
-        <div className="flex items-center justify-center gap-3 bg-violet-700 px-4 py-2 text-sm text-white">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-violet-700 px-4 py-2 text-sm text-white max-md:text-xs">
           {t.shell.impersonating.split("{user}")[0]}<strong>@{profile.username}</strong>{t.shell.impersonating.split("{user}")[1]}
           <form action={stopImpersonationAction}>
             <button className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-violet-700">{t.shell.backToAdmin}</button>
@@ -68,21 +69,21 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </div>
       )}
       <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3 max-md:py-2">
           <Link href="/dashboard" aria-label={t.shell.panel}>
             <Logo />
           </Link>
           <div className="flex items-center gap-3 text-sm">
             <WorkspaceSwitcher workspaces={workspaces} roleLabels={ROLE_LABELS} />
             {profile.user.role !== "USER" && (
-              <Link href="/admin" className="rounded-full bg-gray-900 px-3 py-1 text-xs font-semibold text-white">
+              <Link href="/admin" className="rounded-full bg-gray-900 px-3 py-1 text-xs font-semibold text-white max-md:py-2">
                 {t.shell.admin}
               </Link>
             )}
             <Link href={`/${profile.username}`} target="_blank" className="hidden text-gray-600 sm:inline">
               /{profile.username} ↗
             </Link>
-            <form action={logout}>
+            <form action={logout} className="max-md:hidden">
               <button className="text-gray-500 hover:text-gray-900">{t.shell.logout}</button>
             </form>
             {/* Parametrlər sətrin ən sağında: menyu bir sətirdə qalır, ikon isə göz önündədir */}
@@ -90,7 +91,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
               <Link
                 href={SETTINGS.href}
                 title={t.nav[SETTINGS.key]}
-                className="grid h-9 w-9 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+                className="grid h-9 w-9 place-items-center max-md:h-11 max-md:w-11 rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
               >
                 <Settings size={18} aria-hidden />
                 <span className="sr-only">{t.nav[SETTINGS.key]}</span>
@@ -98,7 +99,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             )}
           </div>
         </div>
-        <nav className="mx-auto flex max-w-4xl flex-wrap gap-x-1 gap-y-0.5 px-4 pb-2 text-sm">
+        <nav className="mx-auto hidden max-w-4xl flex-wrap gap-x-1 gap-y-0.5 px-4 pb-2 text-sm md:flex">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} className="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-gray-100">
               {t.nav[item.key]}
@@ -109,10 +110,29 @@ export default async function DashboardLayout({ children }: { children: React.Re
           ))}
         </nav>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-6">
-        <BackButton hideOn={["/dashboard"]} label={t.analytics.back} className="-ml-2 mb-3" />
+      <main className="mx-auto max-w-4xl px-4 py-6 max-md:pb-28 max-md:pt-4">
+        <BackButton hideOn={["/dashboard"]} hideOnMobile={["/dashboard/orders", "/dashboard/invoices", "/dashboard/services"]} label={t.analytics.back} className="-ml-2 mb-3 max-md:mb-1" />
         {children}
       </main>
+      <BottomNav
+        moreLabel={t.shell.more}
+        items={nav.map((item) => ({ href: item.href, label: t.nav[item.key], badge: item.href === "/dashboard/orders" ? pending : undefined }))}
+        more={
+          <>
+            <Link href={`/${profile.username}`} target="_blank" className="inline-flex min-h-11 min-w-0 items-center truncate text-gray-700">
+              /{profile.username} ↗
+            </Link>
+            {can(profile.role, "account") && (
+              <Link href={SETTINGS.href} className="inline-flex min-h-11 items-center text-gray-700">
+                {t.nav[SETTINGS.key]}
+              </Link>
+            )}
+            <form action={logout}>
+              <button className="min-h-11 text-gray-500">{t.shell.logout}</button>
+            </form>
+          </>
+        }
+      />
     </div>
   );
 }

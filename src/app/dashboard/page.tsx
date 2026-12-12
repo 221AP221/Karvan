@@ -134,7 +134,7 @@ export default async function Dashboard() {
           )}
 
           {/* 4 sütun yalnız çox geniş ekranda: dar sütunda məbləğlər iki sətrə düşürdü */}
-          <section className="grid grid-cols-2 gap-3 2xl:grid-cols-4">
+          <section className="grid grid-cols-2 gap-3 max-md:gap-2 2xl:grid-cols-4">
             <Stat label={t.paidThisMonth} value={formatTotals(paidThisMonth)} />
             <Stat label={t.outstanding} value={formatTotals(outstanding)} />
             <Stat label={t.pendingOrders} value={String(pendingOrders)} href={pendingOrders ? "/dashboard/orders" : undefined} />
@@ -205,6 +205,6 @@ function Stat({ label, value, href }: { label: string; value: string; href?: str
       <p className="mt-auto truncate pt-1 text-base font-semibold whitespace-nowrap">{value}</p>
     </>
   );
-  const className = "flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-4";
+  const className = "flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-4 max-md:rounded-xl max-md:p-3";
   return href ? <Link href={href} className={`${className} hover:border-[var(--brand)]`}>{body}</Link> : <div className={className}>{body}</div>;
 }

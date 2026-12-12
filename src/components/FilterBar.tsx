@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle, Search, X } from "lucide-react";
+import { LoaderCircle, Search, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { DateField } from "@/components/DateField";
@@ -22,7 +22,7 @@ export function FilterBar({
 }: {
   fields: FilterField[];
   total: number;
-  labels?: { all: string; results: string; clear?: string };
+  labels?: { all: string; results: string; clear?: string; filters?: string };
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -42,11 +42,16 @@ export function FilterBar({
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const active = fields.some((f) => params.get(f.name));
+  // Telefonda seçimlər düymə arxasında yığılır; düymədəki rəqəm aktiv filtrlərin sayıdır
+  const [open, setOpen] = useState(false);
+  const filterCount = fields.filter((f) => f.type !== "search" && params.get(f.name)).length;
+  const collapsible = Boolean(search) && fields.length > 1;
 
   return (
     <div className="mb-5 flex flex-col gap-3">
       {search && (
-        <label className="relative block">
+        <div className="flex gap-2">
+        <label className="relative block min-w-0 flex-1">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden />
           <input
             value={query}
@@ -58,11 +63,24 @@ export function FilterBar({
             }}
             placeholder={search.placeholder}
             aria-label={search.placeholder}
-            className={`${control} w-full pl-9 pr-3`}
+            className={`${control} w-full pl-9 pr-3 max-md:h-11`}
           />
         </label>
+        {collapsible && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={labels.filters ?? "Filtr"}
+            onClick={() => setOpen(!open)}
+            className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-md border bg-white md:hidden ${open || filterCount ? "border-[var(--brand)] text-[var(--brand)]" : "border-gray-300 text-gray-600"}`}
+          >
+            <SlidersHorizontal size={18} aria-hidden />
+            {filterCount > 0 && <span className="absolute -right-1.5 -top-1.5 rounded-full bg-[var(--brand)] px-1.5 text-[11px] leading-4 text-white">{filterCount}</span>}
+          </button>
+        )}
+        </div>
       )}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className={`flex flex-wrap items-center gap-2 ${collapsible && !open ? "max-md:hidden" : ""}`}>
         {fields.map((f) =>
           f.type === "select" ? (
             <Select

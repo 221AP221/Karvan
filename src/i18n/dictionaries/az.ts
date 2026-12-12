@@ -419,6 +419,7 @@ export const az = {
     shell: {
       logout: "Çıxış",
       admin: "Admin",
+      more: "Daha çox",
       backToAdmin: "Admin panelə qayıt",
       impersonating: "Admin kimi {user} hesabına baxırsınız",
       panel: "Panel",

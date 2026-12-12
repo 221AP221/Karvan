@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/ActionForm";
+import { Fold } from "@/components/Fold";
 import { Card, Field, inputClass, secondaryButtonClass } from "@/components/ui";
 import { requirePageAccess } from "@/lib/auth";
 import { getExtra } from "@/i18n/extra";
@@ -32,10 +33,19 @@ export default async function Tools() {
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 max-md:gap-3">
       <h1 className="text-2xl font-bold">{t.tools}</h1>
 
-      <Card title={t.recurring}>
+      <Card>
+        <Fold
+          summary={
+            <>
+              {t.recurring}
+              {recurring.length > 0 && <span className="text-sm font-medium text-gray-400">{recurring.length}</span>}
+            </>
+          }
+        >
+        <h2 className="mb-4 font-semibold max-md:hidden">{t.recurring}</h2>
         <ul className="mb-4 flex flex-col gap-2 text-sm">
           {recurring.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center justify-between gap-2">
@@ -57,9 +67,19 @@ export default async function Tools() {
             <Field label={t.firstDate} name="firstDate" type="date" required />
           </div>
         </ActionForm>
+        </Fold>
       </Card>
 
-      <Card title={t.packages}>
+      <Card>
+        <Fold
+          summary={
+            <>
+              {t.packages}
+              {packages.length > 0 && <span className="text-sm font-medium text-gray-400">{packages.length}</span>}
+            </>
+          }
+        >
+        <h2 className="mb-4 font-semibold max-md:hidden">{t.packages}</h2>
         <ul className="mb-4 flex flex-col gap-2 text-sm">
           {packages.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center justify-between gap-2">
@@ -88,9 +108,19 @@ export default async function Tools() {
             {t.autoCount}
           </label>
         </ActionForm>
+        </Fold>
       </Card>
 
-      <Card title={t.offers}>
+      <Card>
+        <Fold
+          summary={
+            <>
+              {t.offers}
+              {offers.length > 0 && <span className="text-sm font-medium text-gray-400">{offers.length}</span>}
+            </>
+          }
+        >
+        <h2 className="mb-4 font-semibold max-md:hidden">{t.offers}</h2>
         <ul className="mb-4 flex flex-col gap-2 text-sm">
           {offers.map((o) => (
             <li key={o.id}>
@@ -113,9 +143,19 @@ export default async function Tools() {
             <textarea name="terms" rows={5} required className={inputClass} />
           </label>
         </ActionForm>
+        </Fold>
       </Card>
 
-      <Card title={t.gifts}>
+      <Card>
+        <Fold
+          summary={
+            <>
+              {t.gifts}
+              {gifts.length > 0 && <span className="text-sm font-medium text-gray-400">{gifts.length}</span>}
+            </>
+          }
+        >
+        <h2 className="mb-4 font-semibold max-md:hidden">{t.gifts}</h2>
         <p className="mb-3 text-sm text-gray-500">{t.giftNote}</p>
         <ul className="mb-4 flex flex-col gap-3 text-sm">
           {gifts.map((g) => (
@@ -137,6 +177,7 @@ export default async function Tools() {
             <Field label={t.amount} name="amountQepik" inputMode="decimal" required />
           </div>
         </ActionForm>
+        </Fold>
       </Card>
     </div>
   );

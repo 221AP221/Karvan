@@ -14,6 +14,7 @@ import { PLAN_LIMITS } from "@/lib/plans";
 import { absoluteUrl, breadcrumbs, clamp, fill, jsonLdScript } from "@/lib/seo";
 import { type SearchParams, param } from "@/lib/search-params";
 import { SERVICE_CATEGORIES, localizedCategory } from "@/lib/services";
+import { Fold } from "@/components/Fold";
 import { AutoSubmit } from "./AutoSubmit";
 import { SelectInput } from "@/components/Select";
 
@@ -176,6 +177,7 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const path = CATALOG_PATH[locale];
   const seo = catalogSeo(locale, sp, total);
+  const filterCount = [category, city, price, currency, min, max, verified].filter(Boolean).length;
   const active = Boolean(q || category || city || price || currency || min || max || verified || sort !== "recommended");
 
   const pageHref = (n: number) => {
@@ -190,25 +192,34 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(catalogJsonLd(locale, seo, services, total))} />
       <Header locale={locale} nav={dict.nav} common={dict.common} paths={CATALOG_PATH} onHome={false} />
 
-      <section className="relative overflow-hidden border-b border-gray-100 pb-10 pt-28 dark:border-white/5">
+      <section className="relative overflow-hidden border-b border-gray-100 pb-10 pt-28 max-md:pb-4 max-md:pt-20 dark:border-white/5">
         <div className="relative mx-auto max-w-6xl px-4">
           {/* Sahə seçiləndə başlıq həmin sahəni göstərir: axtarışda bu səhifə o söz üzrə tanınır */}
-          <h1 className="max-w-3xl text-balance text-4xl font-bold leading-tight sm:text-5xl">{seo.label ? seo.title : t.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">{t.text}</p>
+          <h1 className="max-w-3xl text-balance text-4xl font-bold leading-tight max-md:text-2xl sm:text-5xl">{seo.label ? seo.title : t.title}</h1>
+          <p className="mt-4 max-w-2xl text-lg max-md:mt-1 max-md:text-sm text-gray-600 dark:text-gray-400">{t.text}</p>
 
           {/* GET formu: filtrlər URL-də qalır, link paylaşmaq olur, JS olmadan da işləyir */}
-          <form action={path} className="mt-8 rounded-3xl border border-gray-200 bg-white p-3 shadow-xl shadow-violet-900/5 dark:border-white/10 dark:bg-white/[0.04]">
+          <form action={path} className="mt-8 max-md:mt-4 max-md:rounded-2xl max-md:p-2 rounded-3xl border border-gray-200 bg-white p-3 shadow-xl shadow-violet-900/5 dark:border-white/10 dark:bg-white/[0.04]">
             <AutoSubmit />
             <div className="flex gap-2">
-              <label className="relative flex-1">
+              <label className="relative min-w-0 flex-1">
                 <span className="sr-only">{t.search}</span>
                 <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden />
                 <input name="q" defaultValue={q} placeholder={t.search} className={`${control} h-12 pl-11 text-base`} />
               </label>
-              <button className="h-12 shrink-0 rounded-xl bg-gray-900 px-6 font-semibold text-white transition hover:bg-gray-800 dark:bg-white dark:text-gray-900">{t.searchButton}</button>
+              <button className="h-12 shrink-0 rounded-xl bg-gray-900 px-6 max-md:px-4 font-semibold text-white transition hover:bg-gray-800 dark:bg-white dark:text-gray-900">{t.searchButton}</button>
             </div>
-            <fieldset className="mt-3">
-              <legend className="flex items-center gap-2 px-2 pb-2 text-sm font-medium text-gray-600 dark:text-gray-300">
+            <Fold
+              className="mt-3 max-md:mt-1 max-md:px-2"
+              summary={
+                <span className="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300">
+                  <SlidersHorizontal size={16} aria-hidden /> {t.filters}
+                  {filterCount > 0 && <span className="rounded-full bg-[var(--brand,#d6127e)] px-1.5 text-[11px] leading-4 text-white">{filterCount}</span>}
+                </span>
+              }
+            >
+            <fieldset>
+              <legend className="flex items-center gap-2 px-2 pb-2 text-sm font-medium text-gray-600 max-md:sr-only dark:text-gray-300">
                 <SlidersHorizontal size={16} aria-hidden /> {t.filters}
               </legend>
               <div className="grid grid-cols-2 gap-2 px-1 pb-1 lg:grid-cols-4">
@@ -292,11 +303,12 @@ export async function CatalogPage({ locale, searchParams }: { locale: Locale; se
                 </div>
               </div>
             </fieldset>
+            </Fold>
           </form>
         </div>
       </section>
 
-      <main className="mx-auto max-w-6xl px-4 py-10">
+      <main className="mx-auto max-w-6xl px-4 py-10 max-md:py-4">
         <p className="mb-5 text-sm text-gray-500" aria-live="polite">
           {t.results.replace("{n}", String(total))}
         </p>

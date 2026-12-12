@@ -416,6 +416,7 @@ export const ru: typeof az = {
     shell: {
       logout: "Выйти",
       admin: "Админ",
+      more: "Ещё",
       backToAdmin: "Вернуться в админ-панель",
       impersonating: "Вы смотрите аккаунт {user} как администратор",
       panel: "Панель",

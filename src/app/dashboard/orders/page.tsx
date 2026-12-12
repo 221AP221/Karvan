@@ -137,16 +137,16 @@ export default async function Orders({ searchParams }: { searchParams: SearchPar
         </section>
       )}
 
-      <div className="mb-5 grid grid-cols-3 gap-3">
+      <div className="mb-5 grid grid-cols-3 gap-3 max-md:mb-3 max-md:gap-2">
         {(Object.keys(ORDER_STYLE) as OrderStatus[]).map((s) => (
           <Link
             key={s}
             href={status === s ? "/dashboard/orders" : `/dashboard/orders?status=${s}`}
             scroll={false}
-            className={`rounded-2xl border bg-white p-4 transition hover:border-[var(--brand)] ${status === s ? "border-[var(--brand)] ring-2 ring-[var(--brand)]/15" : "border-gray-200"}`}
+            className={`rounded-2xl border bg-white p-4 transition max-md:rounded-xl max-md:p-2.5 hover:border-[var(--brand)] ${status === s ? "border-[var(--brand)] ring-2 ring-[var(--brand)]/15" : "border-gray-200"}`}
           >
             <p className="text-xs text-gray-500">{statusLabel(s, t)}</p>
-            <p className="mt-1 text-2xl font-semibold">{count(s)}</p>
+            <p className="mt-1 text-2xl font-semibold max-md:text-lg">{count(s)}</p>
           </Link>
         ))}
       </div>
@@ -174,7 +174,7 @@ export default async function Orders({ searchParams }: { searchParams: SearchPar
       ) : (
         <ul className="flex flex-col gap-3">
           {orders.map((order) => (
-            <li key={order.id} className="rounded-2xl border border-gray-200 bg-white p-5">
+            <li key={order.id} className="rounded-2xl border border-gray-200 bg-white p-5 max-md:p-3">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -206,7 +206,7 @@ export default async function Orders({ searchParams }: { searchParams: SearchPar
                   )}
                 </div>
                 {order.invoice && (
-                  <Link href={`/dashboard/invoices/${order.invoice.id}`} prefetch={false} className="flex flex-col items-end gap-1 rounded-xl px-3 py-2 text-right hover:bg-gray-50">
+                  <Link href={`/dashboard/invoices/${order.invoice.id}`} prefetch={false} className="flex flex-col items-end gap-1 rounded-xl px-3 py-2 text-right hover:bg-gray-50 max-md:min-h-11 max-md:w-full max-md:flex-row max-md:items-center max-md:justify-between max-md:rounded-none max-md:border-t max-md:border-gray-100 max-md:px-0 max-md:pb-0">
                     <span className="tabular-nums text-xs text-gray-500">{order.invoice.number}</span>
                     <span className="font-semibold">{formatMoney(order.invoice.totalQepik, order.invoice.currency)}</span>
                     <StatusBadge status={effectiveStatus(order.invoice)} words={dict.common} />

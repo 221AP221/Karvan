@@ -418,6 +418,7 @@ export const en: typeof az = {
     shell: {
       logout: "Log out",
       admin: "Admin",
+      more: "More",
       backToAdmin: "Back to admin panel",
       impersonating: "You are viewing {user} as an admin",
       panel: "Dashboard",

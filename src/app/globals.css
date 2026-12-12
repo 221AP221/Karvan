@@ -104,3 +104,11 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .animate-blob, .animate-caret, .animate-marquee, .animate-marquee-reverse, .animate-auth-up, .animate-auth-down { animation: none; }
 }
+
+/* Telefon: 16px-dən kiçik sahəyə toxunanda iOS səhifəni böyüdür */
+@media (max-width: 767.98px) {
+  input:not([type="checkbox"], [type="radio"]), select, textarea { font-size: 16px; }
+  .panel h1 { font-size: 1.25rem; line-height: 1.75rem; }
+  /* Alt menyu olan səhifələrdə cookie bildirişi onun üstündə durur */
+  body:has(.bottom-nav) [aria-label="Cookie bildirişi"] { bottom: 3.5rem; }
+}

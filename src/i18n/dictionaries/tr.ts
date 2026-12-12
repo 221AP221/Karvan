@@ -415,6 +415,7 @@ export const tr: typeof az = {
     shell: {
       logout: "Çıkış",
       admin: "Yönetim",
+      more: "Diğer",
       backToAdmin: "Yönetim paneline dön",
       impersonating: "Yönetici olarak {user} hesabına bakıyorsunuz",
       panel: "Panel",

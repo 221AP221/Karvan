@@ -207,7 +207,7 @@ export default async function ProfilePage({ params }: Props) {
       <Lightbox />
       {!profile.user.blockedAt && profile.showInCatalog && <SellerJsonLd profile={profile} />}
       {/* Üz qabığı */}
-      <div className="relative h-40 overflow-hidden sm:h-56">
+      <div className="relative h-40 overflow-hidden max-md:h-28 sm:h-56">
         {profile.coverUrl ? (
           <img src={profile.coverUrl} alt="" className="h-full w-full object-cover" />
         ) : (
@@ -224,19 +224,21 @@ export default async function ProfilePage({ params }: Props) {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 lg:grid-cols-[340px_1fr] lg:gap-8">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 max-md:gap-2 lg:grid-cols-[340px_1fr] lg:gap-8">
         {/* Sol: profil kartı */}
-        <aside className="relative z-10 -mt-16 lg:sticky lg:top-6 lg:-mt-24 lg:self-start">
+        <aside className="relative z-10 -mt-16 max-md:-mt-10 lg:sticky lg:top-6 lg:-mt-24 lg:self-start">
          <StickyProfile>
-          <div className="rounded-3xl border border-gray-200 bg-white p-6 text-center shadow-xl shadow-gray-900/5 transition-[padding] duration-300 lg:text-left lg:group-data-[compact=true]/profile:p-4">
+          <div className="rounded-3xl border border-gray-200 bg-white p-6 text-center max-md:p-4 shadow-xl shadow-gray-900/5 transition-[padding] duration-300 lg:text-left lg:group-data-[compact=true]/profile:p-4">
+            <div className="max-md:flex max-md:items-center max-md:gap-3 max-md:text-left">
             {profile.avatarUrl ? (
-              <img src={profile.avatarUrl} alt={profile.displayName} className="mx-auto h-28 w-28 rounded-full object-cover ring-4 ring-white shadow-lg transition-all duration-300 lg:mx-0 lg:group-data-[compact=true]/profile:h-14 lg:group-data-[compact=true]/profile:w-14" />
+              <img src={profile.avatarUrl} alt={profile.displayName} className="mx-auto h-28 w-28 max-md:mx-0 max-md:h-16 max-md:w-16 max-md:shrink-0 rounded-full object-cover ring-4 ring-white shadow-lg transition-all duration-300 lg:mx-0 lg:group-data-[compact=true]/profile:h-14 lg:group-data-[compact=true]/profile:w-14" />
             ) : (
-              <span className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-[var(--brand)] text-3xl font-bold text-white ring-4 ring-white shadow-lg transition-all duration-300 lg:mx-0 lg:group-data-[compact=true]/profile:h-14 lg:group-data-[compact=true]/profile:w-14 lg:group-data-[compact=true]/profile:text-lg">
+              <span className="mx-auto grid h-28 w-28 place-items-center max-md:mx-0 max-md:h-16 max-md:w-16 max-md:shrink-0 max-md:text-xl rounded-full bg-[var(--brand)] text-3xl font-bold text-white ring-4 ring-white shadow-lg transition-all duration-300 lg:mx-0 lg:group-data-[compact=true]/profile:h-14 lg:group-data-[compact=true]/profile:w-14 lg:group-data-[compact=true]/profile:text-lg">
                 {initials(profile.displayName)}
               </span>
             )}
-            <h1 className="mt-4 inline-flex items-center gap-1.5 text-2xl font-bold transition-all duration-300 lg:group-data-[compact=true]/profile:mt-2 lg:group-data-[compact=true]/profile:text-base">
+            <div className="min-w-0">
+            <h1 className="mt-4 max-md:mt-0 max-md:text-xl inline-flex items-center gap-1.5 text-2xl font-bold transition-all duration-300 lg:group-data-[compact=true]/profile:mt-2 lg:group-data-[compact=true]/profile:text-base">
               {profile.displayName}
               {owner?.identityVerifiedAt && (
                 <BadgeCheck size={22} strokeWidth={2.25} className="shrink-0 fill-sky-500 text-white" aria-label={t.identityVerified}>
@@ -251,11 +253,11 @@ export default async function ProfilePage({ params }: Props) {
                 href="#reyler"
                 className="mt-2 inline-flex rounded-lg transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] lg:group-data-[compact=true]/profile:hidden"
               >
-                <RatingBadge value={profile.ratingAvg} count={profile.ratingCount} label={t.ratingLabel} className="justify-center lg:justify-start" />
+                <RatingBadge value={profile.ratingAvg} count={profile.ratingCount} label={t.ratingLabel} className="justify-center max-md:justify-start lg:justify-start" />
               </a>
             )}
             {(profile.profession || profile.city) && (
-              <p className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-gray-500 lg:justify-start lg:group-data-[compact=true]/profile:text-xs">
+              <p className="mt-1 flex flex-wrap items-center justify-center max-md:justify-start gap-x-3 gap-y-1 text-sm text-gray-500 lg:justify-start lg:group-data-[compact=true]/profile:text-xs">
                 {/* Peşə: kataloqda eyni sahədəki digər satıcılar */}
                 {profile.profession && (
                   <Link
@@ -272,13 +274,16 @@ export default async function ProfilePage({ params }: Props) {
                 )}
               </p>
             )}
-            {profile.bio && <p className="mt-3 text-pretty text-gray-600 lg:group-data-[compact=true]/profile:hidden">{profile.bio}</p>}
+            </div>
+            </div>
+            {profile.bio && <p className="mt-3 max-md:text-sm text-pretty text-gray-600 lg:group-data-[compact=true]/profile:hidden">{profile.bio}</p>}
 
+            <div className="max-md:mt-3 max-md:flex max-md:flex-wrap max-md:items-center max-md:justify-center max-md:gap-2">
             {/* Böyük ekranda nömrə sağ yuxarıdadır, kiçikdə burada */}
-            {profile.phone && <CallButton phone={profile.phone} label={t.call} className="mt-5 inline-flex lg:hidden" />}
+            {profile.phone && <CallButton phone={profile.phone} label={t.call} className="mt-5 inline-flex max-md:mt-0 lg:hidden" />}
 
             {socials.length > 0 && (
-              <ul className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start lg:group-data-[compact=true]/profile:hidden">
+              <ul className="mt-5 flex flex-wrap justify-center gap-2 max-md:mt-0 lg:justify-start lg:group-data-[compact=true]/profile:hidden">
                 {socials.map((link) => (
                   <li key={link.id}>
                     <a
@@ -297,9 +302,10 @@ export default async function ProfilePage({ params }: Props) {
                 ))}
               </ul>
             )}
+            </div>
 
             {links.length > 0 && (
-              <ul className="mt-5 flex flex-col gap-2 lg:group-data-[compact=true]/profile:hidden">
+              <ul className="max-md:mt-3 mt-5 flex flex-col gap-2 lg:group-data-[compact=true]/profile:hidden">
                 {links.map((link) => (
                   <li key={link.id}>
                     <a
@@ -308,7 +314,7 @@ export default async function ProfilePage({ params }: Props) {
                       rel="noopener noreferrer"
                       data-track="LINK_CLICK"
                       data-track-target={link.label}
-                      className="group flex items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-left font-medium transition hover:border-[var(--brand)] hover:shadow-md"
+                      className="group flex items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 max-md:py-2.5 text-left font-medium transition hover:border-[var(--brand)] hover:shadow-md"
                     >
                       {link.label}
                       <ArrowUpRight size={18} strokeWidth={1.75} className="shrink-0 text-gray-400 transition group-hover:text-[var(--brand)]" aria-hidden />
@@ -324,7 +330,7 @@ export default async function ProfilePage({ params }: Props) {
         {/* Sağ: məzmun */}
         <main className="min-w-0 lg:pt-8">
           {/* Naviqasiya zənciri: ziyarətçi kataloqa qayıda bilir, axtarış sistemi səhifənin yerini anlayır */}
-          <nav aria-label={t.nav} className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
+          <nav aria-label={t.nav} className="mb-4 max-md:hidden flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
             <Link href="/" className="hover:text-gray-900">
               Karvan
             </Link>
@@ -344,9 +350,9 @@ export default async function ProfilePage({ params }: Props) {
             <span className="text-gray-700">{profile.displayName}</span>
           </nav>
           {(sections.length > 1 || profile.phone) && (
-            <div className={`sticky top-0 z-10 -mx-4 mb-6 items-center gap-3 ${sections.length > 1 ? "flex" : "hidden lg:flex"} bg-gray-50/90 px-4 py-3 backdrop-blur lg:mx-0 lg:px-0`}>
+            <div className={`sticky top-0 z-10 -mx-4 mb-6 max-md:mb-3 max-md:py-2 items-center gap-3 ${sections.length > 1 ? "flex" : "hidden lg:flex"} bg-gray-50/90 px-4 py-3 backdrop-blur lg:mx-0 lg:px-0`}>
               {sections.length > 1 && (
-                <nav className="flex min-w-0 flex-1 gap-2 overflow-x-auto">
+                <nav className="flex min-w-0 flex-1 gap-2 overflow-x-auto max-md:[scrollbar-width:none]">
                   {sections.map((s) => (
                     <a key={s.id} href={`#${s.id}`} className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-[var(--brand)] hover:text-[var(--brand)]">
                       {s.label}
@@ -358,14 +364,14 @@ export default async function ProfilePage({ params }: Props) {
             </div>
           )}
 
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-10 max-md:gap-6">
             {profile.services.length > 0 && (
               <section>
                 <SectionHeading id="xidmetler" icon={ShoppingBag} title={t.services} />
                 <ul className="grid gap-3 md:grid-cols-2">
                   {profile.services.map((service) => (
-                    <li key={service.id} data-lightbox-group className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 transition hover:shadow-lg hover:shadow-gray-900/5">
-                      {service.imageUrl && <img src={service.imageUrl} alt={service.title} loading="lazy" data-lightbox className="-mx-5 -mt-5 mb-4 aspect-[16/9] w-[calc(100%+2.5rem)] max-w-none cursor-zoom-in object-cover" />}
+                    <li key={service.id} data-lightbox-group className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 max-md:p-4 transition hover:shadow-lg hover:shadow-gray-900/5">
+                      {service.imageUrl && <img src={service.imageUrl} alt={service.title} loading="lazy" data-lightbox className="-mx-5 -mt-5 mb-4 aspect-[16/9] w-[calc(100%+2.5rem)] max-md:-mx-4 max-md:-mt-4 max-md:mb-3 max-md:w-[calc(100%+2rem)] max-w-none cursor-zoom-in object-cover" />}
                       <div className="flex items-start justify-between gap-4">
                         <h3 className="font-semibold">{service.title}</h3>
                         <span className="shrink-0 rounded-full bg-[var(--brand)]/10 px-3 py-1 text-sm font-semibold text-[var(--brand)]">
