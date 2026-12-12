@@ -49,10 +49,10 @@ const signupSchema = (e: Errors) =>
       terms: z.literal("on", e.terms), // qəbul edilməyibsə hesab yaradılmır
     })
     .superRefine((v, ctx) => {
-      if (v.citizenship === "AZ" && !/^[A-Z0-9]{7}$/.test(v.document)) {
+      if (v.document && v.citizenship === "AZ" && !/^[A-Z0-9]{7}$/.test(v.document)) {
         ctx.addIssue({ code: "custom", path: ["document"], message: e.fin });
       }
-      if (v.citizenship === "FOREIGN" && !/^[A-Z0-9]{5,20}$/.test(v.document)) {
+      if (v.document && v.citizenship === "FOREIGN" && !/^[A-Z0-9]{5,20}$/.test(v.document)) {
         ctx.addIssue({ code: "custom", path: ["document"], message: e.passport });
       }
       if (v.password !== v.confirm) ctx.addIssue({ code: "custom", path: ["confirm"], message: e.mismatch });
@@ -73,7 +73,7 @@ export async function signup(_: AuthState, form: FormData): Promise<AuthState> {
     db.user.findUnique({ where: { email }, select: { id: true } }),
     db.profile.findUnique({ where: { username }, select: { id: true } }),
     db.user.findUnique({ where: { phone: phone! }, select: { id: true } }),
-    citizenship === "AZ" ? db.user.findUnique({ where: { finCode: document }, select: { id: true } }) : null,
+    citizenship === "AZ" && document ? db.user.findUnique({ where: { finCode: document }, select: { id: true } }) : null,
   ]);
   if (emailTaken) return fail(e.emailTaken, "email");
   if (usernameTaken) return fail(e.usernameTaken, "username");
@@ -87,8 +87,8 @@ export async function signup(_: AuthState, form: FormData): Promise<AuthState> {
       email,
       phone,
       citizenship,
-      finCode: citizenship === "AZ" ? document : null,
-      passportNumber: citizenship === "FOREIGN" ? document : null,
+      finCode: citizenship === "AZ" && document ? document : null,
+      passportNumber: citizenship === "FOREIGN" && document ? document : null,
       passwordHash: await hashPassword(password),
       termsAcceptedAt: new Date(),
       termsVersion: TERMS_VERSION,

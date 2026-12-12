@@ -1,8 +1,12 @@
 import { getPublicInvoice, invoiceUrl } from "@/lib/invoices";
 import { renderInvoicePdf } from "@/lib/pdf/InvoiceDocument";
 import { PLAN_LIMITS } from "@/lib/plans";
+import { LIMITS, limitByIp, tooMany } from "@/lib/rate-limit";
 
 export async function GET(_: Request, { params }: { params: Promise<{ publicId: string }> }) {
+  const limit = await limitByIp("invoice-pdf", LIMITS.invoicePdf.max, LIMITS.invoicePdf.windowMs);
+  if (!limit.ok) return tooMany(limit);
+
   const invoice = await getPublicInvoice((await params).publicId);
   if (!invoice) return new Response("Tapılmadı", { status: 404 });
 

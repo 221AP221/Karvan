@@ -29,7 +29,7 @@ export function PasswordForm() {
   );
 }
 
-export function PaymentForm({ values }: { values: Record<"invoicePrefix" | "accountName" | "bankName" | "cardNumber" | "iban", string> }) {
+export function PaymentForm({ values }: { values: Record<"invoicePrefix" | "accountName" | "bankName" | "cardNumber" | "iban" | "paymentLink", string> }) {
   return (
     <ActionForm action={updatePaymentSettings} submitLabel="Yadda saxla" successMessage="Yadda saxlanıldı">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -39,6 +39,16 @@ export function PaymentForm({ values }: { values: Record<"invoicePrefix" | "acco
         <Field label="Kart nömrəsi" name="cardNumber" defaultValue={values.cardNumber} inputMode="numeric" placeholder="0000 0000 0000 0000" />
         <div className="sm:col-span-2">
           <Field label="IBAN" name="iban" defaultValue={values.iban} placeholder="AZ00 XXXX 0000 0000 0000 0000 0000" />
+        </div>
+        <div className="sm:col-span-2">
+          <Field
+            label="Ödəniş linki"
+            name="paymentLink"
+            type="url"
+            defaultValue={values.paymentLink}
+            placeholder="https://..."
+            hint="Payriff, m10 və ya bankınızın ödəniş linki. Fakturada düymə və QR kimi görünür, pul birbaşa sizə gedir."
+          />
         </div>
       </div>
     </ActionForm>

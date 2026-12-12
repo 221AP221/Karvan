@@ -44,8 +44,12 @@ export async function runInactivityCleanup({ dryRun = false } = {}) {
     // unutqanlığına görə hesabını (və gəlirini) itirməməlidir.
     const activePaid = u.subscription?.plan !== "FREE" && !!u.subscription?.currentPeriodEnd && u.subscription.currentPeriodEnd.getTime() > now;
 
-    if (idleDays >= days) {
-      if (activePaid) continue;
+    // Müddət dolsa belə, xəbərdarlıq getməmiş (və ya üstündən NOTICE_DAYS keçməmiş) hesab silinmir.
+    // `inactiveNoticeAt` hər girişdə sıfırlanır, ona görə köhnə xəbərdarlıq sayılmır.
+    const noticeExpired = !!u.inactiveNoticeAt && now - u.inactiveNoticeAt.getTime() >= NOTICE_DAYS * DAY;
+
+    if (idleDays >= days && u.inactiveNoticeAt) {
+      if (activePaid || !noticeExpired) continue;
       deleted.push(u.email ?? u.id);
       if (!dryRun) {
         await logActivity({ userId: u.id, email: u.email ?? undefined, action: "inactive_delete", details: `${Math.floor(idleDays)} gün passiv` });
@@ -56,7 +60,7 @@ export async function runInactivityCleanup({ dryRun = false } = {}) {
 
     if (idleDays >= days - NOTICE_DAYS && !u.inactiveNoticeAt && u.email) {
       if (!dryRun) {
-        const left = Math.max(1, Math.ceil(days - idleDays));
+        const left = Math.max(NOTICE_DAYS, Math.ceil(days - idleDays));
         const sent = await sendEmail({
           to: u.email,
           subject: "Karvan: hesabınız silinmək üzrədir",

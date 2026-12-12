@@ -8,6 +8,7 @@ import { formatMoney } from "@/lib/money";
 import { PLAN_NAMES } from "@/lib/plans";
 import { type SearchParams, param } from "@/lib/search-params";
 import { CheckoutForm } from "./CheckoutForm";
+import { DocumentForm } from "./DocumentForm";
 
 export const metadata: Metadata = { title: "Ödəniş" };
 
@@ -20,6 +21,8 @@ export default async function Checkout({ searchParams }: { searchParams: SearchP
   const profile = await requirePageAccess("billing");
   const sub = await db.subscription.findUnique({ where: { userId: profile.userId }, select: { plan: true, currentPeriodEnd: true } });
   const carryDays = carryOverDays(sub, plan);
+  const owner = await db.user.findUnique({ where: { id: profile.userId }, select: { finCode: true, passportNumber: true } });
+  if (!owner?.finCode && !owner?.passportNumber) return <DocumentForm />;
 
   return (
     <CheckoutForm

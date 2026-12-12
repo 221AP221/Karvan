@@ -1,7 +1,7 @@
-import path from "node:path";
-import { Document, Font, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { Document, Image, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import QRCode from "qrcode";
 import { formatMoney } from "@/lib/money";
+import "./fonts";
 
 export type InvoicePdfData = {
   number: string;
@@ -14,6 +14,7 @@ export type InvoicePdfData = {
     iban: string | null;
     bankName: string | null;
     accountName: string | null;
+    paymentLink: string | null;
   };
   customer: { name: string; phone: string | null };
   items: { title: string; quantity: number; unitQepik: number }[];
@@ -26,17 +27,6 @@ export type InvoicePdfData = {
 };
 
 const date = (d: Date) => d.toLocaleDateString("az-AZ", { day: "2-digit", month: "2-digit", year: "numeric" });
-
-// Standart PDF şriftlərində ə, ğ, ı, ş hərfləri yoxdur.
-const fonts = path.join(process.cwd(), "assets/fonts");
-Font.register({
-  family: "DejaVu Sans",
-  fonts: [
-    { src: path.join(fonts, "DejaVuSans.ttf") },
-    { src: path.join(fonts, "DejaVuSans-Bold.ttf"), fontWeight: 700 },
-  ],
-});
-Font.registerHyphenationCallback((word) => [word]);
 
 function InvoiceDocument({ data, qr }: { data: InvoicePdfData; qr: string }) {
   const s = StyleSheet.create({
@@ -104,6 +94,7 @@ function InvoiceDocument({ data, qr }: { data: InvoicePdfData; qr: string }) {
           {data.seller.bankName && <Text>Bank: {data.seller.bankName}</Text>}
           {data.seller.cardNumber && <Text>Kart: {data.seller.cardNumber}</Text>}
           {data.seller.iban && <Text>IBAN: {data.seller.iban}</Text>}
+          {data.seller.paymentLink && <Link src={data.seller.paymentLink}>Ödəniş linki: {data.seller.paymentLink}</Link>}
           <Text style={[s.muted, { marginTop: 6 }]}>Onlayn ödəniş və status: {data.url}</Text>
         </View>
 

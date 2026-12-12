@@ -97,6 +97,7 @@ export default async function Settings() {
               bankName: profile.bankName ?? "",
               cardNumber: profile.cardNumber ?? "",
               iban: profile.iban ?? "",
+              paymentLink: profile.paymentLink ?? "",
             }}
           />
         </SettingRow>

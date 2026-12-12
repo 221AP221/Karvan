@@ -28,7 +28,7 @@ export default function Privacy() {
         <DataTable
           head={["Kateqoriya", "Nə toplanır", "Mənbə"]}
           rows={[
-            ["Hesab məlumatı", "ad, soyad, brend adı, e-poçt, telefon, vətəndaşlıq, FİN/pasport nömrəsi", "satıcı qeydiyyatda verir"],
+            ["Hesab məlumatı", "ad, soyad, brend adı, e-poçt, telefon, vətəndaşlıq, FİN/pasport nömrəsi (könüllü; ödənişli tarif üçün tələb olunur)", "satıcı qeydiyyatda verir"],
             ["Profil məzmunu", "səhifə ünvanı, peşə, şəhər, bio, şəkillər, sosial linklər, portfolio", "satıcı özü daxil edir"],
             ["Biznes məlumatı", "xidmətlər, qiymətlər, sifarişlər, fakturalar, ödəniş qeydləri, bank rekvizitləri", "satıcının fəaliyyəti"],
             ["Müştəri məlumatı", "ad, telefon, e-poçt (könüllü), sifariş qeydi", "müştəri sifariş formasında verir"],

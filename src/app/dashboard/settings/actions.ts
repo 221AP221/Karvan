@@ -4,6 +4,7 @@ import { logActivity } from "@/lib/activity";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { parsePaymentLink } from "@/lib/payment-link";
 import { endSession, hashPassword, requirePermission, requireProfile, verifyPassword } from "@/lib/auth";
 import { AUTO_DELETE_OPTIONS } from "@/lib/inactivity";
 import { db } from "@/lib/db";
@@ -55,6 +56,11 @@ const PaymentInput = z.object({
   invoicePrefix: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{2,6}$/, "Prefiks 2-6 hərf/rəqəm olmalıdır"),
   accountName: optional,
   bankName: optional,
+  paymentLink: z
+    .string()
+    .transform(parsePaymentLink)
+    .refine((v) => v !== false, "Ödəniş linki https ilə başlayan düzgün ünvan olmalıdır")
+    .transform((v) => v || null),
   cardNumber: z
     .string()
     .transform((v) => v.replace(/\s/g, ""))

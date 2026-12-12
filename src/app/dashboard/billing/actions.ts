@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { logActivity } from "@/lib/activity";
 import { requirePermission, requireProfile } from "@/lib/auth";
@@ -33,8 +34,33 @@ async function withCoupon(form: FormData, userId: string, o: { plan: "PRO" | "PR
 const couponError = (r: { error?: string }) => (r.error ? { error: r.error } : null);
 
 // Kart: Karvan-da kart sahəsi yoxdur. Ödəniş yaradılır, istifadəçi gateway-in təhlükəsiz səhifəsinə yönləndirilir.
+async function hasDocument(userId: string) {
+  const user = await db.user.findUnique({ where: { id: userId }, select: { finCode: true, passportNumber: true } });
+  return Boolean(user?.finCode || user?.passportNumber);
+}
+
+/** Qeydiyyatda ötürülən FİN/pasportu ilk ödənişli tarifdən əvvəl yazır. */
+export async function saveDocument(_: FormState, form: FormData): Promise<FormState> {
+  const profile = await requirePermission("billing");
+  const citizenship = form.get("citizenship") === "FOREIGN" ? "FOREIGN" : "AZ";
+  const document = String(form.get("document") ?? "").replace(/\s/g, "").toUpperCase();
+  if (citizenship === "AZ" && !/^[A-Z0-9]{7}$/.test(document)) return { error: "FİN kod 7 simvol olmalıdır (hərf və rəqəm)" };
+  if (citizenship === "FOREIGN" && !/^[A-Z0-9]{5,20}$/.test(document)) return { error: "Pasport nömrəsi 5-20 hərf/rəqəm olmalıdır" };
+  if (await hasDocument(profile.userId)) return { ok: true };
+  if (citizenship === "AZ" && (await db.user.findUnique({ where: { finCode: document }, select: { id: true } }))) {
+    return { error: "Bu FİN kod artıq başqa hesabda istifadə olunub" };
+  }
+  await db.user.update({
+    where: { id: profile.userId },
+    data: citizenship === "AZ" ? { citizenship, finCode: document } : { citizenship, passportNumber: document },
+  });
+  revalidatePath("/dashboard/billing/checkout");
+  return { ok: true };
+}
+
 export async function startCardPayment(_: FormState, form: FormData): Promise<FormState> {
   const profile = await requirePermission("billing");
+  if (!(await hasDocument(profile.userId))) return { error: "Ödənişli tarif üçün əvvəlcə FİN və ya pasport nömrənizi əlavə edin (səhifəni yeniləyin)" };
   const o = order(form);
   if (!o) return { error: "Tarif seçilməyib" };
   const gateway = getBillingGateway();
@@ -81,6 +107,7 @@ export async function startCardPayment(_: FormState, form: FormData): Promise<Fo
 
 export async function payByTransfer(_: FormState, form: FormData): Promise<FormState> {
   const profile = await requirePermission("billing");
+  if (!(await hasDocument(profile.userId))) return { error: "Ödənişli tarif üçün əvvəlcə FİN və ya pasport nömrənizi əlavə edin (səhifəni yeniləyin)" };
   const o = order(form);
   if (!o) return { error: "Tarif seçilməyib" };
   const reference = String(form.get("reference") ?? "");

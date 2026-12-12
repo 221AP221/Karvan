@@ -72,6 +72,7 @@ export const LIMITS = {
   order: { max: 20, windowMs: 10 * 60_000 },
   orderPerService: { max: 4, windowMs: 10 * 60_000 },
   slots: { max: 120, windowMs: 10 * 60_000 }, // boş saatlar: müştəri bir neçə günə baxır
+  invoicePdf: { max: 30, windowMs: 10 * 60_000 }, // PDF hər dəfə serverdə qurulur
   claimPaid: { max: 10, windowMs: 10 * 60_000 },
   track: { max: 240, windowMs: 60_000 },
   media: { max: 40, windowMs: 10 * 60_000 },

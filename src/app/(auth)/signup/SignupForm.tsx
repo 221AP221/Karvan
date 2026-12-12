@@ -168,14 +168,13 @@ export function SignupForm({ t, password: pw, plan }: { t: Dict["auth"]["signup"
               label={t.fin}
               name="document"
               icon={CreditCard}
-              required
               minLength={7}
               maxLength={7}
               pattern="^[A-Za-z0-9]{7}$"
               autoComplete="off"
               placeholder="5ABCDE1"
               className="uppercase tracking-[0.2em] tabular-nums"
-              hint={t.finHint}
+              hint={t.documentLater}
             />
           ) : (
             <AuthField
@@ -183,13 +182,13 @@ export function SignupForm({ t, password: pw, plan }: { t: Dict["auth"]["signup"
               label={t.passport}
               name="document"
               icon={CreditCard}
-              required
               minLength={5}
               maxLength={20}
               pattern="^[A-Za-z0-9 ]{5,20}$"
               autoComplete="off"
               placeholder="C01234567"
               className="uppercase tracking-wider tabular-nums"
+              hint={t.documentLater}
             />
           )}
 

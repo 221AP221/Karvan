@@ -23,7 +23,9 @@ export function CopyLink({ url }: { url: string }) {
   );
 }
 
-export function ReminderDraft({ invoiceId, phone }: { invoiceId: string; phone: string | null }) {
+type Tone = "friendly" | "neutral" | "firm";
+
+export function ReminderDraft({ invoiceId, phone, templates }: { invoiceId: string; phone: string | null; templates: Record<Tone, string> }) {
   const [tone, setTone] = useState<"friendly" | "neutral" | "firm">("friendly");
   const [message, setMessage] = useState("");
   const [state, setState] = useState<{ busy?: boolean; error?: string }>({});
@@ -51,6 +53,9 @@ export function ReminderDraft({ invoiceId, phone }: { invoiceId: string; phone: 
           { value: "firm", label: "Qətiyyətli" },
         ]}
       />
+      <button type="button" onClick={() => setMessage(templates[tone])} className={buttonClass}>
+        Hazır mətn
+      </button>
       <button type="button" onClick={draft} disabled={state.busy} className={secondaryButtonClass}>
         {state.busy ? "Yazır..." : "✨ AI ilə mətn yaz"}
       </button>
@@ -58,6 +63,7 @@ export function ReminderDraft({ invoiceId, phone }: { invoiceId: string; phone: 
       {message && (
         <>
           <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={5} className={inputClass} />
+          <CopyText text={message} />
           {phone && (
             <a href={whatsappShareLink(phone, message)} target="_blank" rel="noopener noreferrer" className={buttonClass}>
               WhatsApp-da göndər
@@ -66,6 +72,23 @@ export function ReminderDraft({ invoiceId, phone }: { invoiceId: string; phone: 
         </>
       )}
     </div>
+  );
+}
+
+function CopyText({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }}
+      className={secondaryButtonClass}
+    >
+      {copied ? "Kopyalandı ✓" : "Mətni kopyala"}
+    </button>
   );
 }
 

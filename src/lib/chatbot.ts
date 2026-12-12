@@ -44,7 +44,7 @@ Abunəlik avtomatik yenilənmir: müddət bitəndə tarif Pulsuza qayıdır, mə
 Endirim kodu varsa, ödəniş səhifəsində "Endirim kodu" sahəsinə yazılır, qiymət avtomatik yenilənir.
 
 HESAB
-Qeydiyyat 2 addımdır: şəxsi məlumat (ad, telefon, vətəndaşlıq, FİN/pasport), sonra səhifə ünvanı, e-poçt və şifrə.
+Qeydiyyat 2 addımdır: şəxsi məlumat (ad, telefon, vətəndaşlıq; FİN/pasport könüllüdür, ödənişli tarif üçün tələb olunur), sonra səhifə ünvanı, e-poçt və şifrə.
 İstifadə şərtləri qəbul edilməlidir. Şifrə bərpası e-poçt linki ilə. Şifrəni heç kim, admin də daxil, görə bilmir.
 Parametrlərdə "passiv hesabın avtomatik silinməsi" var (defolt 90 gün); silinmədən 14 gün əvvəl xəbərdarlıq gedir, hesaba giriş sayğacı sıfırlayır.
 

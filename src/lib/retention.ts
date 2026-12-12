@@ -12,10 +12,12 @@ const DAY = 86_400_000;
 const ANALYTICS_RETENTION_DAYS = 730;
 // Göndərilmiş/uğursuz bildiriş növbədə qalmağa ehtiyac duymur, panel tarixçəsi üçün bir müddət saxlanılır.
 const NOTIFICATION_RETENTION_DAYS = 180;
+// Məxfilik siyasəti: fəaliyyət və admin jurnalı 24 ay
+const LOG_RETENTION_DAYS = 730;
 
 export async function runRetentionCleanup() {
   const now = Date.now();
-  const result = { expiredSessions: 0, oldAnalyticsEvents: 0, oldNotifications: 0, errors: [] as string[] };
+  const result = { expiredSessions: 0, oldAnalyticsEvents: 0, oldNotifications: 0, oldLogs: 0, errors: [] as string[] };
 
   try {
     const sessions = await db.session.deleteMany({ where: { expiresAt: { lt: new Date(now) } } });
@@ -38,6 +40,14 @@ export async function runRetentionCleanup() {
     result.oldNotifications = notifications.count;
   } catch (error) {
     result.errors.push(`notifications: ${(error as Error).message}`);
+  }
+
+  try {
+    const where = { createdAt: { lt: new Date(now - LOG_RETENTION_DAYS * DAY) } };
+    const [activity, admin] = await Promise.all([db.activityLog.deleteMany({ where }), db.adminLog.deleteMany({ where })]);
+    result.oldLogs = activity.count + admin.count;
+  } catch (error) {
+    result.errors.push(`logs: ${(error as Error).message}`);
   }
 
   return result;

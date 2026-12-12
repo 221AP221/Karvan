@@ -5,7 +5,8 @@ import { requireProfile } from "@/lib/auth";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { db } from "@/lib/db";
 import { OPEN_STATUSES } from "@/lib/invoice-status";
-import { formatTotals } from "@/lib/money";
+import { formatMoney, formatTotals } from "@/lib/money";
+import { QuickReplies } from "./QuickReplies";
 import { PLAN_LIMITS, startOfMonth } from "@/lib/plans";
 import { parseTime } from "@/lib/booking";
 import { invoicesUsedThisMonth } from "@/lib/invoices";
@@ -50,6 +51,12 @@ export default async function Dashboard() {
     }),
   ]);
   const limit = PLAN_LIMITS[plan].invoicesPerMonth;
+  const services = await db.service.findMany({
+    where: { ...where, isActive: true, blocked: false },
+    orderBy: { position: "asc" },
+    take: 10,
+    select: { title: true, priceType: true, amountQepik: true, currency: true },
+  });
   const pageUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/${profile.username}`;
 
   // Aylıq təqvim: günlərə görə sifariş sayı və günün dolub-dolmadığı.
@@ -75,12 +82,23 @@ export default async function Dashboard() {
     full: v.bookable && v.end > v.start && v.minutes >= v.end - v.start,
   }));
 
+  // seo.ts-dəki fill() sətir keçidlərini sıxır, mesaj mətnində isə onlar lazımdır
+  const message = (template: string, vars: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? "");
+  const priceList = services
+    .map((s) => `• ${s.title}: ${s.priceType === "FIXED" && s.amountQepik != null ? formatMoney(s.amountQepik, s.currency) : t.replyNegotiable}`)
+    .join("\n");
+  const replies = [
+    ...(priceList ? [{ label: t.replyPriceLabel, text: message(t.replyPrice, { list: priceList, url: pageUrl }) }] : []),
+    { label: t.replyOrderLabel, text: message(t.replyOrder, { url: pageUrl }) },
+    ...(profile.city ? [{ label: t.replyCityLabel, text: message(t.replyCity, { city: profile.city, url: pageUrl }) }] : []),
+  ];
+
   const steps = [
     { done: Boolean(profile.avatarUrl), label: t.stepAvatar, href: "/dashboard/profile" },
     { done: linkCount > 0, label: t.stepSocial, href: "/dashboard/profile/social" },
     { done: Boolean(profile.about) || workCount > 0, label: t.stepAbout, href: "/dashboard/profile/portfolio" },
     { done: serviceCount > 0, label: t.stepService, href: "/dashboard/services/new" },
-    { done: Boolean(profile.cardNumber || profile.iban), label: t.stepPayment, href: "/dashboard/settings" },
+    { done: Boolean(profile.cardNumber || profile.iban || profile.paymentLink), label: t.stepPayment, href: "/dashboard/settings" },
   ];
 
   return (
@@ -140,9 +158,14 @@ export default async function Dashboard() {
               <CopyLink url={pageUrl} />
             </div>
           </div>
-          <PageQr url={pageUrl} username={profile.username} />
+          <div className="flex flex-col items-center gap-1">
+            <PageQr url={pageUrl} username={profile.username} />
+            <a href="/api/qr-card" className="text-xs text-[var(--brand)] hover:underline">{t.qrCard}</a>
+          </div>
         </div>
       </Card>
+
+      <QuickReplies title={t.quickTitle} copy={t.quickCopy} copied={t.quickCopied} items={replies} />
 
       <div>
         <div className="mb-3 flex items-center justify-between">

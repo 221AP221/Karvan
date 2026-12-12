@@ -35,6 +35,14 @@ export default async function InvoiceDetail({ params }: { params: Promise<{ id: 
     url,
   });
 
+  const amount = formatMoney(invoice.totalQepik, invoice.currency);
+  const due = invoice.dueAt ? ` Son ödəniş tarixi: ${date(invoice.dueAt)}.` : "";
+  const reminders = {
+    friendly: `Salam, ${invoice.customerName}! Kiçik bir xatırlatma: ${invoice.number} nömrəli faktura (${amount}) hələ açıqdır.${due} Faktura: ${url}`,
+    neutral: `Salam, ${invoice.customerName}. ${invoice.number} nömrəli faktura üzrə ${amount} ödəniş gözlənilir.${due} Faktura: ${url}`,
+    firm: `${invoice.customerName}, ${invoice.number} nömrəli faktura üzrə ${amount} ödənilməyib.${due} Zəhmət olmasa ödənişi edib “Ödədim” düyməsini basın: ${url}`,
+  };
+
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -149,7 +157,7 @@ export default async function InvoiceDetail({ params }: { params: Promise<{ id: 
 
           {open && (
             <Card title="Xatırlatma">
-              <ReminderDraft invoiceId={invoice.id} phone={invoice.customerPhone} />
+              <ReminderDraft invoiceId={invoice.id} phone={invoice.customerPhone} templates={reminders} />
             </Card>
           )}
 

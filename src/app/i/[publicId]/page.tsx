@@ -1,5 +1,6 @@
 import { HomeButton } from "@/components/HomeButton";
 import { notFound } from "next/navigation";
+import QRCode from "qrcode";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { db } from "@/lib/db";
 import { depositState } from "@/lib/deposit";
@@ -24,6 +25,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ public
   const { profile } = invoice;
   const payable = ["SENT", "VIEWED", "OVERDUE"].includes(invoice.status);
   const deposit = depositState(invoice, invoice.payments);
+  const payLink = payable && invoice.paymentMethod !== "ONLINE" ? profile.paymentLink : null;
+  const payQr = payLink ? await QRCode.toDataURL(payLink, { margin: 1, width: 320 }) : null;
   // Ödəniş təsdiqləndikdən sonra müştəri bir dəfə rəy yaza bilər (FR-KAT-09)
   const { invoice: reviewable, existing: review } = await reviewableInvoice(invoice);
 
@@ -76,6 +79,21 @@ export default async function InvoicePage({ params }: { params: Promise<{ public
             {profile.bankName && <p>{fill(t.bank, { name: profile.bankName })}</p>}
             {profile.cardNumber && <CopyValue label="Kart" value={profile.cardNumber} words={t} />}
             {profile.iban && <CopyValue label="IBAN" value={profile.iban} words={t} />}
+            {payLink && payQr && (
+              <div className="mt-3 border-t border-gray-200 pt-3 text-center">
+                <a
+                  href={payLink}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="block rounded-full bg-[var(--brand)] py-2.5 font-semibold text-white transition hover:opacity-90"
+                >
+                  {t.payByLink}
+                </a>
+                <p className="mt-1.5 break-all text-xs text-gray-500">{fill(t.payByLinkHost, { host: new URL(payLink).hostname })}</p>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={payQr} alt={t.payQrAlt} width={160} height={160} className="mx-auto mt-2 rounded-lg" />
+              </div>
+            )}
             <ClaimPaidButton publicId={invoice.publicId} words={t} />
           </div>
         )}
