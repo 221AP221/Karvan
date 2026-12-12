@@ -8,9 +8,8 @@ import { db } from "@/lib/db";
 
 const DAY = 86_400_000;
 
-// Analitika hesabatı 365 günlük dövrü göstərir; bir qədər artıq saxlanılır ki, sərhəddə olan
-// sorğular kəsilməsin.
-const ANALYTICS_RETENTION_DAYS = 400;
+// Məxfilik siyasətində yazılan 24 ay (/mexfilik); 365 günlük hesabatın əvvəlki dövrlə müqayisəsinə də çatır.
+const ANALYTICS_RETENTION_DAYS = 730;
 // Göndərilmiş/uğursuz bildiriş növbədə qalmağa ehtiyac duymur, panel tarixçəsi üçün bir müddət saxlanılır.
 const NOTIFICATION_RETENTION_DAYS = 180;
 

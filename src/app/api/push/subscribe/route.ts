@@ -1,5 +1,6 @@
 import { getCurrentProfile } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { isPushEndpoint } from "@/lib/push-endpoint";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export async function POST(request: Request) {
   if (!profile) return Response.json({ error: "Giriş tələb olunur" }, { status: 401 });
 
   const body = (await request.json().catch(() => null)) as SubscriptionInput | null;
-  if (!body?.endpoint || !body.keys?.p256dh || !body.keys?.auth) {
+  if (!isPushEndpoint(body?.endpoint) || typeof body.keys?.p256dh !== "string" || typeof body.keys?.auth !== "string") {
     return Response.json({ error: "Yanlış abunəlik məlumatı" }, { status: 400 });
   }
 

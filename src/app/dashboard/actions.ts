@@ -233,6 +233,8 @@ export async function approveOrder(_: FormState, form: FormData): Promise<FormSt
     });
     invoiceId = invoice.id;
   } catch (error) {
+    // Faktura yaranmadısa "tutmanı" geri qaytarırıq ki, sifariş yenidən təsdiqlənə bilsin
+    await db.order.updateMany({ where: { id: order.id, profileId: profile.id, status: "APPROVED" }, data: { status: "PENDING_APPROVAL" } });
     if (error instanceof InvoiceLimitError) return { error: error.message };
     throw error;
   }
